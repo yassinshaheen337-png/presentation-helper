@@ -1,0 +1,585 @@
+{
+  "gate": "5.5",
+  "title": "Layout intelligence and reading order",
+  "generated_at": "2026-11-21T18:32:04.738607+00:00",
+  "engine": {
+    "version": "layout-1.0",
+    "pipeline_version": "pipeline-1.2",
+    "dependencies": "existing pypdf + Tesseract TSV word boxes only; no new model",
+    "layout_store": "page_layouts (source = text | ocr)"
+  },
+  "benchmark": {
+    "kind": "synthetic fixtures with known construction order plus real PDF extraction",
+    "duration_seconds": 0.096,
+    "peak_traced_mb": 0.5,
+    "checks_passed": 49,
+    "checks_total": 49,
+    "mean_order_accuracy": 1.0,
+    "fixtures": {
+      "arabic_single_column": {
+        "order": {
+          "gt_units": 9,
+          "emitted_units": 7,
+          "anchored": 9,
+          "pairs": 36,
+          "accuracy": 1.0
+        },
+        "roles": {
+          "footer": 1,
+          "formula": 1,
+          "heading": 1,
+          "paragraph": 4
+        },
+        "text_preserved": true
+      },
+      "arabic_two_columns": {
+        "mixed_blocks": 0,
+        "right_column_first": true,
+        "blocks": 12,
+        "columns": [
+          0,
+          1
+        ]
+      },
+      "arabic_rtl_table": {
+        "rows": 4,
+        "cols": 3,
+        "cells": 12,
+        "header": [
+          "القيمة",
+          "المقياس",
+          "النظام"
+        ],
+        "cell_association_accuracy": 1.0
+      },
+      "fragmented_table": {
+        "rows": 4,
+        "cols": 3,
+        "header": [
+          "Year",
+          "Milestone",
+          "Significance"
+        ],
+        "cells": 12
+      },
+      "formulas": {
+        "formulas": [
+          {
+            "formula": "H = E × t",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "D = log10(I0 / I)",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "S = 0.8 / Hm",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "H₂O x² ½ ①",
+            "role": "formula",
+            "preserved": true
+          }
+        ],
+        "preserved": 4,
+        "total": 4
+      },
+      "bidi_ligature": {
+        "bidi_preserved": true,
+        "ligature_line": [
+          "Definitions of fine structure"
+        ]
+      },
+      "healthy_page": {
+        "roles": {
+          "footer": 1,
+          "page_number": 1,
+          "paragraph": 1
+        }
+      },
+      "pdf": {
+        "rotation_0": {
+          "display": [
+            612.0,
+            792.0
+          ],
+          "reading": [
+            612.0,
+            792.0
+          ],
+          "order": {
+            "gt_units": 3,
+            "emitted_units": 1,
+            "anchored": 3,
+            "pairs": 3,
+            "accuracy": 1.0
+          },
+          "text": [
+            "Alpha first line",
+            "Beta second line",
+            "Gamma third line"
+          ]
+        },
+        "rotation_90": {
+          "display": [
+            612.0,
+            792.0
+          ],
+          "reading": [
+            792.0,
+            612.0
+          ],
+          "order": {
+            "gt_units": 3,
+            "emitted_units": 1,
+            "anchored": 3,
+            "pairs": 3,
+            "accuracy": 1.0
+          },
+          "text": [
+            "Alpha first line",
+            "Beta second line",
+            "Gamma third line"
+          ]
+        },
+        "rotation_270": {
+          "display": [
+            612.0,
+            792.0
+          ],
+          "reading": [
+            792.0,
+            612.0
+          ],
+          "order": {
+            "gt_units": 3,
+            "emitted_units": 1,
+            "anchored": 3,
+            "pairs": 3,
+            "accuracy": 1.0
+          },
+          "text": [
+            "Alpha first line",
+            "Beta second line",
+            "Gamma third line"
+          ]
+        },
+        "book": [
+          {
+            "page": 1,
+            "order": {
+              "gt_units": 6,
+              "emitted_units": 5,
+              "anchored": 6,
+              "pairs": 15,
+              "accuracy": 1.0
+            },
+            "roles": {
+              "formula": 1,
+              "heading": 1,
+              "paragraph": 3
+            },
+            "text_preserved": true
+          },
+          {
+            "page": 2,
+            "order": {
+              "gt_units": 6,
+              "emitted_units": 5,
+              "anchored": 6,
+              "pairs": 15,
+              "accuracy": 1.0
+            },
+            "roles": {
+              "formula": 1,
+              "heading": 1,
+              "paragraph": 3
+            },
+            "text_preserved": true
+          },
+          {
+            "page": 3,
+            "order": {
+              "gt_units": 6,
+              "emitted_units": 5,
+              "anchored": 6,
+              "pairs": 15,
+              "accuracy": 1.0
+            },
+            "roles": {
+              "formula": 1,
+              "heading": 1,
+              "paragraph": 3
+            },
+            "text_preserved": true
+          }
+        ]
+      },
+      "snapshot": {
+        "bytes": 292,
+        "blocks": 1
+      }
+    },
+    "checks": [
+      {
+        "name": "arabic_single_column_order",
+        "passed": true,
+        "gt_units": 9,
+        "emitted_units": 7,
+        "anchored": 9,
+        "pairs": 36,
+        "accuracy": 1.0
+      },
+      {
+        "name": "arabic_single_column_rtl",
+        "passed": true
+      },
+      {
+        "name": "arabic_single_column_text_preserved",
+        "passed": true
+      },
+      {
+        "name": "arabic_formula_role",
+        "passed": true
+      },
+      {
+        "name": "arabic_footer_role",
+        "passed": true
+      },
+      {
+        "name": "arabic_formula_single_block",
+        "passed": true
+      },
+      {
+        "name": "arabic_columns_not_mixed",
+        "passed": true,
+        "mixed_blocks": 0
+      },
+      {
+        "name": "arabic_right_column_first",
+        "passed": true
+      },
+      {
+        "name": "arabic_columns_text_preserved",
+        "passed": true
+      },
+      {
+        "name": "arabic_table_detected",
+        "passed": true
+      },
+      {
+        "name": "arabic_table_rows",
+        "passed": true,
+        "rows": 4
+      },
+      {
+        "name": "arabic_table_cols",
+        "passed": true,
+        "cols": 3
+      },
+      {
+        "name": "arabic_table_rtl",
+        "passed": true
+      },
+      {
+        "name": "arabic_table_header_logical",
+        "passed": true,
+        "header": [
+          "القيمة",
+          "المقياس",
+          "النظام"
+        ]
+      },
+      {
+        "name": "arabic_table_cell_association",
+        "passed": true,
+        "correct": 6,
+        "expected": 6
+      },
+      {
+        "name": "fragmented_table_detected",
+        "passed": true
+      },
+      {
+        "name": "fragmented_table_rows",
+        "passed": true,
+        "rows": 4
+      },
+      {
+        "name": "fragmented_table_cols",
+        "passed": true,
+        "cols": 3
+      },
+      {
+        "name": "fragmented_table_cell_association",
+        "passed": true,
+        "found": {
+          "0,0": "Year",
+          "0,1": "Milestone",
+          "0,2": "Significance",
+          "1,0": "1890",
+          "1,1": "Hurter & Driffield",
+          "1,2": "Established the first response curve",
+          "2,0": "1934",
+          "2,1": "DIN Standard 4512",
+          "2,2": "Logarithmic sensitivity scale in Germany",
+          "3,0": "1960s",
+          "3,1": "ASA Standard",
+          "3,2": "Linear arithmetic scale"
+        }
+      },
+      {
+        "name": "formula_roles_all",
+        "passed": true,
+        "rows": [
+          {
+            "formula": "H = E × t",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "D = log10(I0 / I)",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "S = 0.8 / Hm",
+            "role": "formula",
+            "preserved": true
+          },
+          {
+            "formula": "H₂O x² ½ ①",
+            "role": "formula",
+            "preserved": true
+          }
+        ]
+      },
+      {
+        "name": "formula_text_all_preserved",
+        "passed": true
+      },
+      {
+        "name": "notation_codepoints",
+        "passed": true
+      },
+      {
+        "name": "bidi_line_not_reversed",
+        "passed": true,
+        "emitted": "نظام DIN الألماني 1934"
+      },
+      {
+        "name": "bidi_direction_rtl",
+        "passed": true
+      },
+      {
+        "name": "arabic_punctuation_kept",
+        "passed": true
+      },
+      {
+        "name": "ligature_boundary",
+        "passed": true,
+        "emitted": [
+          "Definitions of fine structure"
+        ]
+      },
+      {
+        "name": "healthy_no_table",
+        "passed": true,
+        "roles": [
+          "paragraph",
+          "footer",
+          "page_number"
+        ]
+      },
+      {
+        "name": "healthy_no_formula",
+        "passed": true,
+        "roles": [
+          "paragraph",
+          "footer",
+          "page_number"
+        ]
+      },
+      {
+        "name": "healthy_no_figure",
+        "passed": true,
+        "roles": [
+          "paragraph",
+          "footer",
+          "page_number"
+        ]
+      },
+      {
+        "name": "healthy_columns_full_width",
+        "passed": true
+      },
+      {
+        "name": "healthy_footer_found",
+        "passed": true
+      },
+      {
+        "name": "pdf_rotation_0_order",
+        "passed": true,
+        "gt_units": 3,
+        "emitted_units": 1,
+        "anchored": 3,
+        "pairs": 3,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_rotation_90_order",
+        "passed": true,
+        "gt_units": 3,
+        "emitted_units": 1,
+        "anchored": 3,
+        "pairs": 3,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_rotation_270_order",
+        "passed": true,
+        "gt_units": 3,
+        "emitted_units": 1,
+        "anchored": 3,
+        "pairs": 3,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_negative_origin_offsets",
+        "passed": true
+      },
+      {
+        "name": "pdf_negative_origin_order",
+        "passed": true,
+        "lines": [
+          "First hidden-origin line",
+          "Second hidden-origin line"
+        ]
+      },
+      {
+        "name": "pdf_crop_hidden_text_excluded",
+        "passed": true
+      },
+      {
+        "name": "pdf_crop_visible_order",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_1_order",
+        "passed": true,
+        "gt_units": 6,
+        "emitted_units": 5,
+        "anchored": 6,
+        "pairs": 15,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_book_page_1_no_table",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_1_text_preserved",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_2_order",
+        "passed": true,
+        "gt_units": 6,
+        "emitted_units": 5,
+        "anchored": 6,
+        "pairs": 15,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_book_page_2_no_table",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_2_text_preserved",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_3_order",
+        "passed": true,
+        "gt_units": 6,
+        "emitted_units": 5,
+        "anchored": 6,
+        "pairs": 15,
+        "accuracy": 1.0
+      },
+      {
+        "name": "pdf_book_page_3_no_table",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_page_3_text_preserved",
+        "passed": true
+      },
+      {
+        "name": "pdf_book_formula_roles",
+        "passed": true
+      },
+      {
+        "name": "layout_snapshot_json",
+        "passed": true
+      }
+    ]
+  },
+  "external_observations": {
+    "provenance": "Recorded during the Gate 5.5 isolated pipeline run on 2026-11-18. The harness, downloaded OCR data, and the two input PDFs lived in the OS temp directory and were removed by environment cleanup afterwards; they are not present in this checkout, so these values are reported as observations, not reproducible metrics.",
+    "pipeline": {
+      "arabic_subset": {
+        "pages": 5,
+        "seconds": 15.39,
+        "peak_traced_mb": 38.74,
+        "status": "needs_review"
+      },
+      "english_book": {
+        "pages": 5,
+        "seconds": 3.77,
+        "peak_traced_mb": 7.62,
+        "status": "ready"
+      }
+    },
+    "layout_rows": {
+      "arabic_subset": 10,
+      "english_book": 5,
+      "sources": "text and ocr side by side"
+    },
+    "evidence_integrity": {
+      "arabic_pages_needs_review": "5/5",
+      "arabic_export_blocked": "5/5",
+      "arabic_ocr_text_separate": "5/5",
+      "english_pages_verified": "5/5",
+      "manual_correction_audited": [
+        "page.manual_text",
+        "page.resolve_review"
+      ],
+      "cross_workspace_layout_hits": 0,
+      "layouts_survive_correction": true
+    },
+    "regression_observed": "English page 2 pairwise order accuracy fell from 0.996 (pre-layout order) to 0.8675 (layout order) because the conversion table was emitted row fragments across a word gutter. Fragment row banding and gutter guards were added after that observation and are covered by the fragmented-table checks below; the real-book post-fix value has not been re-measured."
+  },
+  "fixes_found_by_this_gate": [
+    "Tesseract word boxes are now scaled from OCR render DPI into stored page space before band/heading logic.",
+    "Table rows emitted as baseline fragments are merged into physical row bands before detection.",
+    "Column/horizontal cuts never split a protected table run.",
+    "Bare numeric cells outside page bands are no longer classified as page numbers.",
+    "Ligatures only join when the chunks are actually adjacent.",
+    "Multiplication signs and repeated sub/superscripts plus circled enumeration now count as formula/notation evidence."
+  ],
+  "limitations": [
+    "Figure bounding boxes are still page-level: pypdf does not expose reliable image boxes, so figures are emitted only for pages without text.",
+    "Quarter-turned pages are analysed in a horizontal reading frame; stored block boxes use reading orientation, not display orientation.",
+    "Arabic slide decks whose embedded text layer merges columns remain limited for text-layer layout; the OCR layout is stored beside it and never promoted.",
+    "Real-book regression values require a fresh corpus; the temp inputs no longer exist."
+  ],
+  "verdict": {
+    "status": "CONDITIONAL PASS",
+    "reason": "The layout engine, persistence, regression tests and reproducible benchmark pass; the real-book isolated run proved evidence integrity but revealed the table-row regression that was then fixed. A post-fix real-book re-run is still required."
+  }
+}

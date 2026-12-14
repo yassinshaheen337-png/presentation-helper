@@ -1,0 +1,2197 @@
+{
+  "generated_from": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\output\\pipeline_output.json",
+  "thresholds": {
+    "en_wer": 0.02,
+    "ar_cer": 0.05,
+    "reading_order": 0.95,
+    "page_mapping": 1.0,
+    "chapter_recall": 0.9,
+    "lesson_recall": 0.8,
+    "latin_search": 0.9,
+    "arabic_normalized_search": 0.8
+  },
+  "application_code_modified": false,
+  "blocker_shim": {
+    "applied": true,
+    "location": "backend/app/integrations/documents/segmentation.py:52",
+    "defect": "next_line.strip().startswith(BULLET_RE) where BULLET_RE is a compiled re.Pattern",
+    "effect_without_shim": "TypeError; process_book fails on all six test documents",
+    "shim": "run_pipeline.py replaces _is_heading with an identical copy using BULLET_RE.match()",
+    "scope": "Affects block segmentation only; chapter/lesson detection uses detect_structure, untouched."
+  },
+  "fixtures": {
+    "F1_english": {
+      "language": "en",
+      "metrics": {
+        "pages": 12,
+        "page_mapping": 1.0,
+        "reading_order_page_pass": 0.0,
+        "reading_order_anchor_score": 0.0,
+        "reading_order_anchor_score_if_lines_reversed": 1.0,
+        "reversed_pages": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "footer_at_top_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "footer_at_bottom_pages": [],
+        "chars_total": 4597,
+        "processing_seconds": 0.86,
+        "needs_review_pages": [],
+        "detected_page_languages": {
+          "en": 12
+        },
+        "wer": 0.7817,
+        "wer_line_reversed": 0.0051
+      },
+      "structure": {
+        "chapters": {
+          "expected": 4,
+          "matched_expected": 4,
+          "detected": 6,
+          "matched_detected": 4,
+          "recall": 1.0,
+          "precision": 0.6667,
+          "missing": []
+        },
+        "lessons": {
+          "expected": 7,
+          "matched_expected": 7,
+          "detected": 9,
+          "matched_detected": 7,
+          "recall": 1.0,
+          "precision": 0.7778,
+          "missing": []
+        }
+      },
+      "search": {
+        "queries": [
+          {
+            "query": "photosynthesis",
+            "canonical": "photosynthesis",
+            "category": "en",
+            "expected_pages": [
+              2,
+              4,
+              12
+            ],
+            "declared_pages": [
+              2,
+              4,
+              12
+            ],
+            "hit_pages": [
+              2,
+              4,
+              12
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "rubisco",
+            "canonical": "rubisco",
+            "category": "en",
+            "expected_pages": [
+              6,
+              12
+            ],
+            "declared_pages": [
+              6,
+              12
+            ],
+            "hit_pages": [
+              6,
+              12
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "turgor pressure",
+            "canonical": "turgor pressure",
+            "category": "en",
+            "expected_pages": [
+              2,
+              3,
+              12
+            ],
+            "declared_pages": [
+              2,
+              3,
+              12
+            ],
+            "hit_pages": [
+              2,
+              3,
+              12
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "Krebs cycle",
+            "canonical": "Krebs cycle",
+            "category": "en",
+            "expected_pages": [
+              7,
+              9,
+              12
+            ],
+            "declared_pages": [
+              7,
+              9,
+              12
+            ],
+            "hit_pages": [
+              7,
+              9,
+              12
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "chlorophyll",
+            "canonical": "chlorophyll",
+            "category": "en",
+            "expected_pages": [
+              2
+            ],
+            "declared_pages": [
+              2
+            ],
+            "hit_pages": [
+              2
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          }
+        ]
+      },
+      "tables_figures": {
+        "expected_table_pages": [],
+        "detected_table_pages": [],
+        "table_recall": null,
+        "expected_figure_pages": [],
+        "detected_figure_pages": [],
+        "figure_recall": null,
+        "table_blocks_total": 0,
+        "figure_blocks_total": 0,
+        "cell_text_found": null,
+        "table_row_line_preservation": []
+      },
+      "mixed": null,
+      "per_page": [
+        {
+          "page": 1,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8194,
+          "wer_line_reversed": 0.0278,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 2,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7941,
+          "wer_line_reversed": 0.0,
+          "anchors": 5,
+          "found": 4,
+          "pairs": 3,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 3,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7576,
+          "wer_line_reversed": 0.0,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 4,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.871,
+          "wer_line_reversed": 0.0,
+          "anchors": 2,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 5,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7833,
+          "wer_line_reversed": 0.0,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 6,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7069,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 7,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7255,
+          "wer_line_reversed": 0.0,
+          "anchors": 2,
+          "found": 1,
+          "pairs": 0,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 8,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7119,
+          "wer_line_reversed": 0.0339,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 9,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7843,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 10,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.74,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 11,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8269,
+          "wer_line_reversed": 0.0,
+          "anchors": 5,
+          "found": 4,
+          "pairs": 3,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 12,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.86,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 1,
+          "pairs": 0,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        }
+      ],
+      "reading_order_failures": [
+        {
+          "page": 1,
+          "expected_first_lines": [
+            "Principles of Plant Physiology",
+            "A foundational course on how plants capture, transport, and use energy.",
+            "Chapter 1 Plant Cells and Water"
+          ],
+          "extracted_head": "Page 1\nbasic functional unit and explains why water potential governs transport through tissues.\nmovement of water, the exchange of gases, and the capture of light. This chapter introduces the cell as the\nPlant physiology is the study of the functions that sustain plant life. It connects the structure of cells to the\nChapter 1 Plant Cells and Water\nA foundational course on how plants capture, tran",
+          "fully_reversed": true,
+          "anchors_found": "3/4"
+        },
+        {
+          "page": 2,
+          "expected_first_lines": [
+            "1.1 Cell Structure",
+            "A plant cell is bounded by a rigid cell wall made mainly of cellulose. Inside the wall, the plasma membrane controls which substances enter and leave the cell. The large central vacuole stores water and maintains turgor pressure.",
+            "Chloroplasts contain chlorophyll and are the site of photosynthesis."
+          ],
+          "extracted_head": "Page 2\nThe nucleus stores genetic information and coordinates growth.\nMitochondria release energy from sugars during respiration.\nChloroplasts contain chlorophyll and are the site of photosynthesis.\nturgor pressure.\ncontrols which substances enter and leave the cell. The large central vacuole stores water and maintains\nA plant cell is bounded by a rigid cell wall made mainly of cellulose. Inside t",
+          "fully_reversed": true,
+          "anchors_found": "4/5"
+        },
+        {
+          "page": 3,
+          "expected_first_lines": [
+            "1.2 Water Potential",
+            "Water moves from regions of higher water potential to regions of lower water potential. Solutes lower water potential, while pressure can raise it. A cell placed in pure water will absorb water until the pressure potential balances the solute potential.",
+            "Osmosis is the diffusion of water across a selectively permeable membrane."
+          ],
+          "extracted_head": "Page 3\nTurgor pressure supports herbaceous stems and expands growing cells.\nOsmosis is the diffusion of water across a selectively permeable membrane.\nbalances the solute potential.\npotential, while pressure can raise it. A cell placed in pure water will absorb water until the pressure potential\nWater moves from regions of higher water potential to regions of lower water potential. Solutes lower w",
+          "fully_reversed": true,
+          "anchors_found": "3/4"
+        }
+      ]
+    },
+    "F2_arabic": {
+      "language": "ar",
+      "metrics": {
+        "pages": 12,
+        "page_mapping": 1.0,
+        "reading_order_page_pass": 0.0,
+        "reading_order_anchor_score": 0.0,
+        "reading_order_anchor_score_if_lines_reversed": 0.4736,
+        "reversed_pages": [
+          1,
+          2,
+          3,
+          10,
+          11,
+          12
+        ],
+        "footer_at_top_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "footer_at_bottom_pages": [],
+        "chars_total": 3893,
+        "processing_seconds": 0.97,
+        "needs_review_pages": [],
+        "detected_page_languages": {
+          "ar": 12
+        },
+        "cer": 0.6815,
+        "cer_line_reversed": 0.1318,
+        "presentation_form_ratio": 0.7273
+      },
+      "structure": {
+        "chapters": {
+          "expected": 4,
+          "matched_expected": 0,
+          "detected": 1,
+          "matched_detected": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "missing": [
+            "الوحدة 1: الخلية النباتية والماء",
+            "الوحدة 2: البناء الضوئي",
+            "الوحدة 3: التنفس الخلوي",
+            "الوحدة 4: نمو النبات"
+          ]
+        },
+        "lessons": {
+          "expected": 7,
+          "matched_expected": 0,
+          "detected": 11,
+          "matched_detected": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "missing": [
+            "1.1 تركيب الخلية",
+            "1.2 جهد الماء",
+            "2.1 تفاعلات الضوء",
+            "2.2 دورة كالفن",
+            "3.1 تحلل السكر",
+            "3.2 دورة كريبس",
+            "4.1 هرمونات النبات"
+          ]
+        }
+      },
+      "search": {
+        "queries": [
+          {
+            "query": "البناء الضوئي",
+            "canonical": "البناء الضوئي",
+            "category": "ar",
+            "expected_pages": [
+              2,
+              4,
+              12
+            ],
+            "declared_pages": [
+              2,
+              4,
+              12
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "الكلوروفيل",
+            "canonical": "الكلوروفيل",
+            "category": "ar",
+            "expected_pages": [
+              2
+            ],
+            "declared_pages": [
+              2
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "دورة كالفن",
+            "canonical": "دورة كالفن",
+            "category": "ar",
+            "expected_pages": [
+              4,
+              5,
+              6
+            ],
+            "declared_pages": [
+              4,
+              5,
+              6
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "الانشائي",
+            "canonical": "الإنشائي",
+            "category": "arabic_variant",
+            "expected_pages": [
+              10,
+              12
+            ],
+            "declared_pages": [
+              10,
+              12
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "الميتوكوندريا",
+            "canonical": "الميتوكوندريا",
+            "category": "ar",
+            "expected_pages": [
+              2,
+              9
+            ],
+            "declared_pages": [
+              2,
+              9
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "الاساسية",
+            "canonical": "الأساسية",
+            "category": "arabic_variant",
+            "expected_pages": [
+              1,
+              12
+            ],
+            "declared_pages": [
+              1,
+              12
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          }
+        ]
+      },
+      "tables_figures": {
+        "expected_table_pages": [],
+        "detected_table_pages": [],
+        "table_recall": null,
+        "expected_figure_pages": [],
+        "detected_figure_pages": [],
+        "figure_recall": null,
+        "table_blocks_total": 0,
+        "figure_blocks_total": 0,
+        "cell_text_found": null,
+        "table_row_line_preservation": []
+      },
+      "mixed": null,
+      "per_page": [
+        {
+          "page": 1,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7597,
+          "replacement_chars": 0,
+          "cer": 0.607,
+          "cer_line_reversed": 0.0511,
+          "anchors": 4,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.75,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 2,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7323,
+          "replacement_chars": 0,
+          "cer": 0.6909,
+          "cer_line_reversed": 0.0252,
+          "anchors": 5,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.8,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 3,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7351,
+          "replacement_chars": 0,
+          "cer": 0.6014,
+          "cer_line_reversed": 0.029,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 4,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7664,
+          "replacement_chars": 0,
+          "cer": 0.6483,
+          "cer_line_reversed": 0.0489,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.6667,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 5,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.6955,
+          "replacement_chars": 0,
+          "cer": 0.5719,
+          "cer_line_reversed": 0.2211,
+          "anchors": 4,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 6,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7104,
+          "replacement_chars": 0,
+          "cer": 0.7901,
+          "cer_line_reversed": 0.3086,
+          "anchors": 2,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": -0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 7,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7692,
+          "replacement_chars": 0,
+          "cer": 0.642,
+          "cer_line_reversed": 0.2716,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 8,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7633,
+          "replacement_chars": 0,
+          "cer": 0.8112,
+          "cer_line_reversed": 0.3562,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": -0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 9,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7067,
+          "replacement_chars": 0,
+          "cer": 0.7412,
+          "cer_line_reversed": 0.1404,
+          "anchors": 2,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": -0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 10,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7361,
+          "replacement_chars": 0,
+          "cer": 0.7277,
+          "cer_line_reversed": 0.0804,
+          "anchors": 3,
+          "found": 1,
+          "pairs": 0,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.6667,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 11,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.6985,
+          "replacement_chars": 0,
+          "cer": 0.6667,
+          "cer_line_reversed": 0.0366,
+          "anchors": 5,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.8,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 12,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.6545,
+          "replacement_chars": 0,
+          "cer": 0.6797,
+          "cer_line_reversed": 0.0131,
+          "anchors": 3,
+          "found": 1,
+          "pairs": 0,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        }
+      ],
+      "reading_order_failures": [
+        {
+          "page": 1,
+          "expected_first_lines": [
+            "أساسيات فسيولوجيا النبات",
+            "مقرر تمهيدي عن كيفية امتصاص النبات للطاقة واستخدامها ونقل الماء داخل أنسجته.",
+            "الوحدة 1: الخلية النباتية والماء"
+          ],
+          "extracted_head": "1 ﺻﻔﺤﺔ\nﻋﺒﺮ الأﻧﺴﺠﺔ.\nواﻣﺘﺼﺎص اﻟﻀﻮء. ﺗﺒﺪأ ﻫﺬه اﻟﻮﺣﺪة ﺑﺎﻟﺨﻠﻴﺔ ﺑﻮﺻﻔﻬﺎ اﻟﻮﺣﺪة اﻟﻮﻇﻴﻔﻴﺔ الأﺳﺎﺳﻴﺔ، ﺛﻢ ﺗشرح ﻛﻴﻒ ﻳﺘﺤﻜﻢ ﺟﻬﺪ اﻟﻤﺎء ﻓﻲ اﻟﻨﻘﻞ\nﺗُﺪرس ﻓﺴﻴﻮﻟﻮﺟﻴﺎ اﻟﻨﺒﺎت اﻟﻮﻇﺎﺋﻒ اﻟﺘﻲ ﺗﺤﺎﻓﻆ ﻋﻠﻰ ﺣﻴﺎة اﻟﻨﺒﺎت، وﺗﺮﺑﻂ ﺑﻴﻦ ﺗﺮﻛﻴﺐ اﻟﺨﻠﻴﺔ وﺣﺮﻛﺔ اﻟﻤﺎء وﺗﺒﺎدل اﻟﻐﺎزات\n: اﻟﺨﻠﻴﺔ اﻟﻨﺒﺎﺗﻴﺔ واﻟﻤﺎء 1 اﻟﻮﺣﺪة\nﻣﻘﺮر ﺗﻤﻬﻴﺪي ﻋﻦ ﻛﻴﻔﻴﺔ اﻣﺘﺼﺎص اﻟﻨﺒﺎت ﻟﻠﻄﺎﻗﺔ واﺳﺘﺨﺪاﻣﻬﺎ وﻧﻘﻞ اﻟﻤﺎء داﺧﻞ أﻧﺴﺠﺘﻪ.\nأﺳﺎﺳﻴﺎت ﻓﺴﻴﻮﻟﻮﺟﻴﺎ اﻟﻨﺒﺎت",
+          "fully_reversed": true,
+          "anchors_found": "2/4"
+        },
+        {
+          "page": 2,
+          "expected_first_lines": [
+            "1.1 تركيب الخلية",
+            "تُحيط بالخلية النباتية جدار خلوي صلب يتكون أساسًا من السليلوز. ويوجد داخل الجدار غشاء بلازمي ينظم دخول المواد وخروجها. أما الفجوة المركزية الكبيرة فتخزن الماء وتحافظ على ضغط الامتلاء.",
+            "تحتوي البلاستيدات الخضراء على الكلوروفيل، وهي موقع عملية البناء الضوئي."
+          ],
+          "extracted_head": "2 ﺻﻔﺤﺔ\nﺗﺤﻔﻆ اﻟﻨﻮاة اﻟﻤﻌﻠﻮﻣﺎت اﻟﻮراﺛﻴﺔ وﺗﻨﺴﻖ اﻟﻨﻤﻮ.\nﺗُﺤﺮر اﻟﻤﻴﺘﻮﻛﻮﻧﺪرﻳﺎ اﻟﻄﺎﻗﺔ ﻣﻦ اﻟﺴﻜﺮﻳﺎت أﺛﻨﺎء اﻟﺘﻨﻔﺲ.\nﺗﺤﺘﻮي اﻟﺒلاﺳﺘﻴﺪات اﻟﺨضراء ﻋﻠﻰ اﻟﻜﻠﻮروﻓﻴﻞ، وﻫﻲ ﻣﻮﻗﻊ ﻋﻤﻠﻴﺔ اﻟﺒﻨﺎء اﻟﻀﻮﺋﻲ.\nوﺧﺮوﺟﻬﺎ. أﻣﺎ اﻟﻔﺠﻮة اﻟﻤﺮﻛﺰﻳﺔ اﻟﻜﺒﻴﺮة ﻓﺘﺨﺰن اﻟﻤﺎء وﺗﺤﺎﻓﻆ ﻋﻠﻰ ﺿﻐﻂ الاﻣﺘلاء.\nﺗُﺤﻴﻂ ﺑﺎﻟﺨﻠﻴﺔ اﻟﻨﺒﺎﺗﻴﺔ ﺟﺪار ﺧﻠﻮي ﺻﻠﺐ ﻳﺘﻜﻮن أﺳﺎﺳًﺎ ﻣﻦ اﻟﺴﻠﻴﻠﻮز. وﻳﻮﺟﺪ داﺧﻞ اﻟﺠﺪار ﻏﺸﺎء ﺑلازﻣﻲ ﻳﻨﻈﻢ دﺧﻮل اﻟﻤﻮاد\nﺗﺮﻛﻴﺐ اﻟﺨﻠﻴﺔ 1.1",
+          "fully_reversed": true,
+          "anchors_found": "3/5"
+        },
+        {
+          "page": 3,
+          "expected_first_lines": [
+            "1.2 جهد الماء",
+            "ينتقل الماء من المناطق ذات جهد الماء الأعلى إلى المناطق ذات جهد الماء الأدنى. وتخفض المواد المذابة جهد الماء، بينما يرفعه الضغط. وعند وضع خلية في ماء نقي فإنها تمتص الماء حتى يتوازن جهد الضغط مع جهد المذاب.",
+            "الأسموزية هي انتشار الماء عبر غشاء منفذ انتقائيًا."
+          ],
+          "extracted_head": "3 ﺻﻔﺤﺔ\nﻳﺪﻋﻢ ﺿﻐﻂ الاﻣﺘلاء اﻟﺴﻴﻘﺎن اﻟﻌﺸﺒﻴﺔ وﻳﻮﺳﻊ اﻟﺨلاﻳﺎ اﻟﻨﺎﻣﻴﺔ.\nالأﺳﻤﻮزﻳﺔ ﻫﻲ اﻧﺘﺸﺎر اﻟﻤﺎء ﻋﺒﺮ ﻏﺸﺎء ﻣﻨﻔﺬ اﻧﺘﻘﺎﺋﻴًﺎ.\nﻳﺮﻓﻌﻪ اﻟﻀﻐﻂ. وﻋﻨﺪ وﺿﻊ ﺧﻠﻴﺔ ﻓﻲ ﻣﺎء ﻧﻘﻲ ﻓﺈﻧﻬﺎ ﺗﻤﺘﺺ اﻟﻤﺎء ﺣﺘﻰ ﻳﺘﻮازن ﺟﻬﺪ اﻟﻀﻐﻂ ﻣﻊ ﺟﻬﺪ اﻟﻤﺬاب.\nﻳﻨﺘﻘﻞ اﻟﻤﺎء ﻣﻦ اﻟﻤﻨﺎﻃﻖ ذات ﺟﻬﺪ اﻟﻤﺎء الأﻋﻠﻰ إﻟﻰ اﻟﻤﻨﺎﻃﻖ ذات ﺟﻬﺪ اﻟﻤﺎء الأدﻧﻰ. وﺗﺨﻔﺾ اﻟﻤﻮاد اﻟﻤﺬاﺑﺔ ﺟﻬﺪ اﻟﻤﺎء، ﺑﻴﻨﻤﺎ\nﺟﻬﺪ اﻟﻤﺎء 1.2",
+          "fully_reversed": true,
+          "anchors_found": "2/3"
+        }
+      ]
+    },
+    "F5_tables_figures": {
+      "language": "en",
+      "metrics": {
+        "pages": 8,
+        "page_mapping": 1.0,
+        "reading_order_page_pass": 0.0,
+        "reading_order_anchor_score": 0.0,
+        "reading_order_anchor_score_if_lines_reversed": 1.0,
+        "reversed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "footer_at_top_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "footer_at_bottom_pages": [],
+        "chars_total": 2843,
+        "processing_seconds": 0.62,
+        "needs_review_pages": [],
+        "detected_page_languages": {
+          "en": 8
+        },
+        "wer": 0.8107,
+        "wer_line_reversed": 0.0
+      },
+      "structure": {
+        "chapters": {
+          "expected": 3,
+          "matched_expected": 3,
+          "detected": 3,
+          "matched_detected": 3,
+          "recall": 1.0,
+          "precision": 1.0,
+          "missing": []
+        },
+        "lessons": {
+          "expected": 4,
+          "matched_expected": 4,
+          "detected": 10,
+          "matched_detected": 4,
+          "recall": 1.0,
+          "precision": 0.4,
+          "missing": []
+        }
+      },
+      "search": {
+        "queries": [
+          {
+            "query": "optical density",
+            "canonical": "optical density",
+            "category": "en",
+            "expected_pages": [
+              2,
+              4,
+              5
+            ],
+            "declared_pages": [
+              2,
+              4,
+              5
+            ],
+            "hit_pages": [
+              2,
+              4,
+              5
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "characteristic curve",
+            "canonical": "characteristic curve",
+            "category": "en",
+            "expected_pages": [
+              4,
+              5
+            ],
+            "declared_pages": [
+              4,
+              5
+            ],
+            "hit_pages": [
+              4,
+              5
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "log exposure",
+            "canonical": "log exposure",
+            "category": "en",
+            "expected_pages": [
+              5,
+              6
+            ],
+            "declared_pages": [
+              5,
+              6
+            ],
+            "hit_pages": [
+              5,
+              6
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          }
+        ]
+      },
+      "tables_figures": {
+        "expected_table_pages": [
+          3,
+          6
+        ],
+        "detected_table_pages": [],
+        "table_recall": 0.0,
+        "expected_figure_pages": [
+          5
+        ],
+        "detected_figure_pages": [
+          5
+        ],
+        "figure_recall": 1.0,
+        "table_blocks_total": 0,
+        "figure_blocks_total": 1,
+        "cell_text_found": null,
+        "table_row_line_preservation": [
+          {
+            "page": 3,
+            "row_lines": 4,
+            "row_lines_preserved": 4
+          },
+          {
+            "page": 6,
+            "row_lines": 6,
+            "row_lines_preserved": 6
+          }
+        ]
+      },
+      "mixed": null,
+      "per_page": [
+        {
+          "page": 1,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7778,
+          "wer_line_reversed": 0.0,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 2,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.7797,
+          "wer_line_reversed": 0.0,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 3,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8966,
+          "wer_line_reversed": 0.0,
+          "anchors": 7,
+          "found": 5,
+          "pairs": 4,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 4,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8333,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 5,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.85,
+          "wer_line_reversed": 0.0,
+          "anchors": 4,
+          "found": 3,
+          "pairs": 2,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 6,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8554,
+          "wer_line_reversed": 0.0,
+          "anchors": 9,
+          "found": 8,
+          "pairs": 7,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 7,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.6042,
+          "wer_line_reversed": 0.0,
+          "anchors": 3,
+          "found": 2,
+          "pairs": 1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 8,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.0,
+          "replacement_chars": 0,
+          "wer": 0.8889,
+          "wer_line_reversed": 0.0,
+          "anchors": 1,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": false,
+          "page_pass": false
+        }
+      ],
+      "reading_order_failures": [
+        {
+          "page": 1,
+          "expected_first_lines": [
+            "Quantitative Methods in Photographic Science",
+            "A laboratory companion for measurement, tabulation, and graphing.",
+            "Chapter 1 Measurement and Error"
+          ],
+          "extracted_head": "Page 1\nexposure, density, and contrast, and explains how data should be tabulated before plotting.\nQuantitative photography depends on repeatable measurement. This chapter presents the vocabulary of\nChapter 1 Measurement and Error\nA laboratory companion for measurement, tabulation, and graphing.\nQuantitative Methods in Photographic Science",
+          "fully_reversed": true,
+          "anchors_found": "3/4"
+        },
+        {
+          "page": 2,
+          "expected_first_lines": [
+            "1.1 Exposure and Density",
+            "Exposure is the product of illuminance and time. Optical density is the logarithm of the ratio between incident and transmitted intensity. Both quantities are dimensionless after the appropriate reference is fixed.",
+            "Measurement error comes from instrument drift, stray light, and inconsistent development."
+          ],
+          "extracted_head": "Page 2\nReplicate readings reduce random error but cannot remove systematic bias.\nMeasurement error comes from instrument drift, stray light, and inconsistent development.\nand transmitted intensity. Both quantities are dimensionless after the appropriate reference is fixed.\nExposure is the product of illuminance and time. Optical density is the logarithm of the ratio between incident\n1.1 Exposure a",
+          "fully_reversed": true,
+          "anchors_found": "3/4"
+        },
+        {
+          "page": 3,
+          "expected_first_lines": [
+            "1.2 A Comparison of Speed Standards",
+            "The following table compares three sensitivity systems used in photographic practice. The scale type and the reference formula differ, so values cannot be converted by a single constant.",
+            "Standard Scale type Formula Equivalent"
+          ],
+          "extracted_head": "Page 3\nconversion.\nThe table is read row by row. The equivalent column gives a typical cross-reference, not an exact\nGOST Arithmetic S = 1 / Hm x k 90 GOST\nDIN Logarithmic +3 degrees doubles speed 21 DIN\nISO Arithmetic S = 0.8 / Hm ISO 100/21\nStandard Scale type Formula Equivalent\nthe reference formula differ, so values cannot be converted by a single constant.\nThe following table compares three s",
+          "fully_reversed": true,
+          "anchors_found": "5/7"
+        }
+      ]
+    },
+    "F6_mixed": {
+      "language": "mixed",
+      "metrics": {
+        "pages": 10,
+        "page_mapping": 1.0,
+        "reading_order_page_pass": 0.0,
+        "reading_order_anchor_score": 0.0,
+        "reading_order_anchor_score_if_lines_reversed": 0.1667,
+        "reversed_pages": [
+          1
+        ],
+        "footer_at_top_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "footer_at_bottom_pages": [],
+        "chars_total": 3169,
+        "processing_seconds": 0.76,
+        "needs_review_pages": [],
+        "detected_page_languages": {
+          "mixed": 10
+        },
+        "cer": 0.8484,
+        "cer_line_reversed": 0.2472,
+        "presentation_form_ratio": 0.768
+      },
+      "structure": {
+        "chapters": {
+          "expected": 3,
+          "matched_expected": 0,
+          "detected": 1,
+          "matched_detected": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "missing": [
+            "الوحدة 1: المفاهيم الأساسية / Unit 1: Core Concepts",
+            "الوحدة 2: منحنى الخصائص / Unit 2: Characteristic Curve",
+            "الوحدة 3: التطبيقات / Unit 3: Applications"
+          ]
+        },
+        "lessons": {
+          "expected": 6,
+          "matched_expected": 0,
+          "detected": 1,
+          "matched_detected": 0,
+          "recall": 0.0,
+          "precision": 0.0,
+          "missing": [
+            "1.1 التعرض Exposure",
+            "1.2 الكثافة الضوئية Optical Density",
+            "2.1 التباين Contrast",
+            "2.2 أنظمة القياس Measurement Systems",
+            "3.1 إجراءات المختبر Laboratory Procedures",
+            "3.2 تحليل النتائج Analyzing Results"
+          ]
+        }
+      },
+      "search": {
+        "queries": [
+          {
+            "query": "Optical Density",
+            "canonical": "Optical Density",
+            "category": "en",
+            "expected_pages": [
+              1,
+              3
+            ],
+            "declared_pages": [
+              1,
+              3
+            ],
+            "hit_pages": [
+              1,
+              3
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "gamma",
+            "canonical": "gamma",
+            "category": "en",
+            "expected_pages": [
+              5
+            ],
+            "declared_pages": [
+              5
+            ],
+            "hit_pages": [
+              5
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          },
+          {
+            "query": "الكثافة الضوئية",
+            "canonical": "الكثافة الضوئية",
+            "category": "ar",
+            "expected_pages": [
+              1,
+              3,
+              4
+            ],
+            "declared_pages": [
+              1,
+              3,
+              4
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "الضوئية",
+            "canonical": "الضوئية",
+            "category": "ar",
+            "expected_pages": [
+              1,
+              3,
+              4,
+              10
+            ],
+            "declared_pages": [
+              1,
+              3,
+              4,
+              10
+            ],
+            "hit_pages": [],
+            "recall": 0.0,
+            "precision": 0.0,
+            "correct": false
+          },
+          {
+            "query": "ISO",
+            "canonical": "ISO",
+            "category": "en",
+            "expected_pages": [
+              6
+            ],
+            "declared_pages": [
+              6
+            ],
+            "hit_pages": [
+              6
+            ],
+            "recall": 1.0,
+            "precision": 1.0,
+            "correct": true
+          }
+        ]
+      },
+      "tables_figures": {
+        "expected_table_pages": [],
+        "detected_table_pages": [],
+        "table_recall": null,
+        "expected_figure_pages": [],
+        "detected_figure_pages": [],
+        "figure_recall": null,
+        "table_blocks_total": 0,
+        "figure_blocks_total": 0,
+        "cell_text_found": null,
+        "table_row_line_preservation": []
+      },
+      "mixed": {
+        "pages": [
+          {
+            "page": 1,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9706,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 2,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9545,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 3,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9286,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 4,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 1.0,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 5,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9444,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 6,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 1.0,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 7,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 1.0,
+            "arabic_word_recall_if_reversed": 0.0526,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 8,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9474,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 9,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 0.9333,
+            "arabic_word_recall_if_reversed": 0.0667,
+            "has_latin": true,
+            "has_arabic": true
+          },
+          {
+            "page": 10,
+            "latin_word_recall": 1.0,
+            "arabic_word_recall": 1.0,
+            "arabic_word_recall_if_reversed": 0.0,
+            "has_latin": true,
+            "has_arabic": true
+          }
+        ]
+      },
+      "per_page": [
+        {
+          "page": 1,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.798,
+          "replacement_chars": 0,
+          "cer": 0.8127,
+          "cer_line_reversed": 0.4419,
+          "anchors": 4,
+          "found": 1,
+          "pairs": 0,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": true,
+          "page_pass": false
+        },
+        {
+          "page": 2,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.6306,
+          "replacement_chars": 0,
+          "cer": 0.5714,
+          "cer_line_reversed": 0.3067,
+          "anchors": 4,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 3,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7762,
+          "replacement_chars": 0,
+          "cer": 0.6934,
+          "cer_line_reversed": 0.2718,
+          "anchors": 4,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 4,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.8293,
+          "replacement_chars": 0,
+          "cer": 0.9057,
+          "cer_line_reversed": 0.2896,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 5,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.8265,
+          "replacement_chars": 0,
+          "cer": 0.9238,
+          "cer_line_reversed": 0.2556,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 6,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7966,
+          "replacement_chars": 0,
+          "cer": 0.9195,
+          "cer_line_reversed": 0.3448,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 7,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7521,
+          "replacement_chars": 0,
+          "cer": 0.9328,
+          "cer_line_reversed": 0.166,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.6667,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 8,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7115,
+          "replacement_chars": 0,
+          "cer": 0.9057,
+          "cer_line_reversed": 0.1585,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 9,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7778,
+          "replacement_chars": 0,
+          "cer": 0.9237,
+          "cer_line_reversed": 0.161,
+          "anchors": 3,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 0.0,
+          "fully_reversed": false,
+          "page_pass": false
+        },
+        {
+          "page": 10,
+          "marker_ok": true,
+          "footer_position": "top",
+          "presentation_form_ratio": 0.7818,
+          "replacement_chars": 0,
+          "cer": 0.8956,
+          "cer_line_reversed": 0.0763,
+          "anchors": 2,
+          "found": 0,
+          "pairs": -1,
+          "in_order_pairs": 0,
+          "order_score": 0.0,
+          "order_score_if_lines_reversed": 1.0,
+          "fully_reversed": false,
+          "page_pass": false
+        }
+      ],
+      "reading_order_failures": [
+        {
+          "page": 1,
+          "expected_first_lines": [
+            "قياس الحساسية الضوئية / Photographic Sensitometry",
+            "مقرر ثنائي اللغة يشرح قياس استجابة المواد الحساسة للضوء.",
+            "الوحدة 1: المفاهيم الأساسية / Unit 1: Core Concepts"
+          ],
+          "extracted_head": "Page 1 / 1 ﺻﻔﺤﺔ\n. D ﺑﺎﻟﺮﻣﺰ Optical Density اﻟﻜﺜﺎﻓﺔ اﻟﻀﻮﺋﻴﺔ\n، ﺑﻴﻨﻤﺎ ﺗُﻘﺎس H ﺗﻘﻴﺲ اﻟﺤﺴﺎﺳﻴﺔ اﻟﻀﻮﺋﻴﺔ اﻟﻌلاﻗﺔ ﺑﻴﻦ اﻟﺘﻌﺮض ﻟﻠﻀﻮء واﻟﻜﺜﺎﻓﺔ اﻟﻀﻮﺋﻴﺔ اﻟﻨﺎﺗﺠﺔ. وﻳُﺮﻣﺰ ﻟﻠﺘﻌﺮض ﺑﺎﻟﺮﻣﺰ\nUnit 1: Core Concepts / : اﻟﻤﻔﺎﻫﻴﻢ الأﺳﺎﺳﻴﺔ 1 اﻟﻮﺣﺪة\nﻣﻘﺮر ﺛﻨﺎﺋﻲ اﻟﻠﻐﺔ ﻳشرح ﻗﻴﺎس اﺳﺘﺠﺎﺑﺔ اﻟﻤﻮاد اﻟﺤﺴﺎﺳﺔ ﻟﻠﻀﻮء.\nPhotographic Sensitometry / ﻗﻴﺎس اﻟﺤﺴﺎﺳﻴﺔ اﻟﻀﻮﺋﻴﺔ",
+          "fully_reversed": true,
+          "anchors_found": "1/4"
+        },
+        {
+          "page": 2,
+          "expected_first_lines": [
+            "1.1 التعرض Exposure",
+            "التعرض هو حاصل ضرب شدة الإضاءة في الزمن. ويُكتب القانون الأساسي على الصورة H = E × t.",
+            "Exposure is the product of illuminance and time. The basic relation is H = E × t, where E is measured in lux and t in seconds."
+          ],
+          "extracted_head": "Page 2 / 2 ﺻﻔﺤﺔ\n. seconds ، وﻳُﻘﺎس اﻟﺰﻣﻦ ﺑﺎﻟﺜﻮاﻧﻲ lux ﺗُﻘﺎس ﺷﺪة الإﺿﺎءة ﺑﻮﺣﺪة\nand t in seconds.\nExposure is the product of illuminance and time. The basic relation is H = E × t, where E is measured in lux\n. H = E × t اﻟﺘﻌﺮض ﻫﻮ ﺣﺎﺻﻞ ضرب ﺷﺪة الإﺿﺎءة ﻓﻲ اﻟﺰﻣﻦ. وﻳُﻜﺘﺐ اﻟﻘﺎﻧﻮن الأﺳﺎسي ﻋﻠﻰ اﻟﺼﻮرة\nExposure اﻟﺘﻌﺮض 1.1",
+          "fully_reversed": false,
+          "anchors_found": "0/4"
+        },
+        {
+          "page": 3,
+          "expected_first_lines": [
+            "1.2 الكثافة الضوئية Optical Density",
+            "الكثافة الضوئية هي لوغاريتم نسبة شدة الضوء الساقط إلى شدة الضوء النافذ. وتُكتب المعادلة على الصورة D = log10(I0 / I).",
+            "Optical density is the logarithm of the ratio of incident to transmitted intensity. The equation is D = log10(I0 / I)."
+          ],
+          "extracted_head": "Page 3 / 3 ﺻﻔﺤﺔ\n. ، وﺗﺰﻳﺪ ﻋﻨﺪﻣﺎ ﻳﻘﻞ اﻟﻀﻮء اﻟﻨﺎﻓﺬ dimensionless ﺗﻜﻮن اﻟﻜﺜﺎﻓﺔ ﺑلا وﺣﺪة\n/ I).\nOptical density is the logarithm of the ratio of incident to transmitted intensity. The equation is D = log10(I0\n. log10(I0 / I)\nD = اﻟﻜﺜﺎﻓﺔ اﻟﻀﻮﺋﻴﺔ ﻫﻲ ﻟﻮﻏﺎرﻳﺘﻢ ﻧﺴﺒﺔ ﺷﺪة اﻟﻀﻮء اﻟﺴﺎﻗﻂ إﻟﻰ ﺷﺪة اﻟﻀﻮء اﻟﻨﺎﻓﺬ. وﺗُﻜﺘﺐ اﻟﻤﻌﺎدﻟﺔ ﻋﻠﻰ اﻟﺼﻮرة\nOptical Density اﻟﻜﺜﺎﻓﺔ اﻟﻀﻮﺋﻴﺔ 1.2",
+          "fully_reversed": false,
+          "anchors_found": "0/4"
+        }
+      ]
+    }
+  },
+  "real_books": {
+    "R1_ar_real": {
+      "language": "ar",
+      "pdf": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\ar_photographic_sensitometry.pdf",
+      "pages": 55,
+      "chars_total": 35497,
+      "processing_seconds": 10.38,
+      "detected_page_languages": {
+        "mixed": 34,
+        "ar": 21
+      },
+      "needs_review_pages": [],
+      "presentation_form_ratio": 0.7186,
+      "replacement_chars_total": 0,
+      "samples": [
+        {
+          "forward": 0.8636,
+          "reversed": 0.8636,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.25,
+          "kind": "title",
+          "page": 1,
+          "gt_text": "علم قياس الحساسية الضوئية",
+          "extracted_head": "ّ\n· 2026 Photographic Sensitometry — . 01 / 55 · INTRODUCTION · UNIVERSITY - LEVEL 01 / 55 · INTRODUCTION ض ﻦﻣ @إ ﻢﻠﻋ ﺮ سﺎﯿﻗ ﻌ يﺬﻟا ﻢﻠﻌﻟا ﺲ*ﻘ( داﻮﻤﻟا ﺘ ءﻮﻀﻠﻟ ﻢﻠﻋ ﻟا A ﺔﻓﺎﺜ ﻟ ةﺮﺿﺎﺤﻣ ا ﺔﯿﺋﻮﻀﻟا ﺎﺠﺘﺳا 0 ﺔ ﺔﯿﻤﯿﻠﻌﺗ ﺔﺳﺎﺴﺤﻟا ﺔﯿﺳﺎﺴﺤﻟا سﺎ%ﻗ ﺔ%ﺋﻮﻀﻟا ﺔ%ﺳﺎﺴﺤﻟا"
+        },
+        {
+          "forward": 0.7759,
+          "reversed": 0.7759,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5455,
+          "kind": "subtitle",
+          "page": 1,
+          "gt_text": "العلم الذي يقيس استجابة المواد الحساسة للضوء — من التعرض إلى الكثافة.",
+          "extracted_head": "ّ\n· 2026 Photographic Sensitometry — . 01 / 55 · INTRODUCTION · UNIVERSITY - LEVEL 01 / 55 · INTRODUCTION ض ﻦﻣ @إ ﻢﻠﻋ ﺮ سﺎﯿﻗ ﻌ يﺬﻟا ﻢﻠﻌﻟا ﺲ*ﻘ( داﻮﻤﻟا ﺘ ءﻮﻀﻠﻟ ﻢﻠﻋ ﻟا A ﺔﻓﺎﺜ ﻟ ةﺮﺿﺎﺤﻣ ا ﺔﯿﺋﻮﻀﻟا ﺎﺠﺘﺳا 0 ﺔ ﺔﯿﻤﯿﻠﻌﺗ ﺔﺳﺎﺴﺤﻟا ﺔﯿﺳﺎﺴﺤﻟا سﺎ%ﻗ ﺔ%ﺋﻮﻀﻟا ﺔ%ﺳﺎﺴﺤﻟا"
+        },
+        {
+          "forward": 0.7692,
+          "reversed": 0.7692,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5,
+          "kind": "heading",
+          "page": 2,
+          "gt_text": "جدول المحتويات",
+          "extracted_head": "و و ت 7 55 ▤ 01 . 05 . 02 DIN ISO GOST. 06 . 03 . 07 . 04 . 7 CHAPTERS · 55 SLIDES . 02 / 55 · TABLE OF CONTENTS · نﻣ نﻣ مﻠﻋ نﻣ ﻰﻟإ ﻰﻟإ سﺎﯾﻗ ﻰﺗﺣ ﺔﻠﺣر ﺔﻌﺑﺳ لوﺻﻓ مﻠﺳﻟاو ﺔﺣﯾرﺷ ﻲﺑطﻟا ةﺄﺷﻧﻟاو ﻊﺑرﻷا ﺔﯾﺟﮭﻧﻣ ﻲﻠﻣﻌﻟا سﺎﯾﻗ ﺔﯾﺋوﺿﻟا ﺔﻓﺎﺛﻛﻟاو ﺔﻓﺎﺛﻛﻟاو نﻣوﻠﻟاو ﻰﻧﺣﻧﻣو ﺔﻣدﻘﻣ م"
+        },
+        {
+          "forward": 0.8049,
+          "reversed": 0.8049,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.625,
+          "kind": "subtitle",
+          "page": 2,
+          "gt_text": "سبعة فصول تأخذك من التعريف حتى التطبيقات العملية",
+          "extracted_head": "و و ت 7 55 ▤ 01 . 05 . 02 DIN ISO GOST. 06 . 03 . 07 . 04 . 7 CHAPTERS · 55 SLIDES . 02 / 55 · TABLE OF CONTENTS · نﻣ نﻣ مﻠﻋ نﻣ ﻰﻟإ ﻰﻟإ سﺎﯾﻗ ﻰﺗﺣ ﺔﻠﺣر ﺔﻌﺑﺳ لوﺻﻓ مﻠﺳﻟاو ﺔﺣﯾرﺷ ﻲﺑطﻟا ةﺄﺷﻧﻟاو ﻊﺑرﻷا ﺔﯾﺟﮭﻧﻣ ﻲﻠﻣﻌﻟا سﺎﯾﻗ ﺔﯾﺋوﺿﻟا ﺔﻓﺎﺛﻛﻟاو ﺔﻓﺎﺛﻛﻟاو نﻣوﻠﻟاو ﻰﻧﺣﻧﻣو ﺔﻣدﻘﻣ م"
+        },
+        {
+          "forward": 0.8235,
+          "reversed": 0.8235,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.3333,
+          "kind": "heading",
+          "page": 10,
+          "gt_text": "أنظمة قياس الحساسية",
+          "extracted_head": "ُ ُ\n02 / 07 · CHAPTER SENSITIVITY MEASUREMENT SYSTEMS DIN ISO GOST — . 7 SLIDES IN THIS CHAPTER 10 / 55 · CHAPTER 02 · SYSTEMS س م ﺟ نﻣ مﻠﻋ نﯾﺑ ﻰﻟإ ﻰﻟإ ﺎ ر فﯾﻛ ﻘ سﺎﯾﻗ ﺗ ﺗ ﺔﻋرﺳ ةدﺎﻣﻟا ﺗ ﻲﻟودﻟا و ﺔﻣظﻧﻷا ﺔﯾﺋوﺿﻟا ﻲﻧﺎﻣﻟﻷا ﻲﺳورﻟا ﺔﯾﺳﺎﺳﺣﻟا ﺔﯾﻓارﻏوﺗوﻔﻟا سﺎﯾﻗ ﺔﻣظﻧأ ﺔﯾﺳ"
+        },
+        {
+          "forward": 0.9176,
+          "reversed": 0.9176,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5,
+          "kind": "subtitle",
+          "page": 10,
+          "gt_text": "من DIN الألماني إلى ISO الدولي إلى GOST الروسي — كيف تُقاس سرعة المادة الفوتوغرافية وتُترجم بين الأنظمة.",
+          "extracted_head": "ُ ُ\n02 / 07 · CHAPTER SENSITIVITY MEASUREMENT SYSTEMS DIN ISO GOST — . 7 SLIDES IN THIS CHAPTER 10 / 55 · CHAPTER 02 · SYSTEMS س م ﺟ نﻣ مﻠﻋ نﯾﺑ ﻰﻟإ ﻰﻟإ ﺎ ر فﯾﻛ ﻘ سﺎﯾﻗ ﺗ ﺗ ﺔﻋرﺳ ةدﺎﻣﻟا ﺗ ﻲﻟودﻟا و ﺔﻣظﻧﻷا ﺔﯾﺋوﺿﻟا ﻲﻧﺎﻣﻟﻷا ﻲﺳورﻟا ﺔﯾﺳﺎﺳﺣﻟا ﺔﯾﻓارﻏوﺗوﻔﻟا سﺎﯾﻗ ﺔﻣظﻧأ ﺔﯾﺳ"
+        },
+        {
+          "forward": 0.7368,
+          "reversed": 0.7368,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.3333,
+          "kind": "heading",
+          "page": 25,
+          "gt_text": "معايرة وصيانة الأجهزة",
+          "extracted_head": "ّ\nّ } ّ ُ ُ\nّ i ّ\nّ ,  \nّ ّ +\n}\n> ﻖ h ﬂ ﻞ ﻞ  03 · CALIBRATION & MAINTENANCE . . . ✓ PRE - READ ✓ DAILY ✓ WEEKLY ✓ MONTHLY ✓ QUARTERLY ✓ MONTHLY ✓ EACH SESSION ✓ ANNUALLY CALIBRATION & MAINTENANCE 25 / 55 ، ، ﻞ ة  ى J ﻖ ﻖ ﻖ   ﻊ ﺔ  0 ﻪ ﺒ ﺮ  ﻞ  ﻞ ﺠ ﺛ ﻘ ﺸ"
+        },
+        {
+          "forward": 0.8676,
+          "reversed": 0.863,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.325,
+          "kind": "paragraph",
+          "page": 25,
+          "gt_text": "لضمان دقة النتائج الحساسيمترية، يجب معايرة كل جهاز حساسية وكثافة بشكل دوري مقابل معايير مرجعية قابلة للتتبع، وتُوثَّق في سجل جودة يحتفظ به المختبر. الصيانة الدورية تشمل تنظيف المصدر الضوئي والمصراع والشق الضوئي، وتحقق صفاء العدسات واتزان مصدر الطاقة الكهربائية.",
+          "extracted_head": "ّ\nّ } ّ ُ ُ\nّ i ّ\nّ ,  \nّ ّ +\n}\n> ﻖ h ﬂ ﻞ ﻞ  03 · CALIBRATION & MAINTENANCE . . . ✓ PRE - READ ✓ DAILY ✓ WEEKLY ✓ MONTHLY ✓ QUARTERLY ✓ MONTHLY ✓ EACH SESSION ✓ ANNUALLY CALIBRATION & MAINTENANCE 25 / 55 ، ، ﻞ ة  ى J ﻖ ﻖ ﻖ   ﻊ ﺔ  0 ﻪ ﺒ ﺮ  ﻞ  ﻞ ﺠ ﺛ ﻘ ﺸ"
+        }
+      ],
+      "page_mapping": {
+        "footer_number_found_pages": 55,
+        "footer_number_checked_pages": 55,
+        "manually_verified_sample_pages": 4,
+        "manually_verified_mapping_ok": 4
+      },
+      "footer_at_top_pages": [
+        2,
+        3,
+        7,
+        9,
+        15
+      ],
+      "footer_at_bottom_pages": [
+        1,
+        2,
+        3,
+        7,
+        10,
+        15,
+        34
+      ],
+      "chapters_detected": [
+        "5 c c c"
+      ],
+      "lessons_detected": [
+        "0 ّ ّ ّ ُ",
+        "8 8 ّ ّ ُ",
+        "8 8 8  ّ ّ ّ",
+        "8 ّ ّ ّ",
+        "8 8 ّ ",
+        "8 ّ ّ",
+        "8 L ّ ﱠ ُ",
+        "8 ّ",
+        "0 ّ"
+      ]
+    },
+    "R2_en_real": {
+      "language": "en",
+      "pdf": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\en_photographic_sensitometry.pdf",
+      "pages": 5,
+      "chars_total": 7714,
+      "processing_seconds": 1.24,
+      "detected_page_languages": {
+        "en": 5
+      },
+      "needs_review_pages": [],
+      "presentation_form_ratio": 0.0,
+      "replacement_chars_total": 0,
+      "samples": [
+        {
+          "forward": 0.8033,
+          "reversed": 0.1148,
+          "word_recall": 0.9672,
+          "kind": "paragraph",
+          "page": 1,
+          "gt_text": "Photographic Sensitometry is the scientific discipline dedicated to measuring the quantitative response of photosensitive photographic materials to radiant energy. It investigates the exact mathematical relationship between the light incident upon a film or paper emulsion and the resulting optical density after standardized chemical development. Without sensitometry, consistent quality control, predictable exposures, and repeatable laboratory results would be impossible in physical photography.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 1 of 5\ninternationally.\n1987 ISO 6 / ISO 5800\nInternational uni ﬁ cation merging linear and logarithmic systems\n1960s ASA Standard The American Standards Association introduced a linear arithmetic scale.\nGermany.\n1934 DI"
+        },
+        {
+          "forward": 0.5455,
+          "reversed": 0.0909,
+          "word_recall": 0.9697,
+          "kind": "paragraph",
+          "page": 1,
+          "gt_text": "Sensitometric analysis enables precise control over film manufacturing quality, determination of standard speed ratings (ISO, DIN, GOST), evaluation of contrast and exposure latitude, and calibration of medical radiograph exposures to ensure patient safety.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 1 of 5\ninternationally.\n1987 ISO 6 / ISO 5800\nInternational uni ﬁ cation merging linear and logarithmic systems\n1960s ASA Standard The American Standards Association introduced a linear arithmetic scale.\nGermany.\n1934 DI"
+        },
+        {
+          "forward": 0.7143,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 2,
+          "gt_text": "Different international standards have been created over the last century to express the sensitivity (speed) of photosensitive emulsions. Modern systems unify logarithmic and arithmetic scales into dual notation.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 2 of 5\nRelative Humidity 60% $\\pm 5\\%$\nDeveloper Temperature 20.0 °C $\\pm 0.5\\text{ }^\\circ\\text{C}$\nAmbient Temperature 20.0 °C $\\pm 2.0\\text{ }^\\circ\\text{C}$\nColor Temperature 3200 K (Tungsten) / 5500 K (Daylight) $\\p"
+        },
+        {
+          "forward": 0.4375,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 2,
+          "gt_text": "A standard strip containing calibrated neutral density steps, typically increasing in density increments of 0.15 log units per step (representing $1/2$ stop of light attenuation per step across 21 steps).",
+          "extracted_head": "Photographic Sensitometry Textbook Page 2 of 5\nRelative Humidity 60% $\\pm 5\\%$\nDeveloper Temperature 20.0 °C $\\pm 0.5\\text{ }^\\circ\\text{C}$\nAmbient Temperature 20.0 °C $\\pm 2.0\\text{ }^\\circ\\text{C}$\nColor Temperature 3200 K (Tungsten) / 5500 K (Daylight) $\\p"
+        },
+        {
+          "forward": 0.1765,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 3,
+          "gt_text": "Executing a reliable sensitometric analysis requires adherence to strict 4-step experimental protocols to minimize systemic errors.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 3 of 5\nA density increment of +0.3 corresponds to cutting light transmission in half (50% transmission drop).\nD = log ₁₀ ( I ₀ / I )\n($I$):\nOptical Density ($D$) is the common logarithm of the ratio of incident light ($I"
+        },
+        {
+          "forward": 0.0526,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 3,
+          "gt_text": "Optical Density ($D$) is the common logarithm of the ratio of incident light ($I_0$) to transmitted light ($I$):",
+          "extracted_head": "Photographic Sensitometry Textbook Page 3 of 5\nA density increment of +0.3 corresponds to cutting light transmission in half (50% transmission drop).\nD = log ₁₀ ( I ₀ / I )\n($I$):\nOptical Density ($D$) is the common logarithm of the ratio of incident light ($I"
+        },
+        {
+          "forward": 0.9394,
+          "reversed": 0.2727,
+          "word_recall": 0.9091,
+          "kind": "paragraph",
+          "page": 5,
+          "gt_text": "Photographic Sensitometry provides the objective, scientific foundation for controlling optical densities across photographic, film, medical, and printing industries. Mastering the characteristic curve enables exact control over image tone, exposure accuracy, and visual fidelity.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 5 of 5\ncurve enables exact control over image tone, exposure accuracy, and visual ﬁ delity.\ndensities across photographic, ﬁ lm, medical, and printing industries. Mastering the characteristic\nPhotographic Sensitometry pr"
+        }
+      ],
+      "page_mapping": {
+        "footer_number_found_pages": 5,
+        "footer_number_checked_pages": 5,
+        "manually_verified_sample_pages": 4,
+        "manually_verified_mapping_ok": 4
+      },
+      "footer_at_top_pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "footer_at_bottom_pages": [],
+      "chapters_detected": [
+        "CHAPTER 01",
+        "CHAPTER 03",
+        "CHAPTER 02",
+        "CHAPTER 05",
+        "3. Standard Development 4. Measurement & Plotting",
+        "1. Preparation & Setup 2. Film Exposure",
+        "CHAPTER 04",
+        "CHAPTER 06",
+        "3. The Shoulder Region",
+        "2. The Straight-Line Region",
+        "1. The Toe Region",
+        "3. Motion Picture Production 4. Offset Printing & Graphic Arts",
+        "1. Still Photography 2. Medical Radiography",
+        "CHAPTER 07"
+      ],
+      "lessons_detected": [
+        "CHAPTER 01",
+        "CHAPTER 03",
+        "CHAPTER 02",
+        "CHAPTER 05",
+        "3. Standard Development 4. Measurement & Plotting",
+        "1. Preparation & Setup 2. Film Exposure",
+        "CHAPTER 04",
+        "CHAPTER 06",
+        "3. The Shoulder Region",
+        "2. The Straight-Line Region",
+        "1. The Toe Region",
+        "3. Motion Picture Production 4. Offset Printing & Graphic Arts",
+        "1. Still Photography 2. Medical Radiography",
+        "CHAPTER 07"
+      ]
+    }
+  },
+  "summary": {
+    "synthetic": {
+      "max_en_wer": 0.8107,
+      "en_wer_pass": false,
+      "max_en_wer_if_lines_reversed": 0.0051,
+      "en_wer_would_pass_if_lines_reversed": true,
+      "max_ar_cer": 0.6815,
+      "ar_cer_pass": false,
+      "max_ar_cer_if_lines_reversed": 0.1318,
+      "ar_cer_would_pass_if_lines_reversed": false,
+      "min_reading_order": 0.0,
+      "reading_order_pass": false,
+      "min_reading_order_if_lines_reversed": 0.1667,
+      "min_page_mapping": 1.0,
+      "page_mapping_pass": true,
+      "min_chapter_recall": 0.0,
+      "chapter_recall_pass": false,
+      "min_lesson_recall": 0.0,
+      "lesson_recall_pass": false,
+      "latin_search_accuracy": 1.0,
+      "latin_search_pass": true,
+      "arabic_normalized_search_accuracy": 0.0,
+      "arabic_normalized_search_pass": false,
+      "table_recall": 0.0,
+      "figure_recall": 1.0
+    },
+    "real_books": {
+      "en_samples": [
+        {
+          "forward": 0.8033,
+          "reversed": 0.1148,
+          "word_recall": 0.9672,
+          "kind": "paragraph",
+          "page": 1,
+          "gt_text": "Photographic Sensitometry is the scientific discipline dedicated to measuring the quantitative response of photosensitive photographic materials to radiant energy. It investigates the exact mathematical relationship between the light incident upon a film or paper emulsion and the resulting optical density after standardized chemical development. Without sensitometry, consistent quality control, predictable exposures, and repeatable laboratory results would be impossible in physical photography.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 1 of 5\ninternationally.\n1987 ISO 6 / ISO 5800\nInternational uni ﬁ cation merging linear and logarithmic systems\n1960s ASA Standard The American Standards Association introduced a linear arithmetic scale.\nGermany.\n1934 DI"
+        },
+        {
+          "forward": 0.5455,
+          "reversed": 0.0909,
+          "word_recall": 0.9697,
+          "kind": "paragraph",
+          "page": 1,
+          "gt_text": "Sensitometric analysis enables precise control over film manufacturing quality, determination of standard speed ratings (ISO, DIN, GOST), evaluation of contrast and exposure latitude, and calibration of medical radiograph exposures to ensure patient safety.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 1 of 5\ninternationally.\n1987 ISO 6 / ISO 5800\nInternational uni ﬁ cation merging linear and logarithmic systems\n1960s ASA Standard The American Standards Association introduced a linear arithmetic scale.\nGermany.\n1934 DI"
+        },
+        {
+          "forward": 0.7143,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 2,
+          "gt_text": "Different international standards have been created over the last century to express the sensitivity (speed) of photosensitive emulsions. Modern systems unify logarithmic and arithmetic scales into dual notation.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 2 of 5\nRelative Humidity 60% $\\pm 5\\%$\nDeveloper Temperature 20.0 °C $\\pm 0.5\\text{ }^\\circ\\text{C}$\nAmbient Temperature 20.0 °C $\\pm 2.0\\text{ }^\\circ\\text{C}$\nColor Temperature 3200 K (Tungsten) / 5500 K (Daylight) $\\p"
+        },
+        {
+          "forward": 0.4375,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 2,
+          "gt_text": "A standard strip containing calibrated neutral density steps, typically increasing in density increments of 0.15 log units per step (representing $1/2$ stop of light attenuation per step across 21 steps).",
+          "extracted_head": "Photographic Sensitometry Textbook Page 2 of 5\nRelative Humidity 60% $\\pm 5\\%$\nDeveloper Temperature 20.0 °C $\\pm 0.5\\text{ }^\\circ\\text{C}$\nAmbient Temperature 20.0 °C $\\pm 2.0\\text{ }^\\circ\\text{C}$\nColor Temperature 3200 K (Tungsten) / 5500 K (Daylight) $\\p"
+        },
+        {
+          "forward": 0.1765,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 3,
+          "gt_text": "Executing a reliable sensitometric analysis requires adherence to strict 4-step experimental protocols to minimize systemic errors.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 3 of 5\nA density increment of +0.3 corresponds to cutting light transmission in half (50% transmission drop).\nD = log ₁₀ ( I ₀ / I )\n($I$):\nOptical Density ($D$) is the common logarithm of the ratio of incident light ($I"
+        },
+        {
+          "forward": 0.0526,
+          "reversed": 0.0,
+          "word_recall": 1.0,
+          "kind": "paragraph",
+          "page": 3,
+          "gt_text": "Optical Density ($D$) is the common logarithm of the ratio of incident light ($I_0$) to transmitted light ($I$):",
+          "extracted_head": "Photographic Sensitometry Textbook Page 3 of 5\nA density increment of +0.3 corresponds to cutting light transmission in half (50% transmission drop).\nD = log ₁₀ ( I ₀ / I )\n($I$):\nOptical Density ($D$) is the common logarithm of the ratio of incident light ($I"
+        },
+        {
+          "forward": 0.9394,
+          "reversed": 0.2727,
+          "word_recall": 0.9091,
+          "kind": "paragraph",
+          "page": 5,
+          "gt_text": "Photographic Sensitometry provides the objective, scientific foundation for controlling optical densities across photographic, film, medical, and printing industries. Mastering the characteristic curve enables exact control over image tone, exposure accuracy, and visual fidelity.",
+          "extracted_head": "Photographic Sensitometry Textbook Page 5 of 5\ncurve enables exact control over image tone, exposure accuracy, and visual ﬁ delity.\ndensities across photographic, ﬁ lm, medical, and printing industries. Mastering the characteristic\nPhotographic Sensitometry pr"
+        }
+      ],
+      "ar_samples": [
+        {
+          "forward": 0.8636,
+          "reversed": 0.8636,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.25,
+          "kind": "title",
+          "page": 1,
+          "gt_text": "علم قياس الحساسية الضوئية",
+          "extracted_head": "ّ\n· 2026 Photographic Sensitometry — . 01 / 55 · INTRODUCTION · UNIVERSITY - LEVEL 01 / 55 · INTRODUCTION ض ﻦﻣ @إ ﻢﻠﻋ ﺮ سﺎﯿﻗ ﻌ يﺬﻟا ﻢﻠﻌﻟا ﺲ*ﻘ( داﻮﻤﻟا ﺘ ءﻮﻀﻠﻟ ﻢﻠﻋ ﻟا A ﺔﻓﺎﺜ ﻟ ةﺮﺿﺎﺤﻣ ا ﺔﯿﺋﻮﻀﻟا ﺎﺠﺘﺳا 0 ﺔ ﺔﯿﻤﯿﻠﻌﺗ ﺔﺳﺎﺴﺤﻟا ﺔﯿﺳﺎﺴﺤﻟا سﺎ%ﻗ ﺔ%ﺋﻮﻀﻟا ﺔ%ﺳﺎﺴﺤﻟا"
+        },
+        {
+          "forward": 0.7759,
+          "reversed": 0.7759,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5455,
+          "kind": "subtitle",
+          "page": 1,
+          "gt_text": "العلم الذي يقيس استجابة المواد الحساسة للضوء — من التعرض إلى الكثافة.",
+          "extracted_head": "ّ\n· 2026 Photographic Sensitometry — . 01 / 55 · INTRODUCTION · UNIVERSITY - LEVEL 01 / 55 · INTRODUCTION ض ﻦﻣ @إ ﻢﻠﻋ ﺮ سﺎﯿﻗ ﻌ يﺬﻟا ﻢﻠﻌﻟا ﺲ*ﻘ( داﻮﻤﻟا ﺘ ءﻮﻀﻠﻟ ﻢﻠﻋ ﻟا A ﺔﻓﺎﺜ ﻟ ةﺮﺿﺎﺤﻣ ا ﺔﯿﺋﻮﻀﻟا ﺎﺠﺘﺳا 0 ﺔ ﺔﯿﻤﯿﻠﻌﺗ ﺔﺳﺎﺴﺤﻟا ﺔﯿﺳﺎﺴﺤﻟا سﺎ%ﻗ ﺔ%ﺋﻮﻀﻟا ﺔ%ﺳﺎﺴﺤﻟا"
+        },
+        {
+          "forward": 0.7692,
+          "reversed": 0.7692,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5,
+          "kind": "heading",
+          "page": 2,
+          "gt_text": "جدول المحتويات",
+          "extracted_head": "و و ت 7 55 ▤ 01 . 05 . 02 DIN ISO GOST. 06 . 03 . 07 . 04 . 7 CHAPTERS · 55 SLIDES . 02 / 55 · TABLE OF CONTENTS · نﻣ نﻣ مﻠﻋ نﻣ ﻰﻟإ ﻰﻟإ سﺎﯾﻗ ﻰﺗﺣ ﺔﻠﺣر ﺔﻌﺑﺳ لوﺻﻓ مﻠﺳﻟاو ﺔﺣﯾرﺷ ﻲﺑطﻟا ةﺄﺷﻧﻟاو ﻊﺑرﻷا ﺔﯾﺟﮭﻧﻣ ﻲﻠﻣﻌﻟا سﺎﯾﻗ ﺔﯾﺋوﺿﻟا ﺔﻓﺎﺛﻛﻟاو ﺔﻓﺎﺛﻛﻟاو نﻣوﻠﻟاو ﻰﻧﺣﻧﻣو ﺔﻣدﻘﻣ م"
+        },
+        {
+          "forward": 0.8049,
+          "reversed": 0.8049,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.625,
+          "kind": "subtitle",
+          "page": 2,
+          "gt_text": "سبعة فصول تأخذك من التعريف حتى التطبيقات العملية",
+          "extracted_head": "و و ت 7 55 ▤ 01 . 05 . 02 DIN ISO GOST. 06 . 03 . 07 . 04 . 7 CHAPTERS · 55 SLIDES . 02 / 55 · TABLE OF CONTENTS · نﻣ نﻣ مﻠﻋ نﻣ ﻰﻟإ ﻰﻟإ سﺎﯾﻗ ﻰﺗﺣ ﺔﻠﺣر ﺔﻌﺑﺳ لوﺻﻓ مﻠﺳﻟاو ﺔﺣﯾرﺷ ﻲﺑطﻟا ةﺄﺷﻧﻟاو ﻊﺑرﻷا ﺔﯾﺟﮭﻧﻣ ﻲﻠﻣﻌﻟا سﺎﯾﻗ ﺔﯾﺋوﺿﻟا ﺔﻓﺎﺛﻛﻟاو ﺔﻓﺎﺛﻛﻟاو نﻣوﻠﻟاو ﻰﻧﺣﻧﻣو ﺔﻣدﻘﻣ م"
+        },
+        {
+          "forward": 0.8235,
+          "reversed": 0.8235,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.3333,
+          "kind": "heading",
+          "page": 10,
+          "gt_text": "أنظمة قياس الحساسية",
+          "extracted_head": "ُ ُ\n02 / 07 · CHAPTER SENSITIVITY MEASUREMENT SYSTEMS DIN ISO GOST — . 7 SLIDES IN THIS CHAPTER 10 / 55 · CHAPTER 02 · SYSTEMS س م ﺟ نﻣ مﻠﻋ نﯾﺑ ﻰﻟإ ﻰﻟإ ﺎ ر فﯾﻛ ﻘ سﺎﯾﻗ ﺗ ﺗ ﺔﻋرﺳ ةدﺎﻣﻟا ﺗ ﻲﻟودﻟا و ﺔﻣظﻧﻷا ﺔﯾﺋوﺿﻟا ﻲﻧﺎﻣﻟﻷا ﻲﺳورﻟا ﺔﯾﺳﺎﺳﺣﻟا ﺔﯾﻓارﻏوﺗوﻔﻟا سﺎﯾﻗ ﺔﻣظﻧأ ﺔﯾﺳ"
+        },
+        {
+          "forward": 0.9176,
+          "reversed": 0.9176,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.5,
+          "kind": "subtitle",
+          "page": 10,
+          "gt_text": "من DIN الألماني إلى ISO الدولي إلى GOST الروسي — كيف تُقاس سرعة المادة الفوتوغرافية وتُترجم بين الأنظمة.",
+          "extracted_head": "ُ ُ\n02 / 07 · CHAPTER SENSITIVITY MEASUREMENT SYSTEMS DIN ISO GOST — . 7 SLIDES IN THIS CHAPTER 10 / 55 · CHAPTER 02 · SYSTEMS س م ﺟ نﻣ مﻠﻋ نﯾﺑ ﻰﻟإ ﻰﻟإ ﺎ ر فﯾﻛ ﻘ سﺎﯾﻗ ﺗ ﺗ ﺔﻋرﺳ ةدﺎﻣﻟا ﺗ ﻲﻟودﻟا و ﺔﻣظﻧﻷا ﺔﯾﺋوﺿﻟا ﻲﻧﺎﻣﻟﻷا ﻲﺳورﻟا ﺔﯾﺳﺎﺳﺣﻟا ﺔﯾﻓارﻏوﺗوﻔﻟا سﺎﯾﻗ ﺔﻣظﻧأ ﺔﯾﺳ"
+        },
+        {
+          "forward": 0.7368,
+          "reversed": 0.7368,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.3333,
+          "kind": "heading",
+          "page": 25,
+          "gt_text": "معايرة وصيانة الأجهزة",
+          "extracted_head": "ّ\nّ } ّ ُ ُ\nّ i ّ\nّ ,  \nّ ّ +\n}\n> ﻖ h ﬂ ﻞ ﻞ  03 · CALIBRATION & MAINTENANCE . . . ✓ PRE - READ ✓ DAILY ✓ WEEKLY ✓ MONTHLY ✓ QUARTERLY ✓ MONTHLY ✓ EACH SESSION ✓ ANNUALLY CALIBRATION & MAINTENANCE 25 / 55 ، ، ﻞ ة  ى J ﻖ ﻖ ﻖ   ﻊ ﺔ  0 ﻪ ﺒ ﺮ  ﻞ  ﻞ ﺠ ﺛ ﻘ ﺸ"
+        },
+        {
+          "forward": 0.8676,
+          "reversed": 0.863,
+          "word_recall": 0.0,
+          "reversed_word_recall": 0.325,
+          "kind": "paragraph",
+          "page": 25,
+          "gt_text": "لضمان دقة النتائج الحساسيمترية، يجب معايرة كل جهاز حساسية وكثافة بشكل دوري مقابل معايير مرجعية قابلة للتتبع، وتُوثَّق في سجل جودة يحتفظ به المختبر. الصيانة الدورية تشمل تنظيف المصدر الضوئي والمصراع والشق الضوئي، وتحقق صفاء العدسات واتزان مصدر الطاقة الكهربائية.",
+          "extracted_head": "ّ\nّ } ّ ُ ُ\nّ i ّ\nّ ,  \nّ ّ +\n}\n> ﻖ h ﬂ ﻞ ﻞ  03 · CALIBRATION & MAINTENANCE . . . ✓ PRE - READ ✓ DAILY ✓ WEEKLY ✓ MONTHLY ✓ QUARTERLY ✓ MONTHLY ✓ EACH SESSION ✓ ANNUALLY CALIBRATION & MAINTENANCE 25 / 55 ، ، ﻞ ة  ى J ﻖ ﻖ ﻖ   ﻊ ﺔ  0 ﻪ ﺒ ﺮ  ﻞ  ﻞ ﺠ ﺛ ﻘ ﺸ"
+        }
+      ]
+    },
+    "gate_passes": false
+  },
+  "environment": {
+    "python": "3.13.15 (main, Sep  1 2026, 14:16:48) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "pypdf": "7.0.0",
+    "pillow": "13.0.0",
+    "sqlalchemy": "2.1.8",
+    "edge_version": "157.0.4341.42",
+    "database": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\test_extraction.db",
+    "storage": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\storage",
+    "isolation": "DATABASE_URL/STORAGE_ROOT point at temp extraction-gate dir; developer app.db untouched",
+    "ocr_provider": "none",
+    "ai_provider": "none",
+    "page_render_dpi": 120
+  },
+  "documents": {
+    "R1_ar_real": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\ar_photographic_sensitometry.pdf",
+      "bytes": 4732450,
+      "pages": 55,
+      "title": "",
+      "producer": "macOS Version 26.4.1 (Build 25E253) Quartz PDFContext",
+      "creator": "",
+      "encrypted": false
+    },
+    "R2_en_real": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\en_photographic_sensitometry.pdf",
+      "bytes": 192336,
+      "pages": 5,
+      "title": "Photographic Sensitometry - Comprehensive Textbook",
+      "producer": "Skia/PDF m136",
+      "creator": "Chromium",
+      "encrypted": false
+    },
+    "F1_english": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\synthetic\\F1_english.pdf",
+      "bytes": 98327,
+      "pages": 12,
+      "title": "Principles of Plant Physiology",
+      "producer": "Skia/PDF m157",
+      "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "encrypted": false
+    },
+    "F2_arabic": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\synthetic\\F2_arabic.pdf",
+      "bytes": 82668,
+      "pages": 12,
+      "title": "أساسيات فسيولوجيا النبات",
+      "producer": "Skia/PDF m157",
+      "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "encrypted": false
+    },
+    "F5_tables_figures": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\synthetic\\F5_tables_figures.pdf",
+      "bytes": 104769,
+      "pages": 8,
+      "title": "Quantitative Methods in Photographic Science",
+      "producer": "Skia/PDF m157",
+      "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "encrypted": false
+    },
+    "F6_mixed": {
+      "file": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\synthetic\\F6_mixed.pdf",
+      "bytes": 82358,
+      "pages": 10,
+      "title": "قياس الحساسية الضوئية / Photographic Sensitometry",
+      "producer": "Skia/PDF m157",
+      "creator": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+      "encrypted": false
+    }
+  },
+  "conclusion": {
+    "gate": "extraction (5.1)",
+    "ready": false,
+    "reason": "Logical reading order is 0% on every fixture and both real books. English WER and Arabic CER far exceed targets as stored. Chapter/lesson detection fails on Arabic and mixed books, table classification is 0/2, and Arabic normalized search is 0/2. Only page mapping and Latin exact search meet their thresholds."
+  }
+}

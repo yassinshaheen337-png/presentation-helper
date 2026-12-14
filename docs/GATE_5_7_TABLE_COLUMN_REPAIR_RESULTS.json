@@ -1,0 +1,820 @@
+{
+  "gate": "5.7",
+  "title": "Gate 5.7 — Real-Book Table, Column and Card Repair Results",
+  "generated_at": "2026-12-09T01:28:40.650918+00:00",
+  "verdict": "PASS",
+  "verdict_reason": "8/8 target structures pass; hashes unchanged=True; extraction text identical=True.",
+  "inputs": {
+    "arabic": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\AAI\\photographic_sensitometry [Autosaved].pdf",
+      "available": true,
+      "bytes": 4732450,
+      "modified": 1794321525.8393734,
+      "sha256_before": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "copy_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate57\\inputs\\arabic.pdf",
+      "copy_sha256": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "page_count_pypdf": 55
+    },
+    "english": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\temp\\Photographic Sensitometry - Educational Book.pdf",
+      "available": true,
+      "bytes": 192336,
+      "modified": 1794330831.3412745,
+      "sha256_before": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "copy_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate57\\inputs\\english.pdf",
+      "copy_sha256": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "page_count_pypdf": 5
+    }
+  },
+  "hashes_after": {
+    "arabic": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\AAI\\photographic_sensitometry [Autosaved].pdf",
+      "sha256": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "unchanged": true
+    },
+    "english": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\temp\\Photographic Sensitometry - Educational Book.pdf",
+      "sha256": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "unchanged": true
+    }
+  },
+  "environment": {
+    "os": "nt",
+    "python": "3.13.15 (main, Sep  1 2026, 14:16:48) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\BAHR-STOR\\Documents\\presentation helper\\backend\\.venv\\Scripts\\python.exe",
+    "database_url": "sqlite:///C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate57/gate57.db",
+    "storage_root": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate57\\storage",
+    "page_render_dpi": 140,
+    "ocr_render_dpi": 300,
+    "ocr_provider": "tesseract",
+    "tesseract_cmd": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "tesseract_languages": "ara+eng",
+    "tesseract_provider_available": true,
+    "tesseract_provider_class": "TesseractOcrProvider",
+    "tesseract_effective_languages": "ara+eng",
+    "ai_provider": "none",
+    "pipeline_version": "pipeline-1.2",
+    "source_hashes_recorded": true
+  },
+  "migration": {
+    "command": "C:\\Users\\BAHR-STOR\\Documents\\presentation helper\\backend\\.venv\\Scripts\\python.exe -m alembic upgrade head",
+    "returncode": 0,
+    "seconds": 1.447,
+    "stdout": "",
+    "stderr": "INFO  [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO  [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO  [alembic.runtime.migration] Running upgrade  -> b33515c8e35a, initial schema\nINFO  [alembic.runtime.migration] Running upgrade b33515c8e35a -> 7c1f4a2d9b60, add raw_text_original to book_pages\nINFO  [alembic.runtime.migration] Running upgrade 7c1f4a2d9b60 -> 9a4f2c7d8e10, add OCR readiness and search fields\nINFO  [alembic.runtime.migration] Running upgrade 9a4f2c7d8e10 -> c4b7e1a9d2f3, add page layout snapshots",
+    "db_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate57\\gate57.db",
+    "db_bytes": 376832
+  },
+  "pipeline_run": {
+    "arabic_seconds": 170.712,
+    "english_seconds": 3.805,
+    "arabic_peak_mb": 191.313,
+    "english_peak_mb": 7.212,
+    "layout_versions": {
+      "arabic": [
+        "layout-1.1"
+      ],
+      "english": [
+        "layout-1.1"
+      ]
+    }
+  },
+  "metrics": {
+    "structural": {
+      "before": {
+        "AR11": false,
+        "AR15": false,
+        "AR41": false,
+        "EN1": false,
+        "EN2": false,
+        "EN3": true,
+        "EN4": false,
+        "EN5": false
+      },
+      "after": {
+        "AR11": true,
+        "AR15": true,
+        "AR41": true,
+        "EN1": true,
+        "EN2": true,
+        "EN3": true,
+        "EN4": true,
+        "EN5": true
+      },
+      "targets": {
+        "AR11": {
+          "label": "no false table; formula present",
+          "expected": "0 tables; formula role present",
+          "passed": true,
+          "observed": {
+            "table_count_text": 0,
+            "table_count_ocr": 0,
+            "roles_text": [
+              "heading",
+              "heading",
+              "paragraph",
+              "paragraph",
+              "paragraph",
+              "paragraph",
+              "paragraph",
+              "paragraph",
+              "paragraph",
+              "formula",
+              "paragraph",
+              "footer"
+            ]
+          }
+        },
+        "AR15": {
+          "label": "8x4 RTL conversion table",
+          "expected": "rows=8 cols=4; header ISO/ASA/DIN/GOST; 22..1600",
+          "passed": true,
+          "observed": {
+            "table_count": 1,
+            "dims": [
+              8,
+              4
+            ],
+            "header_logical": [
+              "ISO",
+              "ASA",
+              "DIN",
+              "GOST"
+            ],
+            "first_cell": "22",
+            "last_cell": "1600"
+          }
+        },
+        "AR41": {
+          "label": "three RTL cards, no false table",
+          "expected": "0 tables; 3 card columns; TOE/STRAIGHT/SHOULDER separate",
+          "passed": true,
+          "observed": {
+            "table_count_text": 0,
+            "table_count_ocr": 0,
+            "card_columns": 3,
+            "card_headings": [
+              true,
+              true,
+              true
+            ]
+          }
+        },
+        "EN1": {
+          "label": "5x3 history table, footer separate",
+          "expected": "rows=5 cols=3; header Year..; footer outside table",
+          "passed": true,
+          "observed": {
+            "table_count": 1,
+            "dims": [
+              5,
+              3
+            ],
+            "header": [
+              "Year",
+              "Milestone",
+              "Signi ﬁ cance"
+            ],
+            "footer_role": true,
+            "first_cell": "1890"
+          }
+        },
+        "EN2": {
+          "label": "4x4 standards + 5x3 lab tables",
+          "expected": "tables (4,4) and (5,3); four headers; ISO 100/21° in col 3",
+          "passed": true,
+          "observed": {
+            "table_count": 2,
+            "dims": [
+              [
+                4,
+                4
+              ],
+              [
+                5,
+                3
+              ]
+            ],
+            "header_logical": [
+              "System",
+              "Scale Type",
+              "Formula / Rule",
+              "Standard Equivalent"
+            ],
+            "equivalent_cell": "ISO 100/21°"
+          }
+        },
+        "EN3": {
+          "label": "two procedure columns + formulas (positive control)",
+          "expected": "no table; >=2 columns; H = E x t and D = log formulas",
+          "passed": true,
+          "observed": {
+            "table_count": 0,
+            "columns": 2,
+            "formula_texts": [
+              "H = E × t (lux-seconds)",
+              "Bunsen-Roscoe Law of Reciprocity: The photochemical outcome remains constant as long as the product of intensity and exposure duration is constant ($E_1 \\times t_1 = E_2 \\times t_2$).",
+              "D = log ₁₀ ( I ₀ / I )"
+            ]
+          }
+        },
+        "EN4": {
+          "label": "5x3 photometry table, footer separate",
+          "expected": "rows=5 cols=3; footer outside table",
+          "passed": true,
+          "observed": {
+            "table_count": 1,
+            "dims": [
+              5,
+              3
+            ],
+            "header": [
+              "Property",
+              "Radiometry",
+              "Photometry"
+            ]
+          }
+        },
+        "EN5": {
+          "label": "5x3 formula table + separate application columns",
+          "expected": "table 5x3; Still/Medical in different blocks",
+          "passed": true,
+          "observed": {
+            "table_count": 1,
+            "dims": [
+              5,
+              3
+            ],
+            "application_columns": 2,
+            "still_separate": true,
+            "medical_separate": true
+          }
+        }
+      },
+      "passed": [
+        "AR11",
+        "AR15",
+        "AR41",
+        "EN1",
+        "EN2",
+        "EN3",
+        "EN4",
+        "EN5"
+      ],
+      "failed": []
+    },
+    "recognition": {
+      "recomputed": false,
+      "reason": "Layout changes must not alter extraction. The OCR text (Arabic) and text-layer extraction (English) were compared page by page against the Gate 5.6 snapshot; when identical, Gate 5.6 CER/WER carry forward exactly.",
+      "identity": {
+        "arabic": {
+          "field": "ocr_text",
+          "pages": 55,
+          "mismatches": [],
+          "identical": true
+        },
+        "english": {
+          "field": "raw_text",
+          "pages": 5,
+          "mismatches": [],
+          "identical": true
+        }
+      }
+    },
+    "block_role_counts": {
+      "arabic": {
+        "paragraph": 554,
+        "heading": 244,
+        "footer": 103,
+        "header": 1,
+        "formula": 32,
+        "page_number": 19,
+        "table": 11,
+        "list_item": 5
+      },
+      "english": {
+        "paragraph": 32,
+        "heading": 21,
+        "table": 5,
+        "footer": 5,
+        "list_item": 11,
+        "formula": 3
+      }
+    },
+    "table_inventory": [
+      {
+        "book": "arabic",
+        "page": 2,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "- J",
+          "\\",
+          "J‏"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 7,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "الفوتوغرافي التصوير",
+          "",
+          "السينما صناعة"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 8,
+        "source": "text",
+        "rows": 4,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "دﻠﯾﻔﯾردو  رﺗروھ",
+          "ASA مﺎظﻧ",
+          ""
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 8,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 5,
+        "rtl": true,
+        "header_logical": [
+          "ودريفيلد هورتر",
+          "DINU",
+          "ASA",
+          "ISO معيار6‎",
+          "الرقمية الحساسية"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 14,
+        "source": "text",
+        "rows": 6,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "ﺔﻧرﺎﻘﻣﻟا  ﮫﺟو",
+          "ISO",
+          "GOST"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 14,
+        "source": "ocr",
+        "rows": 4,
+        "cols": 4,
+        "rtl": true,
+        "header_logical": [
+          "المضاعفة قاعدة",
+          "2x = 93 كل‎",
+          "الرقم في 2# كل",
+          "الرقم في 2x‏ كل"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 15,
+        "source": "text",
+        "rows": 8,
+        "cols": 4,
+        "rtl": true,
+        "header_logical": [
+          "ISO",
+          "ASA",
+          "DIN",
+          "GOST"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 15,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 5,
+        "rtl": true,
+        "header_logical": [
+          "ISO",
+          "ASA",
+          "DIN",
+          "GOST",
+          "التحويل قواعد"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 15,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 4,
+        "rtl": false,
+        "header_logical": [
+          "90",
+          "21°",
+          "100",
+          "100"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 22,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "-0.000",
+          "1+",
+          "8قراءة"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 24,
+        "source": "text",
+        "rows": 3,
+        "cols": 4,
+        "rtl": true,
+        "header_logical": [
+          "20  ± 2",
+          "60  ± 5%",
+          "3200K",
+          ""
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 25,
+        "source": "text",
+        "rows": 5,
+        "cols": 5,
+        "rtl": true,
+        "header_logical": [
+          "تاﺪﻌﻤﻟا 03  ·",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 25,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "7‏",
+          "NN",
+          "4"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 30,
+        "source": "text",
+        "rows": 3,
+        "cols": 4,
+        "rtl": true,
+        "header_logical": [
+          "ﺮ ﻬ ّ ﻈ ﻣ",
+          "‹",
+          "‹",
+          "ﻔﺠﺗو  [  ﻒ ﺴﻏ  [  ﻞ"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 31,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "القياس +",
+          "لرسم |",
+          "z Lawl‏ رح"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 33,
+        "source": "ocr",
+        "rows": 6,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "الشائع",
+          "طريداقة",
+          "التجتب"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 40,
+        "source": "text",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "مﺪﻘﻟا",
+          "ﻟا  s  ﻒﺘ  ↗",
+          ""
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 40,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 4,
+        "rtl": true,
+        "header_logical": [
+          "القدم",
+          "1",
+          "المستقيم",
+          "الكتف"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 45,
+        "source": "text",
+        "rows": 3,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "ﻒﯿﻄﻟا ﻞﻛ ✦",
+          "300  – 2500 nm",
+          "W / W · m ⁻ ²"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 46,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 5,
+        "rtl": false,
+        "header_logical": [
+          "PEAK -",
+          "555 nm",
+          ".",
+          "٠.",
+          "FUNCTION"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 49,
+        "source": "text",
+        "rows": 9,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "سﺎﯿﻘﻟا 06  ·",
+          "",
+          ""
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 49,
+        "source": "ocr",
+        "rows": 3,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "CHAPTER",
+          "06",
+          "- COMPARISON"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 50,
+        "source": "text",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "ﺼﺘﻟا  z O  ﺮ",
+          "J K ,  ا ﺮ ﻏ ﻮ ﺗ ﻮ ﻔ ﻟ ا",
+          "•"
+        ]
+      },
+      {
+        "book": "arabic",
+        "page": 52,
+        "source": "text",
+        "rows": 3,
+        "cols": 3,
+        "rtl": true,
+        "header_logical": [
+          "ﺼﺘﻟا  ¥ 5  ﺮ",
+          "< > =",
+          "ƒ ﻄ ﻟ ا"
+        ]
+      },
+      {
+        "book": "english",
+        "page": 1,
+        "source": "text",
+        "rows": 5,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "Year",
+          "Milestone",
+          "Signi ﬁ cance"
+        ]
+      },
+      {
+        "book": "english",
+        "page": 2,
+        "source": "text",
+        "rows": 4,
+        "cols": 4,
+        "rtl": false,
+        "header_logical": [
+          "System",
+          "Scale Type",
+          "Formula / Rule",
+          "Standard Equivalent"
+        ]
+      },
+      {
+        "book": "english",
+        "page": 2,
+        "source": "text",
+        "rows": 5,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "Parameter",
+          "Standard Speci ﬁ cation",
+          "Tolerance"
+        ]
+      },
+      {
+        "book": "english",
+        "page": 4,
+        "source": "text",
+        "rows": 5,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "Property",
+          "Radiometry",
+          "Photometry"
+        ]
+      },
+      {
+        "book": "english",
+        "page": 5,
+        "source": "text",
+        "rows": 5,
+        "cols": 3,
+        "rtl": false,
+        "header_logical": [
+          "Concept",
+          "Formula",
+          "Units / Notes"
+        ]
+      }
+    ]
+  },
+  "evidence_integrity": {
+    "raw_text_original_present": {
+      "arabic": 55,
+      "english": 5,
+      "arabic_pages_where_raw_equals_original": 0,
+      "english_pages_where_raw_equals_original": 0
+    },
+    "ocr_text_separate": {
+      "arabic_pages_with_ocr_text": 55,
+      "arabic_pages_where_raw_equals_ocr": 0,
+      "english_pages_with_ocr_text": 0
+    },
+    "review_state": {
+      "arabic_all_pages_needs_review": true,
+      "arabic_all_pages_ocr_candidate": true,
+      "english_no_pages_needs_review": true,
+      "book_statuses": {
+        "arabic": "needs_review",
+        "english": "ready"
+      }
+    },
+    "correction_audit": {
+      "book_id": "b7d3194c-b959-41ef-9875-2f888337e47c",
+      "page_number": 1,
+      "patch_status": 200,
+      "corrected_by": "a418e5e9-1e14-47d0-8b64-a19b16ea2ff0",
+      "corrected_at": "2026-12-09T01:27:18.357339",
+      "needs_review_after": false,
+      "text_contains_marker": true,
+      "raw_text_original_changed": false,
+      "layout_rows_after_correction": 110,
+      "audit": [
+        {
+          "action": "page.manual_text",
+          "user_id": "a418e5e9-1e14-47d0-8b64-a19b16ea2ff0",
+          "created_at": "2026-12-09T01:27:18.355432",
+          "meta": {
+            "page": 1,
+            "chars": 284
+          }
+        },
+        {
+          "action": "page.resolve_review",
+          "user_id": "a418e5e9-1e14-47d0-8b64-a19b16ea2ff0",
+          "created_at": "2026-12-09T01:27:18.359915",
+          "meta": {
+            "page": 1,
+            "note": "Gate 5.7 manual review"
+          }
+        }
+      ],
+      "book_status": "needs_review"
+    }
+  },
+  "regressions_found": [],
+  "performance": {
+    "arabic_seconds": 170.712,
+    "english_seconds": 3.805,
+    "arabic_peak_mb": 191.313,
+    "english_peak_mb": 7.212
+  },
+  "project_checks": {
+    "backend_ruff": "pass",
+    "backend_pytest": "pass",
+    "frontend_test": "pass (3 files, 9 tests)",
+    "frontend_lint": "pass (existing warnings only)",
+    "frontend_build": "pass",
+    "fresh_alembic_migration": {
+      "returncode": 0,
+      "seconds": 1.706,
+      "head": "c4b7e1a9d2f3",
+      "page_layouts_present": true,
+      "indexes": [
+        "sqlite_autoindex_page_layouts_1",
+        "sqlite_autoindex_page_layouts_2",
+        "ix_page_layouts_workspace_id",
+        "ix_page_layouts_book_id",
+        "ix_page_layouts_page_id",
+        "ix_page_layouts_book_page"
+      ]
+    },
+    "gate57_real_book_tests": "12 pass",
+    "gate57_synthetic_tests": "4 pass",
+    "gate56_harness_note": "pypdf writes 'Ignoring wrong pointing object ...' to stderr; PowerShell may surface exit code 1 even when the JSON snapshot is written. The snapshot and downstream checks completed."
+  },
+  "limitations": [
+    "The operative Arabic layout is the text-layer snapshot; that is the snapshot from which content blocks are built and the one that now yields the 8x4 AR 15 table. The OCR snapshot is kept side by side for review and still fragments that table because its token geometry differs; this was also true in Gate 5.6 and is not a regression.",
+    "Recognition (CER/WER) was not recomputed. OCR text for all 55 Arabic pages and the text extraction for all 5 English pages are byte-identical to Gate 5.6, so the Gate 5.6 recognition values carry forward unchanged. Layout gains are not claimed as recognition gains.",
+    "Arabic pages remain review-gated; no OCR text was promoted and no page became verified evidence.",
+    "Table detection is conservative: short three-row card-like runs with weak column support can still be marginal. The rules were tuned to the measured failures, not to arbitrary layouts.",
+    "The isolated harness reuses the Gate 5.6 run shape; page images are temp artifacts."
+  ],
+  "raw_snapshot": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate57\\gate57_raw.json",
+  "gate56_comparison": {
+    "before_passed": [
+      "EN3"
+    ],
+    "after_passed": [
+      "AR11",
+      "AR15",
+      "AR41",
+      "EN1",
+      "EN2",
+      "EN3",
+      "EN4",
+      "EN5"
+    ],
+    "improved": [
+      "AR11",
+      "AR15",
+      "AR41",
+      "EN1",
+      "EN2",
+      "EN4",
+      "EN5"
+    ],
+    "still_failing": [],
+    "regressed": [],
+    "baseline_verdict": "CONDITIONAL PASS",
+    "baseline_source": "docs\\GATE_5_6_REAL_BOOK_REVALIDATION_RESULTS.json"
+  }
+}

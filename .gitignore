@@ -1,0 +1,73 @@
+# Secrets and local configuration
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+*.local
+
+# Python
+backend/.venv/
+.venv/
+venv/
+ENV/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+backend/app.db
+
+# Private document storage (uploaded originals, rendered pages, assets)
+# Keep the directory skeleton, never its contents.
+storage/*
+!storage/.gitkeep
+!storage/originals/
+!storage/page_images/
+!storage/assets/
+!storage/exports/
+storage/originals/*
+storage/page_images/*
+storage/assets/*
+storage/exports/*
+!storage/originals/.gitkeep
+!storage/page_images/.gitkeep
+!storage/assets/.gitkeep
+!storage/exports/.gitkeep
+
+# Node / frontend build
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+frontend/coverage/
+coverage/
+*.tsbuildinfo
+
+# Logs / temporary files
+*.log
+logs/
+tmp/
+temp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Export artifacts created manually
+*.pptx
+
+# Stray local clone of this repository (not part of the project)
+/presentation helper/

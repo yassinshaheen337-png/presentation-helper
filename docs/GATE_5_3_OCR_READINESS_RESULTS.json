@@ -1,0 +1,695 @@
+{
+  "gate": "5.3",
+  "title": "OCR Readiness & Evidence Integrity",
+  "status": "pass_with_limitations",
+  "generated_at": "2026-11-18T13:02:47.612333+00:00",
+  "environment": {
+    "os": "Windows (PowerShell)",
+    "python": "3.13.15 (backend/.venv)",
+    "database": "isolated SQLite at %TEMP%/opencode/gate53/gate53.db",
+    "storage": "%TEMP%/opencode/gate53/storage",
+    "pipeline_version": "pipeline-1.1",
+    "ocr_provider": "none",
+    "ocr_executed": false,
+    "ocr_engine_installed": false
+  },
+  "scope": {
+    "in_scope": [
+      "OCR/manual-review routing independent of character count",
+      "Arabic corruption signals and contextual script-variant handling",
+      "Notation-safe evidence normalization and separate search normalization",
+      "Evidence eligibility and export blocking for unreviewed pages",
+      "OCR provider readiness inspection without installation or execution",
+      "Regression across synthetic and real books on isolated DB/storage"
+    ],
+    "out_of_scope": [
+      "Installing Tesseract or language data",
+      "Running OCR on any page",
+      "Producing or fabricating OCR text"
+    ]
+  },
+  "root_causes": [
+    {
+      "id": "RC-1",
+      "finding": "OCR was invoked only when the page had fewer than 40 characters.",
+      "impact": "Long but corrupted Arabic pages were never routed to OCR or manual review.",
+      "fix": "Routing now uses a quality/layout decision (ocr_candidate_decision) and always includes every needs_review page."
+    },
+    {
+      "id": "RC-2",
+      "finding": "The quality classifier ignored U+06CC/U+06BE substitutions, short-token distributions, and merged columns.",
+      "impact": "Nine real Arabic pages (2,3,4,5,7,11,12,13,15) were false negatives.",
+      "fix": "Added contextual script-variant, short-token, single-character, column-merge, and bracket signals with explainable reasons."
+    },
+    {
+      "id": "RC-3",
+      "finding": "Whole-string NFKC was applied to navigable/evidence text.",
+      "impact": "H₂O became H2O, x² became x2, ½ became 1⁄2, and ① became 1.",
+      "fix": "Evidence normalization now maps only Arabic presentation forms and Latin ligatures; aggressive NFKC is confined to search_text."
+    },
+    {
+      "id": "RC-4",
+      "finding": "OCR output replaced raw_text, and any page with text could become evidence.",
+      "impact": "Unreviewed OCR could silently overwrite the source layer and support a verified claim.",
+      "fix": "OCR text is stored separately, the original text layer is preserved, and needs_review/ocr_candidate/OCR-method pages are ineligible evidence."
+    },
+    {
+      "id": "RC-5",
+      "finding": "Search folded Arabic letters in the evidence column and did not handle Persian-shaped variants.",
+      "impact": "Standard-keyboard Arabic queries missed the real book, and search depended on the displayed text.",
+      "fix": "Added ContentBlock.search_text, search_normalize (NFKC + Arabic/script folding), and search now runs only against that column."
+    }
+  ],
+  "files_changed": [
+    "backend/app/integrations/documents/text_processing.py",
+    "backend/app/integrations/documents/pdf.py",
+    "backend/app/services/processing.py",
+    "backend/app/models/library.py",
+    "backend/migrations/versions/9a4f2c7d8e10_add_ocr_readiness_fields.py",
+    "backend/app/schemas/books.py",
+    "backend/app/api/v1/books.py",
+    "backend/app/services/book_service.py",
+    "backend/app/services/verification.py",
+    "backend/app/services/presentation_service.py",
+    "backend/app/repositories/books.py",
+    "backend/app/core/config.py",
+    "backend/app/tests/test_ocr_readiness.py",
+    "frontend/src/types/index.ts",
+    "frontend/src/features/books/BookWorkspacePage.tsx",
+    "frontend/src/locales/en.ts",
+    "frontend/src/locales/ar.ts",
+    ".env.example"
+  ],
+  "fields_added": {
+    "book_pages": [
+      "ocr_candidate",
+      "ocr_candidate_reason",
+      "ocr_text",
+      "ocr_state",
+      "corrected_by",
+      "corrected_at"
+    ],
+    "content_blocks": [
+      "search_text"
+    ],
+    "settings": [
+      "ocr_render_dpi (default 300)"
+    ]
+  },
+  "classifier": {
+    "definition": {
+      "ground_truth_positive": "All 55 pages of the real Arabic book are treated as genuinely corrupt, per the Gate 5.2 audit (46 flagged + 9 false negatives).",
+      "ground_truth_negative": "All 47 pages of F1, F2, F5, F6, and R2 are treated as healthy, per visual/manual review in Gate 5.2."
+    },
+    "candidate_recall_real_arabic": 1.0,
+    "candidate_true_positives": 55,
+    "candidate_total_positives": 55,
+    "healthy_pages": 47,
+    "healthy_false_positives": 0,
+    "candidate_precision_on_healthy": 1.0,
+    "is_corrupt_true_positives_real_arabic": 48,
+    "is_corrupt_recall_real_arabic": 0.8727,
+    "previously_unflagged_regression_pages": {
+      "2": {
+        "candidate": true,
+        "char_count": 668,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x21, U+06BE x5); Mixed-column layout detected on 11 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 63,
+          "short_token_ratio": 0.1587,
+          "single_char_token_ratio": 0.0476,
+          "farsi_yeh": 21,
+          "heh_doachashmee": 5,
+          "persian_specific": 0,
+          "column_merge_lines": 4,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "3": {
+        "candidate": true,
+        "char_count": 298,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x12, U+06BE x5); Mixed-column layout detected on 3 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 23,
+          "short_token_ratio": 0.2174,
+          "single_char_token_ratio": 0.0,
+          "farsi_yeh": 12,
+          "heh_doachashmee": 5,
+          "persian_specific": 0,
+          "column_merge_lines": 0,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "4": {
+        "candidate": true,
+        "char_count": 995,
+        "reason": "Page is already flagged for human review; 2 reversed bracket pair(s) suggest interleaved or mirrored text; Arabic script variants suggest substituted letters (U+06CC x39, U+06BE x9); Unusual short-token distribution (36% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 11 line(s); reading order may be broken; Corrupted bracket/punctuation order (2 reversed pair(s))",
+        "signals": {
+          "arabic_tokens": 115,
+          "short_token_ratio": 0.3565,
+          "single_char_token_ratio": 0.1565,
+          "farsi_yeh": 39,
+          "heh_doachashmee": 9,
+          "persian_specific": 0,
+          "column_merge_lines": 1,
+          "reversed_bracket_pairs": 2,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": true,
+          "reasons": [
+            "2 reversed bracket pair(s) suggest interleaved or mirrored text"
+          ]
+        }
+      },
+      "5": {
+        "candidate": true,
+        "char_count": 769,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x28, U+06BE x2); Unusual short-token distribution (41% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 12 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 98,
+          "short_token_ratio": 0.4082,
+          "single_char_token_ratio": 0.1531,
+          "farsi_yeh": 28,
+          "heh_doachashmee": 2,
+          "persian_specific": 0,
+          "column_merge_lines": 0,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "7": {
+        "candidate": true,
+        "char_count": 595,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x20, U+06BE x3); Mixed-column layout detected on 8 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 65,
+          "short_token_ratio": 0.1692,
+          "single_char_token_ratio": 0.0,
+          "farsi_yeh": 20,
+          "heh_doachashmee": 3,
+          "persian_specific": 0,
+          "column_merge_lines": 2,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "11": {
+        "candidate": true,
+        "char_count": 733,
+        "reason": "Page is already flagged for human review; Unusual short-token distribution (51% of Arabic tokens are three letters or fewer); Arabic script variants suggest substituted letters (U+06CC x17, U+06BE x1); Mixed-column layout detected on 7 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 75,
+          "short_token_ratio": 0.5067,
+          "single_char_token_ratio": 0.2267,
+          "farsi_yeh": 17,
+          "heh_doachashmee": 1,
+          "persian_specific": 0,
+          "column_merge_lines": 1,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 2,
+          "is_corrupt": true,
+          "reasons": [
+            "Unusual short-token distribution (51% of Arabic tokens are three letters or fewer)"
+          ]
+        }
+      },
+      "12": {
+        "candidate": true,
+        "char_count": 789,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x21, U+06BE x1); Unusual short-token distribution (44% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 10 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 79,
+          "short_token_ratio": 0.443,
+          "single_char_token_ratio": 0.2278,
+          "farsi_yeh": 21,
+          "heh_doachashmee": 1,
+          "persian_specific": 0,
+          "column_merge_lines": 0,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 2,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "13": {
+        "candidate": true,
+        "char_count": 757,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x24, U+06BE x1); Unusual short-token distribution (41% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 10 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 75,
+          "short_token_ratio": 0.4133,
+          "single_char_token_ratio": 0.2,
+          "farsi_yeh": 24,
+          "heh_doachashmee": 1,
+          "persian_specific": 0,
+          "column_merge_lines": 0,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      },
+      "15": {
+        "candidate": true,
+        "char_count": 569,
+        "reason": "Arabic script variants suggest substituted letters (U+06CC x15, U+06BE x0); Unusual short-token distribution (35% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 8 line(s); reading order may be broken",
+        "signals": {
+          "arabic_tokens": 34,
+          "short_token_ratio": 0.3529,
+          "single_char_token_ratio": 0.0882,
+          "farsi_yeh": 15,
+          "heh_doachashmee": 0,
+          "persian_specific": 0,
+          "column_merge_lines": 0,
+          "reversed_bracket_pairs": 0,
+          "unbalanced_bracket_lines": 0,
+          "is_corrupt": false,
+          "reasons": []
+        }
+      }
+    },
+    "by_case": {
+      "F1_english": {
+        "pages": 12,
+        "needs_review": 0,
+        "candidates": 0,
+        "corrupt": 0,
+        "chars": 4597,
+        "old_chars": 4597,
+        "blocks": 29,
+        "old_blocks": 29,
+        "reason_categories": {
+          "script_variant": 0,
+          "short_token": 0,
+          "single_char": 0,
+          "column_merge": 0,
+          "brackets": 0,
+          "flagged": 0,
+          "empty": 0
+        }
+      },
+      "F2_arabic": {
+        "pages": 12,
+        "needs_review": 0,
+        "candidates": 0,
+        "corrupt": 0,
+        "chars": 3879,
+        "old_chars": 3879,
+        "blocks": 29,
+        "old_blocks": 29,
+        "reason_categories": {
+          "script_variant": 0,
+          "short_token": 0,
+          "single_char": 0,
+          "column_merge": 0,
+          "brackets": 0,
+          "flagged": 0,
+          "empty": 0
+        }
+      },
+      "F5_tables_figures": {
+        "pages": 8,
+        "needs_review": 0,
+        "candidates": 0,
+        "corrupt": 0,
+        "chars": 2903,
+        "old_chars": 2903,
+        "blocks": 23,
+        "old_blocks": 23,
+        "reason_categories": {
+          "script_variant": 0,
+          "short_token": 0,
+          "single_char": 0,
+          "column_merge": 0,
+          "brackets": 0,
+          "flagged": 0,
+          "empty": 0
+        }
+      },
+      "F6_mixed": {
+        "pages": 10,
+        "needs_review": 0,
+        "candidates": 0,
+        "corrupt": 0,
+        "chars": 3153,
+        "old_chars": 3153,
+        "blocks": 22,
+        "old_blocks": 22,
+        "reason_categories": {
+          "script_variant": 0,
+          "short_token": 0,
+          "single_char": 0,
+          "column_merge": 0,
+          "brackets": 0,
+          "flagged": 0,
+          "empty": 0
+        }
+      },
+      "R1_ar_real": {
+        "pages": 55,
+        "needs_review": 55,
+        "candidates": 55,
+        "corrupt": 48,
+        "chars": 48219,
+        "old_chars": 48194,
+        "blocks": 686,
+        "old_blocks": 686,
+        "reason_categories": {
+          "script_variant": 19,
+          "short_token": 51,
+          "single_char": 45,
+          "column_merge": 54,
+          "brackets": 18,
+          "flagged": 48,
+          "empty": 0
+        }
+      },
+      "R2_en_real": {
+        "pages": 5,
+        "needs_review": 0,
+        "candidates": 0,
+        "corrupt": 0,
+        "chars": 7826,
+        "old_chars": 7826,
+        "blocks": 84,
+        "old_blocks": 84,
+        "reason_categories": {
+          "script_variant": 0,
+          "short_token": 0,
+          "single_char": 0,
+          "column_merge": 0,
+          "brackets": 0,
+          "flagged": 0,
+          "empty": 0
+        }
+      }
+    }
+  },
+  "routing": {
+    "F1_english": {
+      "pages": 12,
+      "needs_review": 0,
+      "ocr_candidates": 0,
+      "corrupt_by_quality_classifier": 0
+    },
+    "F2_arabic": {
+      "pages": 12,
+      "needs_review": 0,
+      "ocr_candidates": 0,
+      "corrupt_by_quality_classifier": 0
+    },
+    "F5_tables_figures": {
+      "pages": 8,
+      "needs_review": 0,
+      "ocr_candidates": 0,
+      "corrupt_by_quality_classifier": 0
+    },
+    "F6_mixed": {
+      "pages": 10,
+      "needs_review": 0,
+      "ocr_candidates": 0,
+      "corrupt_by_quality_classifier": 0
+    },
+    "R1_ar_real": {
+      "pages": 55,
+      "needs_review": 55,
+      "ocr_candidates": 55,
+      "corrupt_by_quality_classifier": 48
+    },
+    "R2_en_real": {
+      "pages": 5,
+      "needs_review": 0,
+      "ocr_candidates": 0,
+      "corrupt_by_quality_classifier": 0
+    }
+  },
+  "scientific_notation": {
+    "preserved_evidence_text": true,
+    "search_H2O_finds_H₂O": [
+      [
+        1,
+        true
+      ]
+    ],
+    "search_x²_finds_x²": [
+      [
+        1,
+        true
+      ]
+    ],
+    "evidence_verification": {
+      "status": "verified",
+      "explanation": "100% of the claim's significant words appear in the linked source text, and all numbers match.",
+      "evidence_text": "الماء هو H₂O والطاقة x² والنسبة ½ والرمز ① والمجموع ∑."
+    },
+    "unit_regressions": [
+      "H₂O, x², ½, ①, ∑, √, ∫, ≤, ≥, ±, °C preserved by evidence_normalize",
+      "search_normalize maps H₂O->h2o, x²->x2, ١٢٣->123, أساسيات->اساسيات"
+    ]
+  },
+  "evidence_integrity": {
+    "original_text_preserved": {
+      "raw_text_len": 668,
+      "raw_text_original_len": 662,
+      "ocr_text_present": false,
+      "ocr_state": "unavailable",
+      "extraction_method": "text",
+      "raw_text_equals_original": false
+    },
+    "corrupt_page": {
+      "openable": true,
+      "page_number": 2,
+      "eligible": false,
+      "reason": "Page 2 needs review"
+    },
+    "corrupt_page_verification": {
+      "status": "needs_human_review",
+      "blocking": true,
+      "explanation": "All linked evidence pages are flagged for review, contain OCR text, or have no reliable text layer, so the claim cannot be verified. Reasons: Page 2 needs review."
+    },
+    "corrupt_page_export_blocked": true,
+    "corrected_page": {
+      "eligible": true,
+      "reason": ""
+    },
+    "corrected_page_verification": {
+      "status": "verified",
+      "blocking": false
+    },
+    "rules": [
+      "needs_review pages are ineligible evidence",
+      "ocr_candidate pages are ineligible evidence",
+      "pages with extraction_method ocr or none are ineligible evidence",
+      "if every linked page is ineligible the claim becomes needs_human_review (blocking)",
+      "human corrections record corrected_by, corrected_at, and an audit log entry"
+    ]
+  },
+  "search": {
+    "real_arabic_queries": {
+      "الحساسية": 36,
+      "الضوئية": 26,
+      "قياس": 35
+    },
+    "synthetic_ground_truth_pages": {
+      "البناء الضوئي": [
+        2,
+        4,
+        12
+      ],
+      "الكلوروفيل": [
+        2
+      ],
+      "دورة كالفن": [
+        4,
+        5,
+        6
+      ],
+      "الانشائي": [
+        10,
+        12
+      ],
+      "الميتوكوندريا": [
+        2,
+        9
+      ],
+      "الاساسية": [
+        1,
+        12
+      ]
+    },
+    "storage": "ContentBlock.search_text stores the lossy normalized form; block.text remains the evidence text."
+  },
+  "regression": {
+    "per_case": {
+      "F1_english": {
+        "pages": 12,
+        "chars_new": 4597,
+        "chars_gate52": 4597,
+        "blocks_new": 29,
+        "blocks_gate52": 29,
+        "char_delta": 0,
+        "block_delta": 0
+      },
+      "F2_arabic": {
+        "pages": 12,
+        "chars_new": 3879,
+        "chars_gate52": 3879,
+        "blocks_new": 29,
+        "blocks_gate52": 29,
+        "char_delta": 0,
+        "block_delta": 0
+      },
+      "F5_tables_figures": {
+        "pages": 8,
+        "chars_new": 2903,
+        "chars_gate52": 2903,
+        "blocks_new": 23,
+        "blocks_gate52": 23,
+        "char_delta": 0,
+        "block_delta": 0
+      },
+      "F6_mixed": {
+        "pages": 10,
+        "chars_new": 3153,
+        "chars_gate52": 3153,
+        "blocks_new": 22,
+        "blocks_gate52": 22,
+        "char_delta": 0,
+        "block_delta": 0
+      },
+      "R1_ar_real": {
+        "pages": 55,
+        "chars_new": 48219,
+        "chars_gate52": 48194,
+        "blocks_new": 686,
+        "blocks_gate52": 686,
+        "char_delta": 25,
+        "block_delta": 0
+      },
+      "R2_en_real": {
+        "pages": 5,
+        "chars_new": 7826,
+        "chars_gate52": 7826,
+        "blocks_new": 84,
+        "blocks_gate52": 84,
+        "char_delta": 0,
+        "block_delta": 0
+      }
+    },
+    "cross_user_isolation": {
+      "book_read_blocked": true,
+      "search_hits_from_other_workspace": 0
+    },
+    "long_corrupt_pages_still_candidates": [
+      [
+        19,
+        1023,
+        true
+      ],
+      [
+        25,
+        1161,
+        true
+      ],
+      [
+        28,
+        1055,
+        true
+      ],
+      [
+        29,
+        1062,
+        true
+      ],
+      [
+        30,
+        1013,
+        true
+      ],
+      [
+        31,
+        1091,
+        true
+      ],
+      [
+        32,
+        1055,
+        true
+      ],
+      [
+        36,
+        1056,
+        true
+      ],
+      [
+        37,
+        1197,
+        true
+      ],
+      [
+        38,
+        1055,
+        true
+      ]
+    ]
+  },
+  "tests": {
+    "backend_pytest": {
+      "status": "passed",
+      "count": 69,
+      "includes_new_file": "app/tests/test_ocr_readiness.py"
+    },
+    "backend_ruff": {
+      "status": "passed",
+      "command": "ruff check app migrations"
+    },
+    "alembic_upgrade": {
+      "status": "passed",
+      "head": "9a4f2c7d8e10"
+    },
+    "frontend_build": {
+      "status": "passed",
+      "command": "npm run build"
+    },
+    "frontend_lint": {
+      "status": "passed_with_existing_warnings",
+      "command": "npm run lint"
+    },
+    "frontend_tests": {
+      "status": "passed",
+      "count": 9,
+      "command": "npm run test"
+    }
+  },
+  "limitations": [
+    "No OCR engine is installed; every candidate page is in ocr_state=unavailable and no OCR text was produced.",
+    "The real Arabic book is used as its own ground truth; there is no independent page-by-page human transcription.",
+    "Column-merge detection from PDF chunks is intentionally Arabic-only and cannot detect two columns that were already merged by the producer into one string without a wide gap.",
+    "Existing database rows created before this gate have an empty search_text until the book is reprocessed; search falls back to the raw text for those rows.",
+    "OCR correctness, language-pack accuracy, and OCR retry behavior cannot be measured until Tesseract is installed.",
+    "The evidence rule blocks OCR-method pages even after a bare 'mark reviewed' action; a human text correction is required unless the policy is explicitly changed."
+  ],
+  "next_steps": [
+    "Install Tesseract 5.x for Windows and add it to PATH (or set TESSERACT_CMD to the absolute tesseract.exe path).",
+    "Install language data ara.traineddata and eng.traineddata under <Tesseract>/tessdata.",
+    "Verify with `tesseract --list-langs` that both ara and eng are listed.",
+    "Set OCR_PROVIDER=tesseract (or auto) and OCR_RENDER_DPI=300 in .env.",
+    "Reprocess a small sample and compare OCR text with the preserved text layer; never overwrite raw_text.",
+    "Review OCR text page by page, save a human correction, and confirm the page becomes eligible evidence only after correction.",
+    "Add OCR confidence calibration and per-page retry telemetry once real OCR output is available."
+  ],
+  "artifacts": {
+    "pipeline_output": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate53\\output\\pipeline_output.json",
+    "integrity_checks": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate53\\output\\integrity_checks.json",
+    "analysis": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate53\\output\\analysis.json"
+  }
+}

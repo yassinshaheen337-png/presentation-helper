@@ -1,0 +1,936 @@
+{
+  "gate": "5.4",
+  "title": "Real OCR installation and accuracy validation",
+  "generated_at": "2026-11-18T14:35:59.815672+00:00",
+  "verdict": "CONDITIONAL PASS",
+  "verdict_reason": "Tesseract 5.4.0 with ara+eng runs through the real pipeline and every evidence-integrity invariant holds (OCR kept separate, pages ineligible, export blocked, correction audited). Recognition content is usable, but Arabic character accuracy on designed multi-column/table slides and block reading order are not good enough to treat OCR output as evidence without human correction.",
+  "environment": {
+    "os": "Microsoft Windows NT 10.0.26200.0",
+    "architecture": "AMD64",
+    "python": "3.13.15 (64-bit)",
+    "python_executable": "C:\\Users\\BAHR-STOR\\Documents\\presentation helper\\backend\\.venv\\Scripts\\python.exe",
+    "pre_install_tesseract": "not present on PATH or in known install locations",
+    "pre_install_app_state": {
+      "database_bytes": 344064,
+      "books": 0,
+      "book_pages": 0,
+      "content_blocks": 0,
+      "jobs": 0,
+      "presentations": 0,
+      "users": 0,
+      "workspaces": 0,
+      "storage_files": 0
+    }
+  },
+  "installation": {
+    "package": "UB-Mannheim.TesseractOCR 5.4.0.20240606",
+    "installer_sha256": "c885fff6998e0608ba4bb8ab51436e1c6775c2bafc2559a19b423e18678b60c9",
+    "license": "Apache-2.0",
+    "executable": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "version_output": "tesseract v5.4.0.20240606 / leptonica-1.84.1",
+    "language_source": "https://github.com/tesseract-ocr/tessdata_best",
+    "tessdata_dir": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Tesseract-OCR\\tessdata",
+    "tessdata_files": {
+      "ara.traineddata": {
+        "bytes": 12603724,
+        "sha256": "AB9D157D8E38CA00E7E39C7D5363A5239E053F5B0DBDB3167DDE9D8124335896"
+      },
+      "eng.traineddata": {
+        "bytes": 15400601,
+        "sha256": "8280AED0782FE27257A68EA10FE7EF324CA0F8D85BD2FD145D1C2B560BCB66BA"
+      },
+      "osd.traineddata": {
+        "bytes": 10562727,
+        "sha256": "9CF5D576FCC47564F11265841E5CA839001E7E6F38FF7F7AACF46D15A96B00FF"
+      }
+    },
+    "list_langs": [
+      "ara",
+      "eng",
+      "osd"
+    ],
+    "issues_found": [
+      "Program Files tessdata is not writable without elevation; language packs were installed into a per-user tessdata directory and the provider gained an optional --tessdata-dir argument.",
+      "The per-user tessdata initially lacked the Tesseract 'configs' directory, so 'tsv' output silently failed (read_params_file: Can't open tsv) and OCR produced empty text. Copying the installed configs directory fixed it; this is required for TSV output."
+    ]
+  },
+  "configuration": {
+    "OCR_PROVIDER": "tesseract",
+    "TESSERACT_LANGUAGES": "ara+eng",
+    "OCR_RENDER_DPI": 300,
+    "PAGE_RENDER_DPI": 140,
+    "provider_flags": "--psm 3 tsv, timeout 180s, job_max_attempts=3",
+    "code_changes": [
+      "backend/app/core/config.py: added optional tesseract_tessdata setting",
+      "backend/app/integrations/ocr/provider.py: pass --tessdata-dir when configured; wired setting through get_ocr_provider",
+      ".env / .env.example: OCR configuration for the installed engine"
+    ]
+  },
+  "samples": {
+    "arabic": {
+      "source": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\ar_photographic_sensitometry.pdf",
+      "source_sha256": "34EB48FD28C32FFF1A7AD7B1F4D49186B143058CDB352A05BFE11DB7566C124B",
+      "subset_pdf": "gate54/subset/ar_subset_5pages.pdf",
+      "page_map": {
+        "1": 11,
+        "2": 12,
+        "3": 15,
+        "4": 38,
+        "5": 41
+      },
+      "pages": {
+        "11": {
+          "category": "clean_text_heavy",
+          "view_image": "gate54/view/ar_p11.png",
+          "notes": "Dark-theme slide; large Latin 'DIN' watermark, formula, and Arabic paragraph. Visually ambiguous word 'للتوجيد' transcribed as rendered (likely intended 'للتوحيد')."
+        },
+        "41": {
+          "category": "dense_arabic_paragraph",
+          "view_image": "gate54/view/ar_p41.png",
+          "notes": "Three-column card layout; reading order recorded card by card (right to left)."
+        },
+        "12": {
+          "category": "mixed_arabic_english",
+          "view_image": "gate54/view/ar_p12.png",
+          "notes": "Mixed Arabic/Latin script page; Latin standards names preserved. Footer differs from page 11 ('قياس' vs 'الحساسية')."
+        },
+        "38": {
+          "category": "scientific_notation_formula",
+          "view_image": "gate54/view/ar_p38.png",
+          "notes": "Logarithmic formula page; subscripts I0/I and log10 preserved visually; long paragraph with nested parentheses."
+        },
+        "15": {
+          "category": "table_multicolumn",
+          "view_image": "gate54/view/ar_p15.png",
+          "notes": "Right-to-left table with numeric columns; superscript in quick formula is visually flattened to '2((DIN-15)/3)'."
+        }
+      },
+      "category_coverage": {
+        "clean_text_heavy": "page 11",
+        "dense_arabic_paragraph": "page 41",
+        "mixed_arabic_english": "page 12",
+        "scientific_notation_or_formula": "page 38",
+        "table_or_multicolumn": "page 15",
+        "missing_categories": []
+      }
+    },
+    "english": {
+      "source": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\extraction-gate\\real\\en_photographic_sensitometry.pdf",
+      "source_sha256": "A33FF4E27DFA4A27DD87B6B2502254E479EB0B02F293826D2C9C5463EA54BC79",
+      "pages": {
+        "1": {
+          "view_image": "gate54/view/en_p01.png"
+        },
+        "2": {
+          "view_image": "gate54/view/en_p02.png"
+        },
+        "3": {
+          "view_image": "gate54/view/en_p03.png"
+        },
+        "4": {
+          "view_image": "gate54/view/en_p04.png"
+        },
+        "5": {
+          "view_image": "gate54/view/en_p05.png"
+        }
+      },
+      "note": "Healthy text layer; OCR was still run on rendered images for an apples-to-apples comparison, but the pipeline correctly did not route these pages to OCR."
+    }
+  },
+  "ground_truth": {
+    "method": "Manual transcription from rendered page images (150 DPI PNG) visually inspected by the agent. The PDF text layer was NOT used as ground truth.",
+    "caveat": "Arabic ground truth is a human/agent visual reading of a slide deck whose embedded text layer is corrupted. Ligature and word-choice variants that are visually ambiguous are noted per page.",
+    "arabic": {
+      "11": {
+        "category": "clean_text_heavy",
+        "text": "DIN\nDeutsches Institut für Normung\nDIN = 18 + 10·log10(S)\nDIN 4512 · LOG SCALE\n02 · الأنظمة\nنظام DIN الألماني\nصدر نظام DIN عام 1934 عن المعهد الألماني للتوجيد القياسي (Deutsches Institut für Normung) وكان أول محاولة علمية موحّدة لقياس سرعة الأفلام. يعتمد النظام على مقياس لوغاريتمي، حيث تعني كل زيادة بمقدار 3 درجات في رقم DIN مضاعفة حساسية الفيلم للضوء. وقد ظل المعيار السائد في أوروبا حتى تبنّي ISO الموحّد لاحقاً.\n×2\nلكل 3° زيادة\n21°\nمثال: فيلم ISO 100\n1934\nسنة الإصدار\n11 / 55 · DIN SYSTEM\nعلوم الحساسية الضوئية"
+      },
+      "12": {
+        "category": "mixed_arabic_english",
+        "text": "ISO\nInternational Organization for Standardization\nS = 0.8 / Hm\nISO 6 · ISO 5800 · ARITHMETIC\n02 · الأنظمة\nنظام ISO الدولي\nيُمثّل نظام ISO (International Organization for Standardization) المعيار الدولي الموحّد لقياس سرعة المواد الفوتوغرافية، وقد دُمجت فيه أنظمة سابقة مثل ASA الأمريكي و DIN الألماني في معيار واحد ثنائي الأرقام. صدر المعيار الحالي تحت رمز ISO 6 للأفلام الأبيض والأسود و ISO 5800 للأفلام الملوّنة السالبة. الرقم المنفرد يدلّ على الحساسية الحسابية، فكلما زاد الرقم زادت حساسية الفيلم للضوء.\n×2\nلكل ضعف الرقم\n100 / 21°\nصيغة ثانية\n1987\nسنة توحيد المعيار\n12 / 55 · ISO SYSTEM\nعلوم قياس الحساسية الضوئية"
+      },
+      "15": {
+        "category": "table_multicolumn",
+        "text": "02 · الأنظمة\nجدول التحويل بين الأنظمة\nقيم مرجعية شائعة لتحويل سرعة الفيلم بين DIN و ISO و GOST و ASA.\nقواعد التحويل\nقاعدة DIN: كل زيادة 3° = ضعف الحساسية.\nقاعدة ISO: كل ضعف الرقم = ضعف الحساسية.\nقاعدة سريعة: ISO ≈ 10 × 2((DIN-15)/3).\nISO ASA DIN GOST\n25 25 15° 22\n50 50 18° 45\n100 100 21° 90\n200 200 24° 180\n400 400 27° 360\n800 800 30° 720\n1600 1600 33° 1440\n15 / 55 · CONVERSION TABLE\nعلوم قياس الحساسية الضوئية"
+      },
+      "38": {
+        "category": "scientific_notation_formula",
+        "text": "OPTICAL DENSITY\n05 · المفهوم\nOptical Density — الكثافة الضوئية\nالكثافة الضوئية هي مقياس لمدى قدرة المادة المُحمَّضة على إعاقة عبور الضوء (في الأفلام الشفافة (أو انعكاسه) في الورق المطبوع). تُعرَّف بأنها اللوغاريتم العشري لنسبة شدة الضوء الساقط (I0) إلى شدة الضوء النافذ (I). وترمز لها بالرمز D. الكثافة قيمة عديمة الوحدة. كل زيادة بمقدار 0.3 في قيمة الكثافة تعني نقصاناً بمقدار النصف في كمية الضوء النافذ.\nكثافة ناقلة\nللأفلام الشفافة، تقاس نسبة النفاذ بين الضوء الساقط والنافذ عبر المادة.\nكثافة عاكسة\nللورق المطبوع، تقاس نسبة الانعكاس بين الضوء الساقط والمنعكس من السطح.\nD = 0.0\n100% نفاذ\nlog10(1/1)\nD = 1.0\n10% نفاذ\nlog10(10/1)\nD = 2.0\n1% نفاذ\nlog10(100/1)\nOPTICAL DENSITY\n38 / 55"
+      },
+      "41": {
+        "category": "dense_arabic_paragraph",
+        "text": "CONCEPT · CURVE REGIONS\n05 · المفهوم\nمناطق منحنى الخصيصة بالتفصيل\nH&D ثلاث مناطق رئيسية يتكوّن منها منحنى، كل منها تحكم في جزء مختلف من استجابة المادة الفوتوغرافية للتعرض الضوئي.\nالكتف\nSHOULDER REGION\nالمنطقة العليا حيث يتباطأ ارتفاع الكثافة وتتجه نحو التشبع. تتأثر تفاصيل الإضاءات العالية في هذه المنطقة، وتشير إلى الحد الأقصى للكثافة التي يمكن أن يصلها الفيلم (D-max).\nالمستقيم\nSTRAIGHT-LINE REGION\nالمنطقة الوسطى الخطّية، أهم مناطق المنحنى. ميلها يُعرّف التباين وتمتد عبر الجزء الأكثر استخداماً من المنحنى. γ (Gamma) تتطابق فيها استجابة الفيلم مع تدرّج التعرّض بصورة خطّية.\nالقدم\nTOE REGION\nالمنطقة السفلية من المنحنى حيث تبدأ الكثافة بالارتفاع ببطء من استجابة المنطقة للتعرضات. D-min قيمة الكثافة الأساسية المنخفضة جداً وتحوي تفاصيل الظلال في الصورة الفوتوغرافية. طولها يحدّد مدى استجابة الفيلم للظلال.\nCURVE REGIONS\nPHOTOGRAPHIC SENSITOMETRY 41 / 55"
+      }
+    },
+    "english": {
+      "1": {
+        "text": "UNIVERSITY-LEVEL EDUCATIONAL LECTURE\nPhotographic Sensitometry\nThe Science of Measuring the Light Response of Photosensitive Materials: From Exposure to Density\nCHAPTER 01\nIntroduction & Core Definitions\nPhotographic Sensitometry is the scientific discipline dedicated to measuring the quantitative response of photosensitive photographic materials to radiant energy. It investigates the exact mathematical relationship between the light incident upon a film or paper emulsion and the resulting optical density after standardized chemical development. Without sensitometry, consistent quality control, predictable exposures, and repeatable laboratory results would be impossible in physical photography.\nPractical Definition\nThe systematic process of determining the exact light energy required for a specific photosensitive emulsion to produce a defined optical density under standard development conditions.\nCore Relationship\nStudies the quantitative interplay between two fundamental variables: Exposure (H) and Optical Density (D).\nWhy Sensitometry Matters\nSensitometric analysis enables precise control over film manufacturing quality, determination of standard speed ratings (ISO, DIN, GOST), evaluation of contrast and exposure latitude, and calibration of medical radiograph exposures to ensure patient safety.\nHistory & Milestones\nYear Milestone Significance\n1890 Hurter & Driffield (H&D) Established the first characteristic response curve ($H\\&D$ curve) in England.\n1934 DIN Standard 4512 Deutsches Institut für Normung introduced a logarithmic sensitivity scale in Germany.\n1960s ASA Standard The American Standards Association introduced a linear arithmetic scale.\n1987 ISO 6 / ISO 5800 International unification merging linear and logarithmic systems internationally.\nPhotographic Sensitometry Textbook\nPage 1 of 5"
+      },
+      "2": {
+        "text": "CHAPTER 02\nSensitivity Measurement Systems\nDifferent international standards have been created over the last century to express the sensitivity (speed) of photosensitive emulsions. Modern systems unify logarithmic and arithmetic scales into dual notation.\nSystem Scale Type Formula / Rule Standard Equivalent\nISO (International) Arithmetic / Dual Doubling number = $2\\times$ sensitivity ($S = 0.8 / H_m$) ISO 100/21°\nDIN (German) Logarithmic $+3^\\circ$ increase = $2\\times$ sensitivity ($18^\\circ$, $21^\\circ$, $24^\\circ$) 21° DIN\nGOST (Soviet) Arithmetic Linear arithmetic scale ($S = 1 / H_m \\times k$) 90 GOST $\\approx$ 100 ISO\nCHAPTER 03\nEquipment & Laboratory Instruments\nSensitometer\nA precision instrument designed to expose a test strip to controlled increments of light using a calibrated 3200K tungsten source and a stepped optical density wedge.\nDensitometer\nAn optoelectronic device that measures optical density ($D$) by determining the ratio of incident light intensity ($I_0$) to transmitted light intensity ($I$).\nStandard Step Wedge (Step Tablet)\nA standard strip containing calibrated neutral density steps, typically increasing in density increments of 0.15 log units per step (representing $1/2$ stop of light attenuation per step across 21 steps).\nStandard Laboratory Conditions\nParameter Standard Specification Tolerance\nColor Temperature 3200 K (Tungsten) / 5500 K (Daylight) $\\pm 50\\text{ K}$\nAmbient Temperature 20.0 °C $\\pm 2.0\\text{ }^\\circ\\text{C}$\nDeveloper Temperature 20.0 °C $\\pm 0.5\\text{ }^\\circ\\text{C}$\nRelative Humidity 60% $\\pm 5\\%$\nPhotographic Sensitometry Textbook\nPage 2 of 5"
+      },
+      "3": {
+        "text": "CHAPTER 04\nLaboratory Test Procedures\nExecuting a reliable sensitometric analysis requires adherence to strict 4-step experimental protocols to minimize systemic errors.\n1. Preparation & Setup\nWarm up light sources for 15 minutes. Calibrate densitometer zero baseline against air/base.\n2. Film Exposure\nIn total darkness, mount the film strip in the sensitometer and expose it through the calibrated step wedge.\n3. Standard Development\nDevelop under precise time, temperature (20.0°C), and agitation controls (Developer $\\rightarrow$ Stop Bath $\\rightarrow$ Fixer $\\rightarrow$ Wash).\n4. Measurement & Plotting\nMeasure optical densities of all steps using a densitometer and plot Density ($D$) vs. Log Exposure ($\\log_{10} H$).\nCHAPTER 05\nCore Theoretical Concepts & H&D Curve\nExposure & Reciprocity Law\nLight exposure ($H$) is defined as illuminance ($E$, lux) multiplied by exposure duration ($t$, seconds):\nH = E × t (lux-seconds)\nBunsen-Roscoe Law of Reciprocity: The photochemical outcome remains constant as long as the product of intensity and exposure duration is constant ($E_1 \\times t_1 = E_2 \\times t_2$).\nReciprocity Law Failure: At extremely short ($< 1/10000\\text{ s}$) or extremely long ($> 1\\text{ s}$) exposure times, efficiency drops, requiring exposure compensation.\nOptical Density Formula\nOptical Density ($D$) is the common logarithm of the ratio of incident light ($I_0$) to transmitted light ($I$):\nD = log10( I0 / I )\nA density increment of +0.3 corresponds to cutting light transmission in half (50% transmission drop).\nPhotographic Sensitometry Textbook\nPage 3 of 5"
+      },
+      "4": {
+        "text": "The Characteristic Curve (H&D Curve)\nThe response of a photosensitive material is evaluated by plotting $D$ against $\\log_{10} H$. The resulting S-shaped curve consists of three primary regions:\n1. The Toe Region\nThe lower non-linear region starting at base-plus-fog density ($D_{\\min}$). Represents shadow detail where subtle increases in light produce minimal density gains.\n2. The Straight-Line Region\nThe linear central portion where density increase is directly proportional to log exposure. The slope of this line defines the film contrast ($\\gamma$, Gamma):\nγ (Gamma) = ΔD / Δlog10 H\n3. The Shoulder Region\nThe upper non-linear region where density approaches maximum limit ($D_{\\max}$). Highlights saturate, and further light exposure yields no additional density.\nCHAPTER 06\nPhotometry vs. Radiometry\nProperty Radiometry Photometry\nDefinition Measurement of total electromagnetic energy Measurement of light visual efficiency (human eye)\nSpectral Range Full spectrum (UV, Visible, IR) Visible optical spectrum only (380–780 nm)\nV($\\lambda$) Weighting No weighting function applied Weighted by human visual luminosity curve (Peak 555 nm)\nBase Unit Watt ($W$) / Irradiance ($W/m^2$) Lumen ($lm$) / Lux ($lx = lm/m^2$)\nPhotographic Sensitometry Textbook\nPage 4 of 5"
+      },
+      "5": {
+        "text": "CHAPTER 07\nPractical Applications & Conclusion\n1. Still Photography\nEnsures accurate film speed rating, precise exposure calculation in variable illumination, and proper contrast control during development.\n2. Medical Radiography\nCalibrates X-ray film emulsions to maximize contrast between soft tissue and bone while minimizing radiation exposure to patients.\n3. Motion Picture Production\nGuarantees visual consistency across thousands of scene takes and controls printing exposures for color separation and mastering.\n4. Offset Printing & Graphic Arts\nControls dot gain and density of separation films for precise CMYK color reproduction on offset printing presses.\nSummary of Essential Formulas\nConcept Formula Units / Notes\nLight Exposure ($H$) $H = E \\times t$ lux-seconds ($lx\\cdot s$)\nOptical Density ($D$) $D = \\log_{10}(I_0 / I)$ Dimensionless log scale\nContrast / Gamma ($\\gamma$) $\\gamma = \\Delta D / \\Delta \\log_{10} H$ Slope of straight-line section\nISO Speed Calculation $S = 0.8 / H_m$ $H_m$ is exposure at $D = D_{\\min} + 0.1$\nFinal Conclusion\nPhotographic Sensitometry provides the objective, scientific foundation for controlling optical densities across photographic, film, medical, and printing industries. Mastering the characteristic curve enables exact control over image tone, exposure accuracy, and visual fidelity.\nPhotographic Sensitometry Textbook\nPage 5 of 5"
+      }
+    }
+  },
+  "metrics": {
+    "arabic": {
+      "per_page": {
+        "11": {
+          "category": "clean_text_heavy",
+          "cer": 0.1415,
+          "bag_of_chars_error_rate": 0.0818,
+          "reference_chars": 318,
+          "hypothesis_chars": 308,
+          "edit_distance": 45
+        },
+        "12": {
+          "category": "mixed_arabic_english",
+          "cer": 0.5602,
+          "bag_of_chars_error_rate": 0.3089,
+          "reference_chars": 382,
+          "hypothesis_chars": 278,
+          "edit_distance": 214
+        },
+        "15": {
+          "category": "table_multicolumn",
+          "cer": 0.6774,
+          "bag_of_chars_error_rate": 0.3763,
+          "reference_chars": 186,
+          "hypothesis_chars": 128,
+          "edit_distance": 126
+        },
+        "38": {
+          "category": "scientific_notation_formula",
+          "cer": 0.3024,
+          "bag_of_chars_error_rate": 0.0672,
+          "reference_chars": 506,
+          "hypothesis_chars": 490,
+          "edit_distance": 153
+        },
+        "41": {
+          "category": "dense_arabic_paragraph",
+          "cer": 0.5473,
+          "bag_of_chars_error_rate": 0.0814,
+          "reference_chars": 676,
+          "hypothesis_chars": 647,
+          "edit_distance": 370
+        }
+      },
+      "mean_cer": 0.4458,
+      "mean_bag_of_chars_error_rate": 0.1831,
+      "note": "Strict CER is order-sensitive; the bag-of-chars rate isolates glyph recognition from Tesseract's block/line ordering errors on slide layouts."
+    },
+    "english": {
+      "per_page": {
+        "1": {
+          "wer": 0.6861,
+          "bag_of_words_error_rate": 0.0359,
+          "reading_order_lcs_ratio": 0.6457,
+          "reference_words": 223,
+          "missing_words": 3,
+          "extra_words": 5
+        },
+        "2": {
+          "wer": 0.9612,
+          "bag_of_words_error_rate": 0.1408,
+          "reading_order_lcs_ratio": 0.4757,
+          "reference_words": 206,
+          "missing_words": 11,
+          "extra_words": 18
+        },
+        "3": {
+          "wer": 0.7525,
+          "bag_of_words_error_rate": 0.0758,
+          "reading_order_lcs_ratio": 0.6313,
+          "reference_words": 198,
+          "missing_words": 2,
+          "extra_words": 13
+        },
+        "4": {
+          "wer": 0.8383,
+          "bag_of_words_error_rate": 0.1737,
+          "reading_order_lcs_ratio": 0.6048,
+          "reference_words": 167,
+          "missing_words": 10,
+          "extra_words": 19
+        },
+        "5": {
+          "wer": 1.012,
+          "bag_of_words_error_rate": 0.0898,
+          "reading_order_lcs_ratio": 0.4192,
+          "reference_words": 167,
+          "missing_words": 3,
+          "extra_words": 12
+        }
+      },
+      "mean_wer": 0.85,
+      "mean_bag_of_words_error_rate": 0.1032,
+      "mean_reading_order_lcs_ratio": 0.5553
+    },
+    "formula_and_notation_preservation": {
+      "ar:11": {
+        "present": [
+          "DIN",
+          "1934",
+          "3",
+          "ISO",
+          "21"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "ar:12": {
+        "present": [
+          "ISO",
+          "ISO 6",
+          "ISO 5800",
+          "ASA",
+          "DIN"
+        ],
+        "missing": [
+          "1987"
+        ],
+        "ratio": 0.833
+      },
+      "ar:15": {
+        "present": [
+          "25",
+          "15",
+          "22",
+          "50",
+          "18",
+          "45",
+          "1600",
+          "33",
+          "1440"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "ar:38": {
+        "present": [
+          "0.3",
+          "2.0",
+          "1.0",
+          "100",
+          "10"
+        ],
+        "missing": [
+          "0.0"
+        ],
+        "ratio": 0.833
+      },
+      "ar:41": {
+        "present": [
+          "D-max",
+          "D-min",
+          "Gamma"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "en:1": {
+        "present": [
+          "1934",
+          "1960s",
+          "1987",
+          "ISO 6"
+        ],
+        "missing": [
+          "1890",
+          "ISO 5800"
+        ],
+        "ratio": 0.667
+      },
+      "en:2": {
+        "present": [
+          "100/21",
+          "21",
+          "5500",
+          "3200",
+          "60"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "en:3": {
+        "present": [
+          "E",
+          "log",
+          "0.3",
+          "50"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "en:4": {
+        "present": [
+          "Gamma",
+          "log",
+          "555",
+          "380",
+          "780"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      },
+      "en:5": {
+        "present": [
+          "0.8",
+          "log",
+          "0.1"
+        ],
+        "missing": [],
+        "ratio": 1.0
+      }
+    },
+    "confidence": {
+      "ar:11": {
+        "mean": 86.16,
+        "buckets": {
+          "0-40": 4,
+          "40-60": 4,
+          "60-70": 3,
+          "70-80": 3,
+          "80-90": 6,
+          "90-100": 73
+        },
+        "words": 93
+      },
+      "ar:12": {
+        "mean": 74.03,
+        "buckets": {
+          "0-40": 13,
+          "40-60": 9,
+          "60-70": 7,
+          "70-80": 11,
+          "80-90": 10,
+          "90-100": 44
+        },
+        "words": 94
+      },
+      "ar:15": {
+        "mean": 85.86,
+        "buckets": {
+          "0-40": 5,
+          "40-60": 4,
+          "60-70": 2,
+          "70-80": 5,
+          "80-90": 8,
+          "90-100": 57
+        },
+        "words": 81
+      },
+      "ar:38": {
+        "mean": 82.93,
+        "buckets": {
+          "0-40": 8,
+          "40-60": 7,
+          "60-70": 2,
+          "70-80": 3,
+          "80-90": 13,
+          "90-100": 76
+        },
+        "words": 109
+      },
+      "ar:41": {
+        "mean": 85.71,
+        "buckets": {
+          "0-40": 6,
+          "40-60": 6,
+          "60-70": 4,
+          "70-80": 3,
+          "80-90": 15,
+          "90-100": 94
+        },
+        "words": 128
+      },
+      "en:1": {
+        "mean": 94.92,
+        "buckets": {
+          "0-40": 0,
+          "40-60": 1,
+          "60-70": 3,
+          "70-80": 3,
+          "80-90": 3,
+          "90-100": 225
+        },
+        "words": 235
+      },
+      "en:2": {
+        "mean": 88.51,
+        "buckets": {
+          "0-40": 11,
+          "40-60": 6,
+          "60-70": 10,
+          "70-80": 2,
+          "80-90": 15,
+          "90-100": 187
+        },
+        "words": 231
+      },
+      "en:3": {
+        "mean": 93.02,
+        "buckets": {
+          "0-40": 2,
+          "40-60": 4,
+          "60-70": 3,
+          "70-80": 5,
+          "80-90": 9,
+          "90-100": 208
+        },
+        "words": 231
+      },
+      "en:4": {
+        "mean": 92.66,
+        "buckets": {
+          "0-40": 2,
+          "40-60": 6,
+          "60-70": 0,
+          "70-80": 5,
+          "80-90": 8,
+          "90-100": 166
+        },
+        "words": 187
+      },
+      "en:5": {
+        "mean": 92.75,
+        "buckets": {
+          "0-40": 4,
+          "40-60": 2,
+          "60-70": 0,
+          "70-80": 5,
+          "80-90": 11,
+          "90-100": 170
+        },
+        "words": 192
+      }
+    }
+  },
+  "qualitative_findings": {
+    "reading_order": "Tesseract's PSM 3 block ordering frequently moves tables, side cards, and titles out of human reading order. Page 1 English put the history table before the page title; page 41 Arabic emitted the straight-line card before the title and mixed the three cards. Page 38 reversed clauses inside the density paragraph. Content is largely present, but sequence is not trustworthy.",
+    "tables": "Page 15 (conversion table) was the worst Arabic page: column values were separated from headers and partly interleaved (CER 0.677), although all numeric tokens were found somewhere in the output.",
+    "mixed_script": "Page 12 lost the terminal year '1987' and joined standard names inconsistently, producing the second-worst Arabic CER.",
+    "ligatures": "Arabic ligature/word-choice variants were transcribed inconsistently (for example 'للتوجيد' vs 'للتوحيد', 'التشتّع' vs 'التشبع', '[SO' for 'ISO'). These are recognition errors, not source-text inventions.",
+    "hallucination": "No whole fabricated paragraphs were observed. Extra tokens were mostly punctuation, broken Latin fragments, or duplicated words caused by layout blocks, not invented content.",
+    "missing_text": "Small strings were lost: '1987' on page 12, '0.0' on page 38 OCR text, '1890' and 'ISO 5800' on English page 1. The pipeline's needs_review gate covers this risk."
+  },
+  "evidence_integrity": {
+    "raw_text_proof": {
+      "ar_subset": {
+        "1": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 733,
+          "ocr_text_length": 527
+        },
+        "2": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 789,
+          "ocr_text_length": 512
+        },
+        "3": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 569,
+          "ocr_text_length": 366
+        },
+        "4": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1055,
+          "ocr_text_length": 655
+        },
+        "5": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1499,
+          "ocr_text_length": 827
+        }
+      },
+      "en_real": {
+        "1": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1851,
+          "ocr_text_length": 0
+        },
+        "2": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1657,
+          "ocr_text_length": 0
+        },
+        "3": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1611,
+          "ocr_text_length": 0
+        },
+        "4": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1293,
+          "ocr_text_length": 0
+        },
+        "5": {
+          "raw_text_matches_current_extraction": true,
+          "raw_text_original_matches_extraction": true,
+          "raw_text_equals_raw_text_original": false,
+          "ocr_text_separate_from_raw_text": true,
+          "raw_text_length": 1414,
+          "ocr_text_length": 0
+        }
+      }
+    },
+    "before_correction": {
+      "ar_subset": {
+        "1": {
+          "has_block": true,
+          "source_page": 11,
+          "openable": true,
+          "eligible": false,
+          "ineligible_reason": "Page 1 needs review",
+          "verification_status": "needs_human_review",
+          "blocking": true,
+          "export_allowed_for_claim": false,
+          "claim_snippet": "02 ·   الأنظمة"
+        },
+        "2": {
+          "has_block": true,
+          "source_page": 12,
+          "openable": true,
+          "eligible": false,
+          "ineligible_reason": "Page 2 needs review",
+          "verification_status": "needs_human_review",
+          "blocking": true,
+          "export_allowed_for_claim": false,
+          "claim_snippet": "02 ·   الأنظمة"
+        },
+        "3": {
+          "has_block": true,
+          "source_page": 15,
+          "openable": true,
+          "eligible": false,
+          "ineligible_reason": "Page 3 needs review",
+          "verification_status": "needs_human_review",
+          "blocking": true,
+          "export_allowed_for_claim": false,
+          "claim_snippet": "02 ·   الأنظمة"
+        },
+        "4": {
+          "has_block": true,
+          "source_page": 38,
+          "openable": true,
+          "eligible": false,
+          "ineligible_reason": "Page 4 needs review",
+          "verification_status": "needs_human_review",
+          "blocking": true,
+          "export_allowed_for_claim": false,
+          "claim_snippet": "05 ·   المفاھیم   OPTICAL DENSITY\nOptical Density   —   ال S ثافة   الضوئ 1 ة"
+        },
+        "5": {
+          "has_block": true,
+          "source_page": 41,
+          "openable": true,
+          "eligible": false,
+          "ineligible_reason": "Page 5 needs review",
+          "verification_status": "needs_human_review",
+          "blocking": true,
+          "export_allowed_for_claim": false,
+          "claim_snippet": "05 ·   المفاھیم   CURVE REGIONS CONCEPT ·"
+        }
+      },
+      "en_real": {
+        "1": {
+          "has_block": true,
+          "source_page": 1,
+          "openable": true,
+          "eligible": true,
+          "ineligible_reason": "",
+          "verification_status": "verified",
+          "blocking": false,
+          "export_allowed_for_claim": true,
+          "claim_snippet": "UNIVERSITY-LEVEL EDUCATIONAL LECTURE"
+        },
+        "2": {
+          "has_block": true,
+          "source_page": 2,
+          "openable": true,
+          "eligible": true,
+          "ineligible_reason": "",
+          "verification_status": "verified",
+          "blocking": false,
+          "export_allowed_for_claim": true,
+          "claim_snippet": "CHAPTER 02"
+        },
+        "3": {
+          "has_block": true,
+          "source_page": 3,
+          "openable": true,
+          "eligible": true,
+          "ineligible_reason": "",
+          "verification_status": "verified",
+          "blocking": false,
+          "export_allowed_for_claim": true,
+          "claim_snippet": "CHAPTER 04"
+        },
+        "4": {
+          "has_block": true,
+          "source_page": 4,
+          "openable": true,
+          "eligible": true,
+          "ineligible_reason": "",
+          "verification_status": "verified",
+          "blocking": false,
+          "export_allowed_for_claim": true,
+          "claim_snippet": "The Characteristic Curve (H&D Curve)"
+        },
+        "5": {
+          "has_block": true,
+          "source_page": 5,
+          "openable": true,
+          "eligible": true,
+          "ineligible_reason": "",
+          "verification_status": "verified",
+          "blocking": false,
+          "export_allowed_for_claim": true,
+          "claim_snippet": "CHAPTER 07"
+        }
+      }
+    },
+    "manual_correction": {
+      "source_page": 11,
+      "before": {
+        "needs_review": true,
+        "ocr_candidate": true,
+        "ocr_state": "ocr_completed",
+        "corrected_by": null,
+        "corrected_at": null,
+        "book_status": "needs_review"
+      },
+      "after": {
+        "needs_review": false,
+        "ocr_candidate": false,
+        "ocr_state": "reviewed",
+        "corrected_by": "02e17170-c009-4c13-9967-671bf6f0954b",
+        "reviewer_email": "gate54@test.local",
+        "corrected_at": "2026-11-18T14:32:23.709987",
+        "book_status": "needs_review",
+        "response_needs_review": false,
+        "response_corrected_by": "02e17170-c009-4c13-9967-671bf6f0954b"
+      },
+      "audit_events": [
+        {
+          "action": "page.manual_text",
+          "user_id": "02e17170-c009-4c13-9967-671bf6f0954b",
+          "target_type": "book_page",
+          "target_id": "c656b567-bd34-47fa-b490-303f5a59d6e9",
+          "meta": "{\"page\": 1, \"chars\": 777}",
+          "created_at": "2026-11-18T14:32:23.707836"
+        },
+        {
+          "action": "page.resolve_review",
+          "user_id": "02e17170-c009-4c13-9967-671bf6f0954b",
+          "target_type": "book_page",
+          "target_id": "c656b567-bd34-47fa-b490-303f5a59d6e9",
+          "meta": "{\"page\": 1, \"note\": \"Gate 5.4 manual verification\"}",
+          "created_at": "2026-11-18T14:32:23.712552"
+        }
+      ],
+      "audit_target_matches_page": true,
+      "audit_user_matches_reviewer": true
+    },
+    "after_correction": {
+      "page": 11,
+      "openable": true,
+      "eligible": true,
+      "reason": "",
+      "other_pages_still_blocked": {
+        "2": false,
+        "3": false,
+        "4": false,
+        "5": false
+      }
+    },
+    "ocr_routing": {
+      "ar_subset": {
+        "ocr_candidate_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ocr_completed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "ocr_text_present_pages": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "en_real": {
+        "ocr_candidate_pages": [],
+        "ocr_completed_pages": [],
+        "ocr_text_present_pages": []
+      }
+    },
+    "conclusion": "All five OCR pages kept their original raw_text/raw_text_original, stored OCR text only in ocr_text, stayed needs_review and OCR-candidate, were ineligible as evidence, and blocked export. A real PATCH-equivalent correction recorded reviewer id, timestamp, and both audit events (page.manual_text, page.resolve_review); only that page became eligible afterwards."
+  },
+  "workspace_isolation": {
+    "cross_workspace_book_lookup_blocked": true,
+    "cross_workspace_search_hits": 0
+  },
+  "performance": {
+    "render_seconds_300dpi": {
+      "arabic": {
+        "11": 0.256,
+        "41": 0.232,
+        "12": 0.328,
+        "38": 0.199,
+        "15": 0.287
+      },
+      "english": {
+        "1": 0.473,
+        "2": 0.469,
+        "3": 0.433,
+        "4": 0.383,
+        "5": 0.393
+      }
+    },
+    "ocr_seconds": {
+      "ar:11": 2.47,
+      "ar:12": 2.622,
+      "ar:15": 1.875,
+      "ar:38": 2.647,
+      "ar:41": 3.444,
+      "en:1": 3.28,
+      "en:2": 3.116,
+      "en:3": 2.973,
+      "en:4": 2.876,
+      "en:5": 2.226
+    },
+    "tesseract_peak_working_set_mb": {
+      "ar:11": 119.7,
+      "ar:12": 113.6,
+      "ar:15": 112.5,
+      "ar:38": 118.7,
+      "ar:41": 121.8,
+      "en:1": 166.9,
+      "en:2": 167.3,
+      "en:3": 168.9,
+      "en:4": 166.0,
+      "en:5": 155.0
+    },
+    "python_peak_working_set_mb": 41.3,
+    "totals": {
+      "arabic_5_pages_render_seconds": 1.302,
+      "arabic_5_pages_ocr_seconds": 13.058,
+      "arabic_pipeline_seconds": 14.42,
+      "english_5_pages_render_seconds": 2.151,
+      "english_5_pages_ocr_seconds": 14.471,
+      "english_pipeline_seconds": 1.51,
+      "max_observed_tesseract_peak_mb": 168.9
+    },
+    "averages": {
+      "arabic_render_per_page_seconds": 0.26,
+      "arabic_ocr_per_page_seconds": 2.612,
+      "english_render_per_page_seconds": 0.43,
+      "english_ocr_per_page_seconds": 2.894
+    },
+    "whole_book_extrapolation": {
+      "label": "ESTIMATE ONLY - not measured. Extrapolates the 5 Arabic sample pages to a 55-page book with the same layout mix.",
+      "estimated_ocr_seconds": 143.6,
+      "estimated_render_seconds": 14.3,
+      "estimated_total_seconds": 158.0,
+      "caveat": "Real books vary in page count and complexity; OCR is only attempted on routed pages. Do not quote as a measured figure."
+    }
+  },
+  "regressions": {
+    "backend_pytest": {
+      "status": "pass",
+      "tests": 69
+    },
+    "backend_ruff": {
+      "status": "pass",
+      "detail": "All checks passed (app)"
+    },
+    "alembic": {
+      "status": "pass",
+      "head": "9a4f2c7d8e10"
+    },
+    "frontend_test": {
+      "status": "pass",
+      "files": 3,
+      "tests": 9
+    },
+    "frontend_lint": {
+      "status": "pass_with_warnings",
+      "detail": "oxlint warnings only (pre-existing react-hooks/Fast Refresh)"
+    },
+    "frontend_build": {
+      "status": "pass",
+      "detail": "tsc -b && vite build, 2147 modules"
+    },
+    "workspace_isolation": {
+      "status": "pass",
+      "cross_workspace_lookup_blocked": true,
+      "search_hits": 0
+    }
+  },
+  "failures": [
+    "Arabic strict CER is high on table/multi-column (0.677) and mixed-script (0.560) pages.",
+    "Block reading order is unreliable on slide layouts (English mean LCS ratio 0.556).",
+    "Initial per-user tessdata lacked 'configs/tsv'; this produced silent empty OCR until fixed."
+  ],
+  "limitations": [
+    "Ground truth was transcribed by visual inspection of rendered images, not a second human expert; ambiguous ligatures are documented per page.",
+    "Only one Arabic book (a designed slide deck) and one short English book were tested; results do not generalize to scanned print books.",
+    "No Arabic table-ground-truth grid alignment metric was computed; table quality is reported through CER plus formula/number presence and manual inspection.",
+    "Performance extrapolation to 55 pages is an estimate, not a measurement.",
+    "The 5-page subset preserves original page order (11, 12, 15, 38, 41); the pipeline therefore reports subset page numbers 1-5."
+  ],
+  "artifacts": {
+    "view_images": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/view",
+    "ocr_images_300dpi": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/ocr_image",
+    "subset_pdf": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/subset/ar_subset_5pages.pdf",
+    "ocr_output": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/ocr_output.json",
+    "metrics": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/metrics.json",
+    "pipeline_results": "C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate54/pipeline/pipeline_results.json"
+  }
+}

@@ -1,0 +1,1244 @@
+{
+  "gate": "5.6",
+  "title": "Real-book revalidation after layout intelligence",
+  "generated_at": "2026-12-09T00:20:00.721133+00:00",
+  "verdict": "CONDITIONAL PASS",
+  "verdict_reason": "The original books ran end-to-end on pipeline-1.2 with intact evidence rules: Arabic stayed needs_review with separate OCR and layouts, English stayed ready with text-only extraction, and space/audit/correction invariants held. Reading order improved slightly for English text pages (LCS 0.8533 -> 0.8969) but fell for the Arabic OCR layout (0.5057 -> 0.3985), largely because real tables and card layouts are not detected reliably. The English conversion/standards table is missing, the history table starts late, and the Arabic conversion table is split into fragments. Column handling is partial on three-card/two-card layouts.",
+  "inputs": {
+    "arabic": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\AAI\\photographic_sensitometry [Autosaved].pdf",
+      "available": true,
+      "bytes": 4732450,
+      "modified": 1794321525.8393734,
+      "sha256_before": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "copy_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate56\\inputs\\arabic.pdf",
+      "copy_sha256": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "page_count_pypdf": 55
+    },
+    "english": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\temp\\Photographic Sensitometry - Educational Book.pdf",
+      "available": true,
+      "bytes": 192336,
+      "modified": 1794330831.3412745,
+      "sha256_before": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "copy_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate56\\inputs\\english.pdf",
+      "copy_sha256": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "page_count_pypdf": 5
+    }
+  },
+  "hashes_after": {
+    "arabic": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\AAI\\photographic_sensitometry [Autosaved].pdf",
+      "sha256": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "unchanged": true
+    },
+    "english": {
+      "path": "C:\\Users\\BAHR-STOR\\Documents\\temp\\Photographic Sensitometry - Educational Book.pdf",
+      "sha256": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "unchanged": true
+    }
+  },
+  "environment": {
+    "os": "nt",
+    "python": "3.13.15 (main, Sep  1 2026, 14:16:48) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\BAHR-STOR\\Documents\\presentation helper\\backend\\.venv\\Scripts\\python.exe",
+    "database_url": "sqlite:///C:/Users/BAHR-STOR/AppData/Local/Temp/opencode/gate56/gate56.db",
+    "storage_root": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate56\\storage",
+    "page_render_dpi": 140,
+    "ocr_render_dpi": 300,
+    "ocr_provider": "tesseract",
+    "tesseract_cmd": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "tesseract_languages": "ara+eng",
+    "tesseract_provider_available": true,
+    "tesseract_provider_class": "TesseractOcrProvider",
+    "tesseract_effective_languages": "ara+eng",
+    "ai_provider": "none",
+    "pipeline_version": "pipeline-1.2",
+    "source_hashes_recorded": true
+  },
+  "migration": {
+    "command": "C:\\Users\\BAHR-STOR\\Documents\\presentation helper\\backend\\.venv\\Scripts\\python.exe -m alembic upgrade head",
+    "returncode": 0,
+    "seconds": 2.684,
+    "stdout": "",
+    "stderr": "INFO  [alembic.runtime.migration] Context impl SQLiteImpl.\nINFO  [alembic.runtime.migration] Will assume non-transactional DDL.\nINFO  [alembic.runtime.migration] Running upgrade  -> b33515c8e35a, initial schema\nINFO  [alembic.runtime.migration] Running upgrade b33515c8e35a -> 7c1f4a2d9b60, add raw_text_original to book_pages\nINFO  [alembic.runtime.migration] Running upgrade 7c1f4a2d9b60 -> 9a4f2c7d8e10, add OCR readiness and search fields\nINFO  [alembic.runtime.migration] Running upgrade 9a4f2c7d8e10 -> c4b7e1a9d2f3, add page layout snapshots",
+    "db_path": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate56\\gate56.db",
+    "db_bytes": 376832
+  },
+  "pipeline_run": {
+    "arabic": {
+      "book_id": "6d0d31a0-3a90-4640-99ab-644338de20a6",
+      "status": "needs_review",
+      "page_count": 55,
+      "pipeline_version": "pipeline-1.2",
+      "sha256": "34eb48fd28c32fff1a7ad7b1f4d49186b143058cdb352a05bfe11db7566c124b",
+      "process_seconds": 196.166,
+      "process_peak_traced_mb": 190.92,
+      "extraction_methods": {
+        "text": 55
+      },
+      "review_pages": 55,
+      "ocr_text_pages": 55,
+      "layout_sources": {
+        "text": 55,
+        "ocr": 55
+      },
+      "roles_text": {
+        "paragraph": 392,
+        "heading": 172,
+        "footer": 75,
+        "header": 1,
+        "formula": 32,
+        "table": 16,
+        "page_number": 9,
+        "list_item": 3
+      }
+    },
+    "english": {
+      "book_id": "3c936c18-d3f6-4300-ae35-c29ae0f0416e",
+      "status": "ready",
+      "page_count": 5,
+      "pipeline_version": "pipeline-1.2",
+      "sha256": "a33ff4e27dfa4a27dd87b6b2502254e479eb0b02f293826d2c9c5463ea54bc79",
+      "process_seconds": 4.15,
+      "process_peak_traced_mb": 7.228,
+      "extraction_methods": {
+        "text": 5
+      },
+      "review_pages": 0,
+      "ocr_text_pages": 0,
+      "layout_sources": {
+        "text": 5
+      },
+      "roles_text": {
+        "paragraph": 51,
+        "heading": 21,
+        "table": 4,
+        "formula": 6,
+        "footer": 4,
+        "list_item": 7
+      }
+    }
+  },
+  "metrics": {
+    "recognition": {
+      "arabic_ocr": {
+        "per_page": {
+          "11": {
+            "category": "clean_text_heavy",
+            "cer": 0.4498,
+            "wer": 0.5556,
+            "reference_chars": 418,
+            "hypothesis_chars": 417,
+            "gate54_recorded_cer": 0.1415,
+            "note": "Direct re-measurement on this run's OCR text against the full Gate 5.4 ground-truth text; Gate 5.4 used a smaller reference subset, so values are not strictly comparable."
+          },
+          "12": {
+            "category": "mixed_arabic_english",
+            "cer": 0.6772,
+            "wer": 0.7755,
+            "reference_chars": 505,
+            "hypothesis_chars": 409,
+            "gate54_recorded_cer": 0.5602,
+            "note": "Direct re-measurement on this run's OCR text against the full Gate 5.4 ground-truth text; Gate 5.4 used a smaller reference subset, so values are not strictly comparable."
+          },
+          "15": {
+            "category": "table_multicolumn",
+            "cer": 0.7508,
+            "wer": 0.9286,
+            "reference_chars": 325,
+            "hypothesis_chars": 282,
+            "gate54_recorded_cer": 0.6774,
+            "note": "Direct re-measurement on this run's OCR text against the full Gate 5.4 ground-truth text; Gate 5.4 used a smaller reference subset, so values are not strictly comparable."
+          },
+          "38": {
+            "category": "scientific_notation_formula",
+            "cer": 0.3882,
+            "wer": 0.525,
+            "reference_chars": 559,
+            "hypothesis_chars": 532,
+            "gate54_recorded_cer": 0.3024,
+            "note": "Direct re-measurement on this run's OCR text against the full Gate 5.4 ground-truth text; Gate 5.4 used a smaller reference subset, so values are not strictly comparable."
+          },
+          "41": {
+            "category": "dense_arabic_paragraph",
+            "cer": 0.619,
+            "wer": 0.7424,
+            "reference_chars": 714,
+            "hypothesis_chars": 679,
+            "gate54_recorded_cer": 0.5473,
+            "note": "Direct re-measurement on this run's OCR text against the full Gate 5.4 ground-truth text; Gate 5.4 used a smaller reference subset, so values are not strictly comparable."
+          }
+        },
+        "mean_value": 0.577
+      },
+      "english_text_layer": {
+        "per_page": {
+          "1": {
+            "wer": 0.2747,
+            "cer": 0.1762,
+            "reference_words": 233,
+            "gate54_recorded_wer": 0.6861,
+            "gate54_recorded_reading_order_lcs": 0.6457
+          },
+          "2": {
+            "wer": 0.251,
+            "cer": 0.2233,
+            "reference_words": 239,
+            "gate54_recorded_wer": 0.9612,
+            "gate54_recorded_reading_order_lcs": 0.4757
+          },
+          "3": {
+            "wer": 0.2594,
+            "cer": 0.2243,
+            "reference_words": 239,
+            "gate54_recorded_wer": 0.7525,
+            "gate54_recorded_reading_order_lcs": 0.6313
+          },
+          "4": {
+            "wer": 0.1295,
+            "cer": 0.1064,
+            "reference_words": 193,
+            "gate54_recorded_wer": 0.8383,
+            "gate54_recorded_reading_order_lcs": 0.6048
+          },
+          "5": {
+            "wer": 0.4365,
+            "cer": 0.3442,
+            "reference_words": 197,
+            "gate54_recorded_wer": 1.012,
+            "gate54_recorded_reading_order_lcs": 0.4192
+          }
+        },
+        "mean_value": 0.2149
+      }
+    },
+    "reading_order": {
+      "arabic": {
+        "per_page": {
+          "11": {
+            "category": "clean_text_heavy",
+            "raw_ocr_lcs": 0.6444,
+            "layout_ocr_lcs": 0.2444,
+            "text_layer_lcs": 0.5333,
+            "text_layout_lcs": 0.5222,
+            "gate54_recorded_reading_order_lcs": null
+          },
+          "12": {
+            "category": "mixed_arabic_english",
+            "raw_ocr_lcs": 0.3776,
+            "layout_ocr_lcs": 0.4388,
+            "text_layer_lcs": 0.5714,
+            "text_layout_lcs": 0.5714,
+            "gate54_recorded_reading_order_lcs": null
+          },
+          "15": {
+            "category": "table_multicolumn",
+            "raw_ocr_lcs": 0.3452,
+            "layout_ocr_lcs": 0.3095,
+            "text_layer_lcs": 0.4881,
+            "text_layout_lcs": 0.4881,
+            "gate54_recorded_reading_order_lcs": null
+          },
+          "38": {
+            "category": "scientific_notation_formula",
+            "raw_ocr_lcs": 0.6917,
+            "layout_ocr_lcs": 0.75,
+            "text_layer_lcs": 0.4583,
+            "text_layout_lcs": 0.275,
+            "gate54_recorded_reading_order_lcs": null
+          },
+          "41": {
+            "category": "dense_arabic_paragraph",
+            "raw_ocr_lcs": 0.4697,
+            "layout_ocr_lcs": 0.25,
+            "text_layer_lcs": 0.2652,
+            "text_layout_lcs": 0.2652,
+            "gate54_recorded_reading_order_lcs": null
+          }
+        },
+        "mean_raw_lcs": 0.5057,
+        "mean_layout_lcs": 0.3985
+      },
+      "english": {
+        "per_page": {
+          "1": {
+            "raw_lcs": 0.8455,
+            "layout_lcs": 0.8584,
+            "gate54_recorded_reading_order_lcs": 0.6457
+          },
+          "2": {
+            "raw_lcs": 0.8661,
+            "layout_lcs": 0.8619,
+            "gate54_recorded_reading_order_lcs": 0.4757
+          },
+          "3": {
+            "raw_lcs": 0.8661,
+            "layout_lcs": 0.9833,
+            "gate54_recorded_reading_order_lcs": 0.6313
+          },
+          "4": {
+            "raw_lcs": 0.9326,
+            "layout_lcs": 0.9689,
+            "gate54_recorded_reading_order_lcs": 0.6048
+          },
+          "5": {
+            "raw_lcs": 0.7563,
+            "layout_lcs": 0.8122,
+            "gate54_recorded_reading_order_lcs": 0.4192
+          }
+        },
+        "mean_raw_lcs": 0.8533,
+        "mean_layout_lcs": 0.8969
+      }
+    },
+    "block_classification": {
+      "arabic": {
+        "11": {
+          "expected": [
+            "heading",
+            "formula",
+            "paragraph",
+            "footer"
+          ],
+          "no_table": true,
+          "roles_text": {
+            "heading": 2,
+            "paragraph": 4,
+            "table": 1,
+            "footer": 1
+          },
+          "roles_ocr": {
+            "heading": 1,
+            "table": 1,
+            "paragraph": 4,
+            "footer": 1
+          }
+        },
+        "12": {
+          "expected": [
+            "heading",
+            "formula",
+            "paragraph",
+            "footer"
+          ],
+          "no_table": true,
+          "roles_text": {
+            "heading": 3,
+            "paragraph": 8,
+            "formula": 1,
+            "footer": 1
+          },
+          "roles_ocr": {
+            "heading": 4,
+            "paragraph": 8,
+            "footer": 1
+          }
+        },
+        "15": {
+          "expected": [
+            "heading",
+            "table",
+            "formula",
+            "footer"
+          ],
+          "no_table": false,
+          "roles_text": {
+            "heading": 2,
+            "paragraph": 6,
+            "formula": 1,
+            "table": 1,
+            "footer": 1
+          },
+          "roles_ocr": {
+            "paragraph": 2,
+            "table": 3,
+            "heading": 1,
+            "formula": 1,
+            "footer": 3,
+            "page_number": 1
+          }
+        },
+        "38": {
+          "expected": [
+            "heading",
+            "formula",
+            "paragraph",
+            "footer"
+          ],
+          "no_table": true,
+          "roles_text": {
+            "heading": 1,
+            "paragraph": 11,
+            "formula": 6,
+            "footer": 1
+          },
+          "roles_ocr": {
+            "heading": 4,
+            "paragraph": 7,
+            "formula": 4,
+            "footer": 1
+          }
+        },
+        "41": {
+          "expected": [
+            "heading",
+            "paragraph",
+            "footer"
+          ],
+          "no_table": true,
+          "roles_text": {
+            "heading": 2,
+            "paragraph": 11,
+            "formula": 1,
+            "footer": 1
+          },
+          "roles_ocr": {
+            "paragraph": 9,
+            "heading": 3,
+            "table": 1
+          }
+        }
+      },
+      "english": {
+        "1": {
+          "expected": [
+            "heading",
+            "paragraph",
+            "table",
+            "footer"
+          ],
+          "roles_text": {
+            "paragraph": 16,
+            "heading": 4,
+            "table": 1
+          }
+        },
+        "2": {
+          "expected": [
+            "heading",
+            "paragraph",
+            "table",
+            "footer"
+          ],
+          "expected_tables": 2,
+          "roles_text": {
+            "heading": 6,
+            "paragraph": 13,
+            "formula": 3,
+            "table": 1,
+            "footer": 1
+          }
+        },
+        "3": {
+          "expected": [
+            "heading",
+            "list_item",
+            "formula",
+            "paragraph",
+            "footer"
+          ],
+          "no_table": true,
+          "roles_text": {
+            "heading": 5,
+            "paragraph": 10,
+            "list_item": 4,
+            "formula": 2,
+            "footer": 1
+          }
+        },
+        "4": {
+          "expected": [
+            "heading",
+            "list_item",
+            "formula",
+            "table",
+            "footer"
+          ],
+          "roles_text": {
+            "heading": 3,
+            "paragraph": 4,
+            "list_item": 3,
+            "formula": 1,
+            "table": 1,
+            "footer": 1
+          }
+        },
+        "5": {
+          "expected": [
+            "heading",
+            "paragraph",
+            "table",
+            "footer"
+          ],
+          "roles_text": {
+            "heading": 3,
+            "paragraph": 8,
+            "table": 1,
+            "footer": 1
+          }
+        }
+      }
+    },
+    "column_integrity": {
+      "arabic_41_text": {
+        "columns": [
+          -1,
+          0,
+          1
+        ],
+        "expected": "three visual cards (right, middle, left)",
+        "note": "Detected only two column indices; column 0 and 1 alternate between heading fragments rather than representing three cards."
+      },
+      "arabic_41_ocr": {
+        "columns": [
+          -1
+        ],
+        "note": "OCR layout produced a 4x3 table from the three prose cards (false table)."
+      },
+      "english_3": {
+        "columns": [
+          -1,
+          0,
+          1
+        ],
+        "expected": "two procedural columns",
+        "note": "Columns 0/1 detected for the four numbered procedures."
+      },
+      "english_5": {
+        "columns": [
+          -1
+        ],
+        "expected": "two application columns",
+        "note": "No column split; left and right application text is merged in shared paragraph blocks."
+      },
+      "english_1": {
+        "columns": [
+          -1
+        ],
+        "expected": "two-card Practical Definition / Core Relationship row",
+        "note": "No column split; left and right card text is interleaved in the same paragraph blocks."
+      }
+    },
+    "tables": {
+      "arabic": {
+        "15": {
+          "expected": "8x4 (header + 7 rows)",
+          "detected": [
+            {
+              "rows": 3,
+              "cols": 5,
+              "header": [
+                "",
+                "180",
+                "24 °",
+                "200",
+                "200"
+              ]
+            }
+          ],
+          "detected_on_ocr_layout": [
+            {
+              "rows": 5,
+              "cols": 3
+            },
+            {
+              "rows": 3,
+              "cols": 4
+            },
+            {
+              "rows": 2,
+              "cols": 4
+            }
+          ],
+          "cell_recall": 0.5,
+          "association": {
+            "score": 0.0,
+            "reason": "dimension mismatch: detected 3x5, expected 8x4"
+          }
+        },
+        "11_false_positive": {
+          "expected": "no table",
+          "detected": [
+            {
+              "rows": 3,
+              "cols": 5,
+              "header": [
+                "DIN = 18 + 10·log",
+                "₁₀",
+                "",
+                "",
+                ""
+              ]
+            }
+          ]
+        }
+      },
+      "english": {
+        "1": [
+          {
+            "name": "history",
+            "expected_dims": "5x3",
+            "detected": [
+              {
+                "rows": 3,
+                "cols": 4,
+                "header": [
+                  "1960s",
+                  " ASA Standard",
+                  " The American Standards Association introduced a linear arithmetic scale.",
+                  ""
+                ]
+              }
+            ],
+            "cell_recall": 0.3333,
+            "association": {
+              "score": 0.0,
+              "reason": "dimension mismatch: detected 3x4, expected 5x3"
+            }
+          }
+        ],
+        "2": [
+          {
+            "name": "standards",
+            "expected_dims": "4x4",
+            "detected": [
+              {
+                "rows": 5,
+                "cols": 6,
+                "header": [
+                  "Parameter",
+                  "",
+                  " Standard Speci ﬁ cation",
+                  "",
+                  " Tolerance",
+                  ""
+                ]
+              }
+            ],
+            "cell_recall": 0.0,
+            "association": {
+              "score": 0.0,
+              "reason": "dimension mismatch: detected 5x6, expected 4x4"
+            }
+          },
+          {
+            "name": "laboratory_conditions",
+            "expected_dims": "5x3",
+            "detected": [
+              {
+                "rows": 5,
+                "cols": 6,
+                "header": [
+                  "Parameter",
+                  "",
+                  " Standard Speci ﬁ cation",
+                  "",
+                  " Tolerance",
+                  ""
+                ]
+              }
+            ],
+            "cell_recall": 0.7333,
+            "association": {
+              "score": 0.0,
+              "reason": "dimension mismatch: detected 5x6, expected 5x3"
+            }
+          }
+        ],
+        "4": [
+          {
+            "name": "photometry",
+            "expected_dims": "5x3",
+            "detected": [
+              {
+                "rows": 5,
+                "cols": 6,
+                "header": [
+                  "Property",
+                  " Radiometry",
+                  "",
+                  " Photometry",
+                  "",
+                  ""
+                ]
+              }
+            ],
+            "cell_recall": 0.6667,
+            "association": {
+              "score": 0.0,
+              "reason": "dimension mismatch: detected 5x6, expected 5x3"
+            }
+          }
+        ],
+        "5": [
+          {
+            "name": "formulas",
+            "expected_dims": "5x3",
+            "detected": [
+              {
+                "rows": 5,
+                "cols": 3,
+                "header": [
+                  "Concept",
+                  " Formula",
+                  " Units / Notes"
+                ]
+              }
+            ],
+            "cell_recall": 0.6667,
+            "association": {
+              "score": 0.6,
+              "correct": 9,
+              "total": 15
+            }
+          }
+        ]
+      }
+    },
+    "formula_preservation": {
+      "arabic_38_text": [
+        "D = 0.0",
+        "log ₁₀ (1/1)",
+        "D = 1.0",
+        "log ₁₀ (10/1)",
+        "D = 2.0",
+        "log ₁₀ (100/1)"
+      ],
+      "arabic_38_ocr": [
+        "logao(1/1)",
+        "D=1.0 3a3100%",
+        "log10(10/1)",
+        "قاذ 6 D=2.0"
+      ],
+      "english_3": [
+        "H = E × t (lux-seconds)",
+        "D = log ₁₀ ( I ₀ / I )"
+      ],
+      "english_5_table_cells": [
+        "$H = E \\times t$",
+        "$D = \\log_{10}(I_0 / I)$",
+        "$\\gamma = \\Delta D / \\Delta \\log_{10} H$",
+        "$S = 0.8 / H_m$",
+        "$H_m$ is exposure at $D = D_{\\min} +  0.1$"
+      ],
+      "arabic_gt_expected": [
+        "I0",
+        "I",
+        "D",
+        "log10",
+        "0.3"
+      ]
+    },
+    "false_layout_detection": {
+      "arabic_false_tables_on_pages_without_tables": [
+        {
+          "page": 11,
+          "source": "text",
+          "tables": 1,
+          "reason": "formula plus example row merged into a 3x5 table"
+        },
+        {
+          "page": 41,
+          "source": "ocr",
+          "tables": 1,
+          "reason": "three prose cards merged into a 4x3 table"
+        }
+      ],
+      "english_false_tables": [],
+      "english_formula_false_positives": {
+        "page": 2,
+        "count": 3,
+        "note": "Standards-table rows were emitted as formula blocks because the undetected table never grouped them."
+      }
+    },
+    "ocr_routing": {
+      "arabic_candidate_pages": 55,
+      "arabic_total_pages": 55,
+      "arabic_ocr_text_pages": 55,
+      "arabic_review_pages": 55,
+      "english_candidate_pages": 0,
+      "english_total_pages": 5,
+      "english_ocr_text_pages": 0,
+      "english_review_pages": 0,
+      "assessment": "Arabic pages were all OCR candidates because the embedded layer is corrupt; English pages were never sent to OCR because the text layer was healthy."
+    },
+    "separation_note": "Recognition (CER/WER) is computed on OCR or text-layer output and is not combined with reading-order LCS. Layout changes block order only; it cannot change recognition text."
+  },
+  "evidence_integrity": {
+    "raw_text_original_present": {
+      "arabic": 55,
+      "english": 5,
+      "arabic_pages_where_raw_equals_original": 0,
+      "english_pages_where_raw_equals_original": 0,
+      "note": "raw_text is the normalised/ordered extraction; raw_text_original retains the untouched extraction. Layout never writes either field."
+    },
+    "ocr_text_separate": {
+      "arabic_pages_with_ocr_text": 55,
+      "arabic_pages_where_raw_equals_ocr": 0,
+      "english_pages_with_ocr_text": 0
+    },
+    "review_state": {
+      "arabic_all_pages_needs_review": true,
+      "arabic_all_pages_ocr_candidate": true,
+      "english_no_pages_needs_review": true,
+      "book_statuses": {
+        "arabic": "needs_review",
+        "english": "ready"
+      }
+    },
+    "no_auto_promotion": {
+      "check": "verify_claim with an ineligible OCR/review page must return needs_human_review, never verified.",
+      "result": "needs_human_review",
+      "blocking": true,
+      "explanation": "All linked evidence pages are flagged for review, contain OCR text, or have no reliable text layer, so the claim cannot be verified."
+    },
+    "correction_audit": {
+      "book_id": "6d0d31a0-3a90-4640-99ab-644338de20a6",
+      "page_number": 1,
+      "patch_status": 200,
+      "corrected_by": "9fde8ecf-b5f0-459f-8ae8-6bffc55a17b2",
+      "corrected_at": "2026-12-09T00:13:05.820824",
+      "needs_review_after": false,
+      "text_contains_marker": true,
+      "raw_text_original_changed": false,
+      "layout_rows_after_correction": 110,
+      "audit": [
+        {
+          "action": "page.manual_text",
+          "user_id": "9fde8ecf-b5f0-459f-8ae8-6bffc55a17b2",
+          "created_at": "2026-12-09T00:13:05.818828",
+          "meta": {
+            "page": 1,
+            "chars": 284
+          }
+        },
+        {
+          "action": "page.resolve_review",
+          "user_id": "9fde8ecf-b5f0-459f-8ae8-6bffc55a17b2",
+          "created_at": "2026-12-09T00:13:05.823960",
+          "meta": {
+            "page": 1,
+            "note": "Gate 5.6 manual review"
+          }
+        }
+      ],
+      "book_status": "needs_review"
+    },
+    "source_page_references": {
+      "content_block_page_mismatches": 0,
+      "layout_page_id_mismatches": 0,
+      "layout_workspace_mismatches": 0
+    },
+    "workspace_isolation": {
+      "intruder_workspace": "c1c7351e-752d-45df-92dd-8999b12c0c4b",
+      "checks": {
+        "book_detail": 404,
+        "page_detail": 404,
+        "book_list_total": 0,
+        "delete": 404
+      }
+    },
+    "pipeline_versions": {
+      "arabic": "pipeline-1.2",
+      "english": "pipeline-1.2"
+    },
+    "layouts_per_page": {
+      "arabic": {
+        "text": 55,
+        "ocr": 55
+      },
+      "english": {
+        "text": 5
+      }
+    }
+  },
+  "representative_pages": {
+    "arabic_11": {
+      "book": "arabic",
+      "page": 11,
+      "category": "clean_text_heavy",
+      "view_reference": "original PDF page 11",
+      "extraction_method": "text",
+      "needs_review": true,
+      "review_reason": "Extraction quality: Unusual short-token distribution (50% of Arabic tokens are three letters or fewer) OCR candidate: Page is already flagged for human review; Unusual short-token distribution (50% of Arabic tokens are three letters or fewer); Arabic script variants suggest substituted letters (U+06",
+      "extracted_text": "02 · الأنظمة\nنظام DIN الألماني\nصدر نظام DIN عام 1934 عن المعھد الألماني للتوحید القیاسي Deutsches Institut für (\nNormung) تحت الرمز، DIN 4512 وكان أول محاولة علمیة م وّ ح د ة لقیاس سرعة الأفلام. یعتمد\nالنظام على مقیاس لوغاریتمي، حیث تعني كل زیادة بمقدار 3 درجات في رقم DIN مضاعفة حساسیة   Deutsches Institut für Normung\nالفیلم للضوء. وقد ظّ ل المعیار السائد في أوروبا حتى ت ب نّ ي ISO ا ل م وّ ح د لا ح ق اً.\nDIN = 18 + 10·log ₁₀ (S)\n× 2   21 ° 1934\nDIN 4512 · LOG SCALE\nسنة الإصدار   مثال: فیلم ISO 100   لكل 3 ° زیادة\nعلم قیاس الحساسیة الضوئیة   11 / 55 · DIN SYSTEM",
+      "ocr_text": "نظام DIN‏ الالماني\nصدر نظام DIN‏ عام 1934 عن المعهد الألماني للتوحيد القياسي (Deutsches Institut fiir‏\n@aiNormung)‏ الرمز +4512 DIN‏ وكان أول محاولة علمية موحّدة لقياس سرعة الأفلام. يعتمد\nالنظام على مقياس لوغاريتمي؛ حيث تعني كل زيادة بمقدار 3 درجات في رقم DIN‏ مضاعفة حساسية ) Deutsches Institut fir Normung‏ ا\nالفيلم للضوء. وقد ظلَ المعيار السائد في أوروبا حتى تبنّي [SO‏ الموحّد لاحقاً.\nDIN - 18 + 10-1009010 )5(‏\no‏\nDIN 4512 - LOG SCALE 21 1 934‏\nسنة الإصدار مثال: فيلم100 ISO‏\n11/55 ٠ DIN SYSTEM 435 قياس الحساسية الضو‎ ale",
+      "layout_roles_text": {
+        "heading": 2,
+        "paragraph": 4,
+        "table": 1,
+        "footer": 1
+      },
+      "layout_roles_ocr": {
+        "heading": 1,
+        "table": 1,
+        "paragraph": 4,
+        "footer": 1
+      },
+      "reading_order": {
+        "category": "clean_text_heavy",
+        "raw_ocr_lcs": 0.6444,
+        "layout_ocr_lcs": 0.2444,
+        "text_layer_lcs": 0.5333,
+        "text_layout_lcs": 0.5222,
+        "gate54_recorded_reading_order_lcs": null
+      },
+      "detected_issues": [
+        "false 3x5 table built from the formula and a formula-example row"
+      ]
+    },
+    "arabic_12": {
+      "book": "arabic",
+      "page": 12,
+      "category": "mixed_arabic_english",
+      "view_reference": "original PDF page 12",
+      "extraction_method": "text",
+      "needs_review": true,
+      "review_reason": "OCR candidate: Arabic script variants suggest substituted letters (U+06CC x21, U+06BE x1); Unusual short-token distribution (44% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 3 line(s); reading order may be broken",
+      "extracted_text": "02 · الأنظمة\nنظام ISO الدولي\nیُ م ثّ ل نظام ISO (International Organization for\nStandardization) المعیار الدولي ا ل م وّ ح د لقیاس سرعة المواد\nالفوتوغرافیة،   وقد دُ م ج ت فیھ أنظمة سابقة مثل ASA الأمریكي   و DIN\nالألماني في معیار واحد ثنائي الأرقام. صدر المعیار الحالي تحت رم ز\nISO 6 للأفلام الأبیض والأسود و ISO 5800 للأفلام الملونة السالبة.\nالرقم المنفرد ی دّ ل على الحساسیة الحسابیة، فكلما زاد الرقم زادت ح ساسیة   International Organization for\nStandardization\nالفیلم للضوء.\nS = 0.8 / H ₘ\nISO 6 · ISO 5800 · ARITHMETIC   × 2 100 / 21 °   1987\nسنة توحید المعیار   صیغة ثنائیة   لكل ضعف الرقم\nعلم قیاس الحساسیة الضوئیة   12 / 55 · ISO SYSTEM",
+      "ocr_text": "نظام ISO‏ الدولي\nISO (International Organization for نظام‎ Ji: 3 gall الدولي الموحّد لقياس سرعة‎ jLeldiStandardization) 6 للفلام الأبيض والأسود و 5800 [SO‏ للأفلام الملونة السالبة.\nDIN 5 الأمريكي‎ ASA Jie الفوتوغرافية؛ وقد دمجت فيه أنظمة سابقة‎\nالألماني في معيار واحد ثنائي الأرقام. صدر المعيار الحالي تحت رمز‎\nInternational Organization for . a . Lo. - .. 5‏\nلم لوه يل حل الصامية لصليت ارد مزلت ستيه\n) .ا / 0.8 2 5\nISO 6 - ISO 5800 - ARITHMETIC\n100 / 21°\nصيعه ثنا\nعلم قياس الحساسية الضوئية | ٠ ISO SYSTEM‏ 12155",
+      "layout_roles_text": {
+        "heading": 3,
+        "paragraph": 8,
+        "formula": 1,
+        "footer": 1
+      },
+      "layout_roles_ocr": {
+        "heading": 4,
+        "paragraph": 8,
+        "footer": 1
+      },
+      "reading_order": {
+        "category": "mixed_arabic_english",
+        "raw_ocr_lcs": 0.3776,
+        "layout_ocr_lcs": 0.4388,
+        "text_layer_lcs": 0.5714,
+        "text_layout_lcs": 0.5714,
+        "gate54_recorded_reading_order_lcs": null
+      },
+      "detected_issues": [
+        "mixed-script line order partially improved but OCR text remains garbled"
+      ]
+    },
+    "arabic_15": {
+      "book": "arabic",
+      "page": 15,
+      "category": "table_multicolumn",
+      "view_reference": "original PDF page 15",
+      "extraction_method": "text",
+      "needs_review": true,
+      "review_reason": "OCR candidate: Arabic script variants suggest substituted letters (U+06CC x15, U+06BE x0); Unusual short-token distribution (35% of Arabic tokens are three letters or fewer); Mixed-column layout detected on 2 line(s); reading order may be broken",
+      "extracted_text": "02 · الأنظمة\nجدول التحویل بین الأنظمة\nقیم مرجعیة شائعة لتحویل سرعة الفیلم بین DIN و ISO و GOST و ASA.\nISO   ASA   DIN   GOST   قواعد التحویل\n25   25   ° 15   22   قاعدة DIN:\n50   50   ° 18   45   كل زیادة 3 ° = ضعف الحساسیة.\n100   100   ° 21   90   قاعدة ISO: كل ضعف الرقم =\nضعف الحساسیة.\n180   24 °   200   200\nقاعدة سریعة\n360   27 °   400   400\n. 15)/3) - ((DIN 2 × 10 ISO ≈:\n720   30 °   800   800\n1440   33 °   1600   1600\nعلم قیاس الحساسیة الضوئیة   15 / 55 · CONVERSION TABLE",
+      "ocr_text": "12,1690 J,\nGOST 180\n22 360\n45 720\n90 1440\n٠‏ 02الأنظمة\nقواعد التحويل\nقاعدة DIN:‏\nكل زيادة 23 = ضعف الحساسية.\nيب م\n0 —\n: ISO = 10 x 2((DIN-15)/3),\n١\n18 ale\nجدول التحويل بين الأنظمة\nقيم مرجعية شائعة لتحويل سرعة الفيلم بين DIN‏ و ASA.5 GOST 51SO‏\nISO 100 200 400 800\n25\n50\nصو دبه\n37\nDIN ASA\n15° 25\n18° 50\n21° 100\n24° 200\n27° 400\n30° 800\n33 1600\n15/55 - CONVERSION TABLE",
+      "layout_roles_text": {
+        "heading": 2,
+        "paragraph": 6,
+        "formula": 1,
+        "table": 1,
+        "footer": 1
+      },
+      "layout_roles_ocr": {
+        "paragraph": 2,
+        "table": 3,
+        "heading": 1,
+        "formula": 1,
+        "footer": 3,
+        "page_number": 1
+      },
+      "reading_order": {
+        "category": "table_multicolumn",
+        "raw_ocr_lcs": 0.3452,
+        "layout_ocr_lcs": 0.3095,
+        "text_layer_lcs": 0.4881,
+        "text_layout_lcs": 0.4881,
+        "gate54_recorded_reading_order_lcs": null
+      },
+      "detected_issues": [
+        "conversion table split across paragraph/formula/table blocks; detected table is 3x5, missing header and four rows"
+      ]
+    },
+    "arabic_38": {
+      "book": "arabic",
+      "page": 38,
+      "category": "scientific_notation_formula",
+      "view_reference": "original PDF page 38",
+      "extraction_method": "text",
+      "needs_review": true,
+      "review_reason": "Extraction quality: 10 control/private-use character(s) (1.7% of the page text); Arabic letters are separated by spaces (35% of Arabic tokens are single letters); Unusual short-token distribution (57% of Arabic tokens are three letters or fewer); 2 reversed bracket pair(s) suggest interleaved or mir",
+      "extracted_text": "05 · المفاھیم   OPTICAL DENSITY\nOptical Density — ثافة ال S الضوئ 1 ة\nَُّ,,ُّ   ƒّ\nثافة ال  الضوئ X ة   K ن اس مق X لمدى قدرة المادة ا ل م ح م ض ة ع d إعاقة عبور الضوء (K J الأفلام الشفافة) أو انع اسه H (K J الورق المطب z ع.) ت ع ر ف أنها 0 اللوغار تم O   ا ل ع ¥ ي س#ة  ل ش د ة الضوء الساقط\n,,”,ّ\n.  ل ادة ز O مقدار 0 0.3 K J مة ق X ثافة ال  ت ع K آ ن ق ص ا ن ا مقدار 0 النصف K J  م X ة الضوء النافذ. ثافة ال  مة ق X عد j مة الوحدة D. وترمز لها الرمز 0، I) (إ S ش د ة الضوء النافذ I₀) (\nكثافة ناقلة   كثافة سة عا r\n. للأفلام الشفافة، تقاس س#ة} النفاذ ب , * الضوء الساقط والنافذ ع   المادة. للورق المطب ع، z تقاس س#ة} الانع اس H   ب , * الضوء الساقط والمنعكس   من السطح\nD = 2.0   D = 1.0   ",
+      "ocr_text": "Optical Density‏ - الكثافة الضوئية\nالكثافة الضوئية هي مقياس لمدى قدرة المادة المُحمّضة على Ble]‏ عبور الضوء )في الأفلام الشفافة (أو انعكاسه )في الورق المطبوع .(تُعرّف بأنها اللوغاريتم العشري لنسبة شدّة الضوء الساقط\n.كل زيادة بمقدار 0.3 في قيمة الكثافة تعني نقصاناً بمقدار النصف في كمية الضوء النافذ .الكثافة قيمة عديمة الوحدة .0 وترمز لها بالرمز )١(»‏ إلى شدّة الضوء النافذ (lo)‏\nكثافة ناقلة كثافة عاكسة\n.للأفلام الشفافة؛ تقاس نسبة النفاذ بين الضوء الساقط والنافذ عبر المادة .للورق المطبوع» تقاس نسبة الانعكاس بين الضوء الساقط والم: Ie‏\nor £‏ بين cf A‏ تقاس س بين من\nD=2.0 D=1.0 3a3100% 0 0‏ 6 قاذ\nl0g10(100/1) log10(10/1) logao(1/1)\nOPTICAL DENSITY 38/55",
+      "layout_roles_text": {
+        "heading": 1,
+        "paragraph": 11,
+        "formula": 6,
+        "footer": 1
+      },
+      "layout_roles_ocr": {
+        "heading": 4,
+        "paragraph": 7,
+        "formula": 4,
+        "footer": 1
+      },
+      "reading_order": {
+        "category": "scientific_notation_formula",
+        "raw_ocr_lcs": 0.6917,
+        "layout_ocr_lcs": 0.75,
+        "text_layer_lcs": 0.4583,
+        "text_layout_lcs": 0.275,
+        "gate54_recorded_reading_order_lcs": null
+      },
+      "detected_issues": [
+        "text layer is corrupt; OCR layout recovers the D values but formula strings are partly illegible"
+      ]
+    },
+    "arabic_41": {
+      "book": "arabic",
+      "page": 41,
+      "category": "dense_arabic_paragraph",
+      "view_reference": "original PDF page 41",
+      "extraction_method": "text",
+      "needs_review": true,
+      "review_reason": "Extraction quality: 17 control/private-use character(s) (2.3% of the page text); Arabic letters are separated by spaces (53% of Arabic tokens are single letters); Unusual short-token distribution (75% of Arabic tokens are three letters or fewer) OCR candidate: Page is already flagged for human revie",
+      "extracted_text": "05 · المفاھیم   CURVE REGIONS CONCEPT ·\nمناطق م ن ح =  الخاص 1 ة صفتلا 1  ل\n.  ل منها تح H م, J جزء مختلف من استجا 0 ة المادة الفوتوغراف X ة   ل ل ت عّ ر ض ا ل ض و  ، H&D ثلاث مناطق رئ í س X ة ي ت كّ و ن منها م ن ح, آ\nK   K\n↑   ↗   ↓\nالقدم   المستق+م   ال تف F\nSHOULDER REGION   STRAIGHT   - LINE REGION   TOE REGION\nالمنطقة السفل 3 ة من ا ل م ن ح 8 7 3 ح ث ت<دأ ال?ثافة الارتفاع C ب< طء من   المنطقة الوس v ا ل خّ ط 3 ة، أهم مناطق ا ل م ن ح 8 7. لها 3 مُ r عّ ر ف الت<اي ن المنطقة العل 3 ا 3 ح ث اطأ < ي ارتفاع ال?ثافة وتتجه نحو ا ل  شّ ب ع. تتأثر\nّ      a   8   8\nستج 3 U ب المنطقة ل ل ت ع ر ض ا ت min). - D (مة ق 3 ال?ثافة الأساس 3 ة   وتمتد ع   الجزء ا لأ   ا س ت خ د ا م ا من ا ل م ن",
+      "ocr_text": "| وو\nSTRAIGHT-LINE REGION\nالمنطقة الوسطى الخطّية؛ أهم مناطق المنحنى .ميلها يُعرّف التباين\nوتمتد عبر الجزء الأكثر استخداماً من المنحنى . y (Gamma):‏\n.تتطابق gd‏ استجابة الفيلم مع تدرّج التعرّرض بصورة خظية\nالكتف\nSHOULDER REGION\nالمنطقة العليا حيث يتباطاً ارتفاع الكثافة وتتجه نحو التشتّع .تتأثر\nتفاصيل الإضاءات العالية فى هذه المنطقة؛ وتشير إلى الحد الأقصى\n(D-max).‏ للكثافة التي يمكن أن يصلها الفيلم\n٠‏ 05 المفاهيم\n04\nالقدم\nTOE REGION‏\nالمنطقة السفلية من المنحنى حيث تبداً الكثافة بالارتفاع ببطء من\nتستجيب المنطقة للتعرّرضات (D-min).‏ قيمة الكثافة الأساسية\nالمنخفضة dur‏ وتحوي تفاصيل الظلال في الصورة الفوتوغرافية .\n.طولها يحدّد مدى استجابة الفيلم للظلال\nSENCHOMETRY 44 5‏ وبببميعههجهببب\nCONCEPT CURVE",
+      "layout_roles_text": {
+        "heading": 2,
+        "paragraph": 11,
+        "formula": 1,
+        "footer": 1
+      },
+      "layout_roles_ocr": {
+        "paragraph": 9,
+        "heading": 3,
+        "table": 1
+      },
+      "reading_order": {
+        "category": "dense_arabic_paragraph",
+        "raw_ocr_lcs": 0.4697,
+        "layout_ocr_lcs": 0.25,
+        "text_layer_lcs": 0.2652,
+        "text_layout_lcs": 0.2652,
+        "gate54_recorded_reading_order_lcs": null
+      },
+      "detected_issues": [
+        "three visual cards not resolved as three columns; OCR layout creates a false 4x3 table"
+      ]
+    },
+    "english_1": {
+      "book": "english",
+      "page": 1,
+      "view_reference": "original PDF page 1",
+      "extraction_method": "text",
+      "needs_review": false,
+      "extracted_text": "UNIVERSITY-LEVEL EDUCATIONAL LECTURE\nPhotographic Sensitometry\nThe Science of Measuring the Light Response of Photosensitive Materials: From Exposure to\nDensity\nCHAPTER 01\nIntroduction & Core Definitions\nPhotographic Sensitometry is the scientific discipline dedicated to measuring the quantitative response\nof photosensitive photographic materials to radiant energy. It investigates the exact mathematical\nrelationship between the light incident upon afilm or paper emulsion and the resulting optical density\nafter standardized chemical development. Without sensitometry, consistent quality control, predictable\nexposures, and repeatable laboratory results would be impossible in physical photograph",
+      "layout_roles_text": {
+        "paragraph": 16,
+        "heading": 4,
+        "table": 1
+      },
+      "reading_order": {
+        "raw_lcs": 0.8455,
+        "layout_lcs": 0.8584,
+        "gate54_recorded_reading_order_lcs": 0.6457
+      },
+      "detected_issues": [
+        "history table starts too late: header and first rows are paragraph blocks, last two rows plus footer form a 3x4 table"
+      ]
+    },
+    "english_2": {
+      "book": "english",
+      "page": 2,
+      "view_reference": "original PDF page 2",
+      "extraction_method": "text",
+      "needs_review": false,
+      "extracted_text": "CHAPTER 02\nSensitivity Measurement Systems\nDifferent international standards have been created over the last century to express the sensitivity (speed)\nof photosensitive emulsions. Modern systems unify logarithmic and arithmetic scales into dual notation.\nSystem   Scale Type   Formula / Rule   Standard Equivalent\nISO   Arithmetic /   Doubling number = $2\\times$ sensitivity ($S =\nISO 100/21°\n(International) Dual   0.8 / H_m$)\n$+3^\\circ$ increase = $2\\times$ sensitivity\nDIN (German)   Logarithmic   21° DIN\n($18^\\circ, 21^\\circ, 24^\\circ$)\nLinear arithmetic scale ($S = 1 / H_m \\times 90 GOST $\\approx$\nGOST (Soviet) Arithmetic\nk$)   100 ISO\nCHAPTER 03\nEquipment & Laboratory Instruments\nSensitome",
+      "layout_roles_text": {
+        "heading": 6,
+        "paragraph": 13,
+        "formula": 3,
+        "table": 1,
+        "footer": 1
+      },
+      "reading_order": {
+        "raw_lcs": 0.8661,
+        "layout_lcs": 0.8619,
+        "gate54_recorded_reading_order_lcs": 0.4757
+      },
+      "detected_issues": [
+        "standards table is not detected at all; its rows are emitted as formula/paragraph blocks",
+        "laboratory-conditions table detected as 5x6 with split columns"
+      ]
+    },
+    "english_3": {
+      "book": "english",
+      "page": 3,
+      "view_reference": "original PDF page 3",
+      "extraction_method": "text",
+      "needs_review": false,
+      "extracted_text": "CHAPTER 04\nLaboratory Test Procedures\nExecuting a reliable sensitometric analysis requires adherence to strict 4-step experimental protocols to\nminimize systemic errors.\n1. Preparation & Setup   2. Film Exposure\nWarm up light sources for 15 minutes.   In total darkness, mount thefilm strip in the\nCalibrate densitometer zero baseline against sensitometer and expose it through the\nair/base.   calibrated step wedge.\n3. Standard Development   4. Measurement & Plotting\nDevelop under precise time, temperature   Measure optical densities of all steps using a\n(20.0°C), and agitation controls (Developer   densitometer and plot Density ($D$) vs. Log\n$\\rightarrow$ Stop Bath $\\rightarrow$ Fixer   Exposu",
+      "layout_roles_text": {
+        "heading": 5,
+        "paragraph": 10,
+        "list_item": 4,
+        "formula": 2,
+        "footer": 1
+      },
+      "reading_order": {
+        "raw_lcs": 0.8661,
+        "layout_lcs": 0.9833,
+        "gate54_recorded_reading_order_lcs": 0.6313
+      },
+      "detected_issues": [
+        "none material: two procedure columns detected, formulas preserved"
+      ]
+    },
+    "english_4": {
+      "book": "english",
+      "page": 4,
+      "view_reference": "original PDF page 4",
+      "extraction_method": "text",
+      "needs_review": false,
+      "extracted_text": "The Characteristic Curve (H&D Curve)\nThe response of a photosensitive material is evaluated by plotting $D$ against $\\log_{10} H$. The\nresulting S-shaped curve consists of three primary regions:\n1. The Toe Region\nThe lower non-linear region starting at base-plus-fog density ($D_{\\min}$). Represents shadow detail\nwhere subtle increases in light produce minimal density gains.\n2. The Straight-Line Region\nThe linear central portion where density increase is directly proportional to log exposure. The slope\nof this line defines thefilm contrast ($\\gamma$, Gamma):\nγ (Gamma) = Δ D / Δ log ₁₀ H\n3. The Shoulder Region\nThe upper non-linear region where density approaches maximum limit ($D_{\\max}$). Hig",
+      "layout_roles_text": {
+        "heading": 3,
+        "paragraph": 4,
+        "list_item": 3,
+        "formula": 1,
+        "table": 1,
+        "footer": 1
+      },
+      "reading_order": {
+        "raw_lcs": 0.9326,
+        "layout_lcs": 0.9689,
+        "gate54_recorded_reading_order_lcs": 0.6048
+      },
+      "detected_issues": [
+        "photometry table detected as 5x6 with split cells"
+      ]
+    },
+    "english_5": {
+      "book": "english",
+      "page": 5,
+      "view_reference": "original PDF page 5",
+      "extraction_method": "text",
+      "needs_review": false,
+      "extracted_text": "CHAPTER 07\nPractical Applications & Conclusion\n1. Still Photography   2. Medical Radiography\nEnsures accuratefilm speed rating, precise   Calibrates X-rayfilm emulsions to maximize\nexposure calculation in variable illumination, contrast between soft tissue and bone while\nand proper contrast control during   minimizing radiation exposure to patients.\ndevelopment.\n3. Motion Picture Production   4. Offset Printing & Graphic Arts\nGuarantees visual consistency across   Controls dot gain and density of separation\nthousands of scene takes and controls   films for precise CMYK color reproduction on\nprinting exposures for color separation and   offset printing presses.\nmastering.\nSummary of Essential",
+      "layout_roles_text": {
+        "heading": 3,
+        "paragraph": 8,
+        "table": 1,
+        "footer": 1
+      },
+      "reading_order": {
+        "raw_lcs": 0.7563,
+        "layout_lcs": 0.8122,
+        "gate54_recorded_reading_order_lcs": 0.4192
+      },
+      "detected_issues": [
+        "formula summary table is correct (5x3)",
+        "application columns are merged into shared paragraph blocks"
+      ]
+    }
+  },
+  "regressions_found": [
+    {
+      "id": "table-real-book-1",
+      "severity": "high",
+      "pages": [
+        "english 1",
+        "english 2",
+        "english 4",
+        "arabic 15"
+      ],
+      "summary": "Real tables with wrapped cells and multi-line rows are fragmented or missed; synthetic table fixtures did not cover this shape.",
+      "status": "open"
+    },
+    {
+      "id": "false-table-arabic-11",
+      "severity": "medium",
+      "pages": [
+        "arabic 11",
+        "arabic 41 (ocr layout)"
+      ],
+      "summary": "Formula/example rows and three prose cards were classified as tables.",
+      "status": "open"
+    },
+    {
+      "id": "columns-card-layouts",
+      "severity": "medium",
+      "pages": [
+        "arabic 41",
+        "english 1",
+        "english 5"
+      ],
+      "summary": "Two- and three-card layouts were not split into columns; left/right card text merges into one paragraph block.",
+      "status": "open"
+    }
+  ],
+  "performance": {
+    "arabic_process_seconds": 196.166,
+    "arabic_peak_traced_mb": 190.92,
+    "english_process_seconds": 4.15,
+    "english_peak_traced_mb": 7.228,
+    "note": "tracemalloc measures Python allocations only; rendering and Tesseract subprocess memory are not included in the peak."
+  },
+  "project_checks": {
+    "backend_pytest": {
+      "command": ".venv\\Scripts\\python.exe -m pytest -q",
+      "exit_code": 0,
+      "result": "93 passed"
+    },
+    "backend_ruff": {
+      "command": ".venv\\Scripts\\python.exe -m ruff check app scripts",
+      "exit_code": 0,
+      "result": "All checks passed"
+    },
+    "frontend_test": {
+      "command": "npm run test",
+      "exit_code": 0,
+      "result": "3 files, 9 tests passed"
+    },
+    "frontend_lint": {
+      "command": "npm run lint",
+      "exit_code": 0,
+      "result": "no errors; existing hook/Fast-Refresh warnings only"
+    },
+    "frontend_build": {
+      "command": "npm run build",
+      "exit_code": 0,
+      "result": "built successfully (499.43 kB JS, 34.33 kB CSS)"
+    },
+    "alembic_fresh_db": {
+      "command": "DATABASE_URL=<fresh temp sqlite> .venv\\Scripts\\python.exe -m alembic upgrade head",
+      "exit_code": 0,
+      "result": "upgrade c4b7e1a9d2f3; page_layouts present with 4 indexes + 2 autoindexes"
+    },
+    "workspace_isolation": {
+      "book_detail": 404,
+      "page_detail": 404,
+      "book_list_total": 0,
+      "delete": 404
+    }
+  },
+  "gate54_comparison": {
+    "note": "Gate 5.4 recognition and order metrics were computed on OCR output; this run uses the embedded text layer for English and re-runs OCR for Arabic. Values are shown side by side for context only, not as like-for-like improvement claims.",
+    "arabic_cer_mean_this_run": 0.577,
+    "arabic_cer_mean_gate54": 0.4458,
+    "english_wer_mean_this_run": 0.2149,
+    "english_wer_mean_gate54": 0.85,
+    "english_reading_order_lcs_mean_this_run_raw_text": 0.8533,
+    "english_reading_order_lcs_mean_this_run_layout": 0.8969,
+    "english_reading_order_lcs_mean_gate54_ocr": 0.5553,
+    "arabic_layout_order_changed_vs_raw": -0.10720000000000002,
+    "english_layout_order_changed_vs_raw": 0.04360000000000008
+  },
+  "limitations": [
+    "Arabic CER/WER use the full Gate 5.4 ground-truth text; Gate 5.4 recorded metrics against a smaller reference subset, so the two are not strictly comparable.",
+    "Reading-order LCS is a word-sequence proxy against a manual transcription; it is not a human pairwise block-order judgement.",
+    "Table association is scored only when detected dimensions match the labelled table; otherwise it is reported as 0 with the mismatch recorded, so dimension errors are not hidden.",
+    "Page images stay in the isolated temp storage; the original PDFs remain the visual reference.",
+    "No corrections were made to the layout engine during this gate; table/column regressions are documented, not fixed."
+  ],
+  "raw_snapshot": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate56\\gate56_raw.json"
+}

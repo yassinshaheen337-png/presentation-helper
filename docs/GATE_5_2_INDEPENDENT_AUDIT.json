@@ -1,0 +1,707 @@
+{
+  "schema": "gate-5.2-independent-audit/1",
+  "date": "2026-11-14",
+  "audit_type": "independent-verification",
+  "report_under_audit": "docs/EXTRACTION_REMEDIATION_REPORT.md",
+  "claims_under_audit": "docs/EXTRACTION_REMEDIATION_RESULTS.json",
+  "baseline": "docs/EXTRACTION_VALIDATION_REPORT.md",
+  "companion_markdown": "docs/GATE_5_2_INDEPENDENT_AUDIT.md",
+  "environment": {
+    "platform": "win32",
+    "python": "3.13",
+    "pdf_text_engines": ["pypdf", "pypdfium2"],
+    "ocr_provider": "none (Tesseract absent)",
+    "ocr_started": false,
+    "software_installed": false,
+    "application_code_modified": false,
+    "schemas_modified": false,
+    "migrations_modified": false,
+    "fixtures_modified": false,
+    "ground_truth_modified": false,
+    "prior_reports_modified": false,
+    "isolated_databases": true,
+    "repository_under_git": false,
+    "audit_workspace": "C:\\Users\\BAHR-STOR\\AppData\\Local\\Temp\\opencode\\gate52_audit"
+  },
+  "verdict": {
+    "gate_5_2_passes_as_defined": true,
+    "gate_5_2_is_general_extraction_quality_guarantee": false,
+    "arabic_text_layer_usable_as_verified_evidence": false,
+    "safe_to_proceed_to_ocr": "conditionally_yes",
+    "ocr_conditions": [
+      "Route every needs_review page AND the 9 unflagged corrupt pages [2,3,4,5,7,11,12,13,15] to OCR or manual review.",
+      "Do not rely on the current quality flag as the OCR routing signal: OCR only fires for pages under 40 characters.",
+      "Add source-defect signals the classifier lacks: U+06CC / U+06BE substitutions, short-token fragmentation, multi-column line interleaving.",
+      "Keep Arabic text-layer content out of verified evidence until OCR/manual text is attached to an openable page image.",
+      "Add producer-general reading-order tests; fix or explicitly declare unsupported rotated and multi-column producers."
+    ],
+    "bottom_line": "Gate 5.2 passes as a narrow, disclosed gate. The synthetic numbers are real, migration and regression checks are sound, and page mapping is genuinely verified. The gate must not be read as evidence that the real Arabic book is usable, that reading order generalises to rotated/multi-column producers, or that the quality flag is a reliable OCR router."
+  },
+  "claim_verification": {
+    "summary_counts": {
+      "total": 30,
+      "verified": 20,
+      "verified_with_caveat": 3,
+      "overstated": 2,
+      "not_reproduced": 3,
+      "not_effective": 1,
+      "gap": 1
+    },
+    "claims": [
+      {
+        "id": 1,
+        "claim": "Every synthetic threshold passes",
+        "reported": "all true",
+        "independent_result": "reproduced",
+        "status": "verified"
+      },
+      {
+        "id": 2,
+        "claim": "F1 English WER",
+        "reported": 0.0051,
+        "independent_result": {
+          "value": 0.0051,
+          "per_page_range": [0.0, 0.0339]
+        },
+        "status": "verified"
+      },
+      {
+        "id": 3,
+        "claim": "F2 Arabic CER",
+        "reported": 0.0014,
+        "independent_result": {
+          "whitespace_free": 0.0014,
+          "spaces_preserved": 0.0038
+        },
+        "status": "verified_with_caveat",
+        "caveat": "Headline value is whitespace-insensitive and is not a word-boundary accuracy measure."
+      },
+      {
+        "id": 4,
+        "claim": "F5 tables/figures WER",
+        "reported": 0.0,
+        "independent_result": 0.0,
+        "status": "verified"
+      },
+      {
+        "id": 5,
+        "claim": "F6 mixed CER",
+        "reported": 0.0238,
+        "independent_result": {
+          "whitespace_free": 0.0238,
+          "spaces_preserved": 0.0301
+        },
+        "status": "verified_with_caveat",
+        "caveat": "Headline value is whitespace-insensitive and is not a word-boundary accuracy measure."
+      },
+      {
+        "id": 6,
+        "claim": "Reading order",
+        "reported": [1.0, 1.0],
+        "independent_result": {
+          "line_sequence_restored_all_fixture_pages": true,
+          "depends_on_whitespace_stripped_arabic_anchors": true,
+          "f2_pages_under_earlier_whitespace_preserving_anchor": {
+            "page_6": 0.0,
+            "page_9": 0.0
+          }
+        },
+        "status": "verified_with_caveat",
+        "caveat": "1.0 is not robust to the anchor definition; the earlier key would fail F2."
+      },
+      {
+        "id": 7,
+        "claim": "Page mapping",
+        "reported": 1.0,
+        "independent_result": {
+          "F1": "12/12",
+          "F2": "12/12",
+          "F5": "8/8",
+          "F6": "10/10",
+          "R1": "55/55",
+          "R2": "5/5",
+          "engine": "pypdfium2 (independent of pipeline pypdf)"
+        },
+        "status": "verified"
+      },
+      {
+        "id": 8,
+        "claim": "Chapter/lesson recall",
+        "reported": [1.0, 1.0],
+        "independent_result": [1.0, 1.0],
+        "status": "verified"
+      },
+      {
+        "id": 9,
+        "claim": "F5 lesson precision",
+        "reported": 0.8,
+        "independent_result": {
+          "value": 0.8,
+          "cause": "spurious lesson 'Chapter 3 Reporting Results'"
+        },
+        "status": "verified",
+        "disclosed": true
+      },
+      {
+        "id": 10,
+        "claim": "Table recall / figure recall",
+        "reported": [1.0, 1.0],
+        "independent_result": {
+          "table_recall": 1.0,
+          "figure_recall": 1.0,
+          "table_row_lines_preserved": "10/10"
+        },
+        "status": "verified"
+      },
+      {
+        "id": 11,
+        "claim": "Latin exact search",
+        "reported": "100%",
+        "independent_result": "11/11 exact page sets",
+        "status": "verified"
+      },
+      {
+        "id": 12,
+        "claim": "Arabic normalized search",
+        "reported": "2/2",
+        "independent_result": "2/2 exact page sets",
+        "status": "verified"
+      },
+      {
+        "id": 13,
+        "claim": "46/55 real Arabic pages flagged",
+        "reported": "46/55 (83.6%)",
+        "independent_result": "46/55 (83.6%)",
+        "status": "verified"
+      },
+      {
+        "id": 14,
+        "claim": "9 pages unflagged",
+        "reported": [2, 3, 4, 5, 7, 11, 12, 13, 15],
+        "independent_result": [2, 3, 4, 5, 7, 11, 12, 13, 15],
+        "status": "verified"
+      },
+      {
+        "id": 15,
+        "claim": "The 9 unflagged pages read correctly",
+        "reported": "stated",
+        "independent_result": "false for pages 2 and 4 (multi-column interleaving); overstated for 4/5/11/12/13 (heavy word fragmentation)",
+        "status": "overstated"
+      },
+      {
+        "id": 16,
+        "claim": "Remaining defects are minor source artifacts",
+        "reported": "stated",
+        "independent_result": "pages 4/5/11/12/13 have 35.7-50.7% short-token ratios vs healthy synthetic mean 16.2% / max 33.3%; all 9 contain 12-39 U+06CC",
+        "status": "overstated"
+      },
+      {
+        "id": 17,
+        "claim": "36/55 pages contain control/private-use chars",
+        "reported": 36,
+        "independent_result": 36,
+        "status": "verified"
+      },
+      {
+        "id": 18,
+        "claim": "0 replacement characters after normalization",
+        "reported": 0,
+        "independent_result": 0,
+        "status": "verified"
+      },
+      {
+        "id": 19,
+        "claim": "Real English pages not flagged",
+        "reported": "0/5",
+        "independent_result": "0/5",
+        "status": "verified"
+      },
+      {
+        "id": 20,
+        "claim": "Real English WER 0.0-0.09",
+        "reported": [0.0, 0.09],
+        "independent_result": {
+          "range": [0.0, 0.0909],
+          "word_recall_range": [0.94, 1.0]
+        },
+        "status": "verified"
+      },
+      {
+        "id": 21,
+        "claim": "Full backend suite",
+        "reported": "48 passed",
+        "independent_result": "48 passed",
+        "status": "verified"
+      },
+      {
+        "id": 22,
+        "claim": "ruff check app",
+        "reported": "clean",
+        "independent_result": "all checks passed",
+        "status": "verified"
+      },
+      {
+        "id": 23,
+        "claim": "Migration on fresh DB",
+        "reported": "passes",
+        "independent_result": "passes; upgrade from previous existing schema with data survival also verified",
+        "status": "verified"
+      },
+      {
+        "id": 24,
+        "claim": "No runtime shim",
+        "reported": "none",
+        "independent_result": "none; blocker_shim_applied=false",
+        "status": "verified"
+      },
+      {
+        "id": 25,
+        "claim": "Same fixtures and thresholds before/after",
+        "reported": "unchanged",
+        "independent_result": "synthetic PDF/GT mtimes predate both runs; PDF paths and page counts identical; thresholds identical",
+        "status": "verified"
+      },
+      {
+        "id": 26,
+        "claim": "Logical-order run is never reversed",
+        "reported": "claimed",
+        "independent_result": "false when visual=True forces base-form logical text (سلام -> مالس); false for a mixed chunk with visual majority",
+        "status": "not_reproduced"
+      },
+      {
+        "id": 27,
+        "claim": "Brackets mirrored when a run is flipped",
+        "reported": "claimed",
+        "independent_result": "false for Latin-only chunks and formulas; observed '(Exposure)' -> 'Exposure) (' in the real book",
+        "status": "not_reproduced"
+      },
+      {
+        "id": 28,
+        "claim": "Device space is bottom-up for every producer once tm x cm",
+        "reported": "claimed",
+        "independent_result": "false for negative-y-scale transforms; extraction order reverses",
+        "status": "not_reproduced"
+      },
+      {
+        "id": 29,
+        "claim": "Quality measures residual presentation forms",
+        "reported": "claimed",
+        "independent_result": "structurally ineffective: extraction_quality runs after NFKC, so presentation forms are already converted",
+        "status": "not_effective"
+      },
+      {
+        "id": 30,
+        "claim": "Flagged pages require OCR or manual review",
+        "reported": "stated",
+        "independent_result": "true as a need, but the pipeline does not route flagged pages to OCR (only <40-char pages are OCR'd)",
+        "status": "gap"
+      }
+    ]
+  },
+  "metric_implementation_audit": {
+    "wer_cer": {
+      "independent_implementation": "own normalization + own Levenshtein DP",
+      "results": {
+        "F1_english_wer": {"reported": 0.0051, "independent": 0.0051},
+        "F2_arabic_cer_whitespace_free": {"reported": 0.0014, "independent": 0.0014},
+        "F2_arabic_cer_spaces_preserved": {"reported": null, "independent": 0.0038},
+        "F5_english_wer": {"reported": 0.0, "independent": 0.0},
+        "F6_mixed_cer_whitespace_free": {"reported": 0.0238, "independent": 0.0238},
+        "F6_mixed_cer_spaces_preserved": {"reported": null, "independent": 0.0301}
+      },
+      "per_page_residuals": {
+        "F1_page_1": 0.0278,
+        "F1_page_8": 0.0339,
+        "F2_page_8": 0.0172,
+        "F2_page_8_cause": "page's own '1.' / '2.' list markers",
+        "F6_page_range": [0.0202, 0.0281]
+      },
+      "arithmetic_correct": true
+    },
+    "whitespace_semantics": {
+      "arabic_cer_normalization": "ar_chars() strips all whitespace after normalization",
+      "collapses_distinctions": [
+        "NADH و FADH2 == NADH وFADH2",
+        "غليسرالدهيد - 3 -فوسفات == غليسرالدهيد-3-فوسفات",
+        "التطبیقا ت == التطبيقات",
+        "missing word boundary is invisible; different words can merge to the same character string"
+      ],
+      "does_not_flip_synthetic_pass": true,
+      "spaces_preserved_values_still_under_5pct": true,
+      "interpretation_warning": "0.0014 / 0.0238 are whitespace-insensitive and must not be read as word-boundary accuracy.",
+      "norm_ar_also": [
+        "folds alef variants",
+        "folds ى -> ي",
+        "strips tatweel",
+        "strips diacritics",
+        "NFKC"
+      ]
+    },
+    "reading_order_independence": {
+      "metric_method": "anchors derived from ground-truth lines, searched as substrings in extracted page text, first-occurrence positions checked for increasing order",
+      "circular_with_extraction": false,
+      "independent_check": "normalised GT lines vs extracted lines, first-match positions, Kendall tau",
+      "gt_sequence_restored_on_all_fixture_pages": true,
+      "weaknesses": [
+        {
+          "issue": "Arabic anchor key changed post-hoc",
+          "before": "whitespace-preserving key: F2 pages 6 and 9 score 0.0",
+          "after": "whitespace-stripped key: F2 pages 6 and 9 score 1.0",
+          "consequence": "F2 minimum would be 0.0 and the gate would fail under the earlier definition"
+        },
+        {
+          "issue": "single-anchor pages pass trivially",
+          "example": "F5 page 8 has anchors=1, found=1, page_pass=true, and is listed in reversed_pages because fully_reversed is vacuously true"
+        }
+      ],
+      "reversed_lines_diagnostic": {
+        "wer": 0.8107,
+        "cer": 0.6592,
+        "order": 0.0,
+        "reproduced": true,
+        "interpretation": "shows line order is not coincidental"
+      }
+    },
+    "page_mapping": {
+      "scoring_method": "text-pattern check on same pypdf extraction as pipeline",
+      "fully_independent_of_extraction": false,
+      "independent_cross_engine": {
+        "engine": "pypdfium2",
+        "F1": "12/12",
+        "F2": "12/12 (orientation-aware marker)",
+        "F5": "8/8",
+        "F6": "10/10",
+        "R1_raw_visual_order": "39/55",
+        "R1_orientation_matched": "55/55",
+        "R2": "5/5"
+      },
+      "page_shift_or_duplicate_found": false,
+      "manually_visually_verified_real_pages": 4,
+      "remaining_pages": "machine-verified, not visually verified",
+      "status": "verified"
+    },
+    "structure_search_tables": {
+      "structure": {
+        "chapter_recall": 1.0,
+        "lesson_recall": 1.0,
+        "precision_exception": "F5 lessons 0.8 (documented design decision: chapter without sub-headings becomes a lesson)"
+      },
+      "real_book_structure": {
+        "gated": false,
+        "R1_chapters": ["05 01", "CHAPTER 06", "CHAPTER 07 · FINAL"],
+        "R1_lessons_examples": ["06 02", "300 – 2500 nm", "6 SLIDES IN THIS CHAPTER"],
+        "R2_chapters": ["CHAPTER 01", "CHAPTER 02", "CHAPTER 03", "CHAPTER 04", "CHAPTER 05"],
+        "R2_lessons_examples": ["1. The Toe Region"],
+        "assessment": "real books do not have usable outlines"
+      },
+      "search": {
+        "expected_pages_source": "recomputed from GT text (expected_search_pages), not declared_pages",
+        "declared_and_derived_agree_in_fixtures": true,
+        "arabic_variants": ["الانشائي", "الاساسية"],
+        "arabic_matching": "alef/ya folding",
+        "one_off_gt_correction": "fix_gt.py replaced a query with no source occurrence; predates remediation, documented in Gate 5.1 README"
+      },
+      "tables": {
+        "table_recall": 1.0,
+        "figure_recall": 1.0,
+        "table_row_lines_preserved": "10/10",
+        "cell_text_found": null,
+        "cell_text_found_reason": "fixture has no cell expectations",
+        "assessment": "page-presence and row-text check, not cell-level structure check"
+      }
+    }
+  },
+  "real_arabic_investigation": {
+    "pages_total": 55,
+    "flagged": 46,
+    "flagged_pct": 83.6,
+    "unflagged_pages": [2, 3, 4, 5, 7, 11, 12, 13, 15],
+    "why_unflagged": {
+      "detector_signals": [
+        "replacement characters",
+        "control/private-use characters (non-space)",
+        "presentation-form ratio > 0.15",
+        "single-letter Arabic token ratio > 0.25"
+      ],
+      "observed_on_unflagged": {
+        "control_or_replacement_chars": 0,
+        "residual_presentation_forms": 0,
+        "residual_presentation_forms_reason": "NFKC already removed them",
+        "single_letter_ratios": "all below 0.25; pages 11/12/13 at 22.7%, 22.8%, 20.0%",
+        "confidence_penalty_effect": "confidence lowered to 0.861-0.95 but needs_review is only set when is_corrupt is true, so no effect"
+      }
+    },
+    "healthy_synthetic_short_token_reference": {
+      "fixture": "F2",
+      "mean_short_token_le3_ratio": 0.162,
+      "max_short_token_le3_ratio": 0.333
+    },
+    "pages": [
+      {"page": 2, "flag": false, "confidence": 0.950, "single_letter_pct": 4.8, "short_token_pct": 15.9, "u06cc": 21, "u06be": 5, "verdict": "NOT usable: two-column TOC interleaved"},
+      {"page": 3, "flag": false, "confidence": 0.950, "single_letter_pct": 0.0, "short_token_pct": 21.7, "u06cc": 12, "u06be": 5, "verdict": "NOT usable: 'تاریخ یة' split, U+06CC/06BE"},
+      {"page": 4, "flag": false, "confidence": 0.943, "single_letter_pct": 15.7, "short_token_pct": 35.7, "u06cc": 39, "u06be": 9, "verdict": "NOT usable: boxes interleaved, brackets wrong, letters split"},
+      {"page": 5, "flag": false, "confidence": 0.946, "single_letter_pct": 15.3, "short_token_pct": 40.8, "u06cc": 28, "u06be": 2, "verdict": "NOT usable: 'ی مّ ك ن ن ا', 'الحسا س', 'ق ابلة', 'ب غّ ض'"},
+      {"page": 7, "flag": false, "confidence": 0.950, "single_letter_pct": 0.0, "short_token_pct": 12.3, "u06cc": 20, "u06be": 3, "verdict": "NOT usable: 'تص ویر', 'اللق طات', U+06CC"},
+      {"page": 11, "flag": false, "confidence": 0.863, "single_letter_pct": 22.7, "short_token_pct": 50.7, "u06cc": 17, "u06be": 1, "verdict": "NOT usable: 'م وّ ح د ة', 'ت ب نّ ي', bracket split"},
+      {"page": 12, "flag": false, "confidence": 0.861, "single_letter_pct": 22.8, "short_token_pct": 44.3, "u06cc": 21, "u06be": 1, "verdict": "NOT usable: 'یُ م ث ل', 'م وّ ح د', 'دُ م ج ت'"},
+      {"page": 13, "flag": false, "confidence": 0.893, "single_letter_pct": 20.0, "short_token_pct": 41.3, "u06cc": 24, "u06be": 1, "verdict": "NOT usable: 'طّ و ر', 'ج د ا', 'ت ق ر ی ب ا'"},
+      {"page": 15, "flag": false, "confidence": 0.950, "single_letter_pct": 8.8, "short_token_pct": 35.3, "u06cc": 15, "u06be": 0, "verdict": "Partly usable table, but U+06CC and split words"}
+    ],
+    "visual_comparison": [
+      {
+        "page": 2,
+        "rendered_page_inspected": true,
+        "observation": "two-column card grid (right column 01-04, left column 05-07); extraction merges same-y chunks across columns; 'مقدمة وتعریفات المفاھیم الأساسیة' and '05 01' combine right and left boxes; page does not read correctly as a sequence"
+      },
+      {
+        "page": 4,
+        "rendered_page_inspected": true,
+        "observation": "bottom cards CORE RELATIONSHIP and PRACTICAL DEFINITION interleaved; '(Photographic Sensitometry)', '(Exposure)', '(Density)' become 'Photographic Sensitometry) (', 'Exposure) (', 'Density). ('; words split ('یُ ع ن ى', 'الكثاف ة', 'ا ل ت عّ ر ض')"
+      },
+      {
+        "page": 5,
+        "rendered_page_inspected": true,
+        "observation": "bullet order preserved but words fragmented ('ی مّ ك ن ن ا', 'الحسا س', 'ق ابلة', 'ب غّ ض', 'الأ ساس')"
+      },
+      {
+        "page": 11,
+        "rendered_page_inspected": true,
+        "observation": "visible '(Deutsches Institut für Normung)' extracted as 'Deutsches Institut für ( … Normung' across lines; 'م وّ ح د ة', 'ت ب نّ ي', 'ا ل م و ح د' fragmented"
+      }
+    ],
+    "sample_cer_optimism_check": [
+      {"page": 2, "kind": "heading", "reported_local_cer": 0.0769, "word_recall": 0.50, "assessment": "only 2 of 4 words match"},
+      {"page": 2, "kind": "subtitle", "reported_local_cer": 0.0732, "word_recall": 0.625, "assessment": "U+06CC + split word"},
+      {"page": 1, "kind": "title", "reported_local_cer": 0.1364, "word_recall": 0.25, "assessment": "1 of 4 words matches"},
+      {"page": 1, "kind": "subtitle", "reported_local_cer": 0.1379, "word_recall": 0.4545, "assessment": "corrupted"},
+      {"page": 10, "kind": "heading", "reported_local_cer": 0.1176, "word_recall": 0.3333, "assessment": "corrupted"},
+      {"page": 10, "kind": "subtitle", "reported_local_cer": 0.0353, "word_recall": 0.6429, "assessment": "partially usable"},
+      {"page": 25, "kind": "heading", "reported_local_cer": 0.0526, "word_recall": 0.6667, "assessment": "partially usable"},
+      {"page": 25, "kind": "paragraph", "reported_local_cer": 0.4110, "word_recall": 0.325, "assessment": "heavily corrupted"}
+    ],
+    "sample_cer_assessment": "best_local_cer is an optimistic windowed metric that can find a favourable substring; independent word-bag recall of 0.25-0.67 is the more honest signal. Arabic text layer is not usable as verified text even where local CER looks low.",
+    "source_vs_pipeline": {
+      "source_defects": ["visual order", "control chars", "substituted letters", "U+06CC/U+06BE"],
+      "pipeline_defects": ["multi-column interleaving", "word fragmentation", "bracket/formula handling", "NFKC notation damage"],
+      "distinction_required_for_genuine_usability": true
+    }
+  },
+  "producer_generality": {
+    "construction": "pypdf variants built from unmodified F2/F6 fixtures; run through extract_page_texts() on isolated path",
+    "fixtures_changed": false,
+    "cases": [
+      {"case": "unmodified baseline", "F2_CER": 0.0014, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "/Rotate 90", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS", "note": "text layer unaffected; rendered page rotates"},
+      {"case": "/Rotate 180", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "/Rotate 270", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "scale 0.8", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "translate (120, 60)", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "scale 0.75 + translate", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS"},
+      {"case": "CropBox offset/inset", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS_WITH_RISK", "note": "extracts text outside visible crop"},
+      {"case": "declared landscape MediaBox", "F2_CER": 0.0, "F6_CER": 0.0238, "order": "OK", "result": "PASS_TRIVIAL", "note": "content not re-laid-out"},
+      {"case": "physical content rotation 90", "F2_CER": 0.5566, "F6_CER": 0.7351, "order": "FAIL (F2)", "result": "FAIL"},
+      {"case": "physical content rotation 270", "F2_CER": 0.5706, "F6_CER": 0.4965, "order": "FAIL", "result": "FAIL"},
+      {"case": "negative-y scale / vertical flip", "F2_CER": 0.6538, "F6_CER": 0.6642, "order": "reversed", "result": "FAIL"},
+      {"case": "two-column merge", "F2_CER": 0.7429, "F6_CER": 0.8238, "order": "FAIL (interleaved)", "result": "FAIL"}
+    ],
+    "coverage": {
+      "tested": [
+        "Chromium logical-order PDFs (F1/F2/F5/F6)",
+        "real Quartz-style Arabic book",
+        "real English book",
+        "/Rotate 90/180/270",
+        "scale",
+        "translation",
+        "combined scale+translate",
+        "CropBox offset",
+        "declared landscape",
+        "physical rotation",
+        "negative-y transform",
+        "constructed two-column page",
+        "Arabic logical order",
+        "Arabic visual order at the normalisation layer",
+        "mixed Arabic/Latin/digits (F6)",
+        "RTL paragraphs with Latin formulas (F6)",
+        "presentation-form Arabic"
+      ],
+      "untested_or_unsupported": [
+        "genuine multi-column producer layouts beyond the constructed merge (real Arabic page 2 is an observed failure)",
+        "real landscape re-layout",
+        "right-to-left column order in a producer-native two-column PDF",
+        "base-form visual-order Arabic with no joining-form evidence",
+        "text inside a transformed Form XObject with a non-standard matrix",
+        "OCR input pages"
+      ]
+    },
+    "key_finding": "Device coordinates make line grouping producer-independent only for producers whose content matrix preserves a bottom-up device space. Physical rotation and negative-y transforms break the -y grouping assumption; same-y chunks in different columns merge into one line.",
+    "cropbox_finding": "Text outside the visible CropBox is still extracted and can appear in raw_text and search, a potential evidence/citation risk.",
+    "ligature_finding": {
+      "defect": "ligature rule suppresses space around a standalone ligature chunk",
+      "example": "theﬁlm -> thefilm (word merge); deﬁnes -> defines (correct)",
+      "cause": "heuristic cannot distinguish intra-word from word-initial ligature chunks",
+      "gate_impact": "affected samples are not in the scored set, so WER still passes"
+    }
+  },
+  "arabic_normalization_bidi_audit": {
+    "works": [
+      "presentation-form Arabic is NFKC-normalised to base letters in logical order",
+      "a word whose glyph forms prove visual order is reversed; a word whose forms prove logical order is left alone (logical ﺑﻢ -> بم; visual ﻢﺑ -> بم)",
+      "page-level override repairs low-evidence chunks on a visual page (R1 raw_text_original is visual order; raw_text is logical)",
+      "raw_text_original preserves pre-normalisation text for every page (F1/F5 identical; F2/F6 presentation forms; R1 visual order; R2 ligature forms) and is populated for 100% of processed pages in the isolated run"
+    ],
+    "fails": [
+      {
+        "issue": "mixed logical + visual text not handled safely",
+        "equal_evidence": "ﻣﺤﺎﺿﺮة ﻢﻠﻗ scores (1,1), no reversal, visual word stays ملق",
+        "visual_majority": "ﻢﻠﻗ ﻢﻠﻗ ﻣﺤﺎﺿﺮة scores (2,1), whole chunk reversed, logical word becomes ةرضاحم",
+        "test_coverage": "existing test only covers a wholly logical chunk, not a mixed chunk"
+      },
+      {
+        "issue": "visual=True override reverses genuinely logical base-form text",
+        "examples": {"سلام": "مالس", "اختبار": "رابتخا"},
+        "note": "report acknowledges converse case (base-form visual undetectable) but not this false-positive direction"
+      },
+      {
+        "issue": "visual-order Latin-only chunks never repaired",
+        "cause": "normalize_extracted_text only reverses when ARABIC_RE.search(result) is true",
+        "example": "'Photographic Sensitometry) (' returned unchanged even with visual=True",
+        "real_book_impact": "real Arabic pages 4 and 11 keep wrong bracket order; claim 'embedded Latin/digit runs re-reversed and brackets mirrored' holds only inside an Arabic-containing chunk"
+      },
+      {
+        "issue": "formulas reversed inside visual-order chunks",
+        "example": "repair_visual_order('H = E × t') -> 't × E = H'",
+        "cause": "_reverse_embedded_ltr reverses single-letter tokens but not token sequence or operators",
+        "coverage": "F6 formula happens to be logical and passes; gap not a solved case"
+      },
+      {
+        "issue": "punctuation can move",
+        "example": "repair_visual_order('(Density).') -> '.(Density)'",
+        "note": "bracket mirroring correct for isolated (ABC) but not for trailing punctuation in a reversed run"
+      },
+      {
+        "issue": "NFKC damages scientific notation in navigable text",
+        "examples": {"H₂O": "H2O", "x²": "x2", "½": "1⁄2", "①": "1", "10⁻³": "10−3"},
+        "note": "raw_text_original preserves the original but block/search/verification text is built from NFKC'd raw_text; fixtures use ASCII formulas so do not exercise this"
+      },
+      {
+        "issue": "presentation-form quality signal structurally ineffective",
+        "cause": "process_book calls extraction_quality(raw_text) after NFKC normalisation, so presentation forms are gone",
+        "consequence": "presentation_ratio is 0 for every text-path page; report claim not supported by code path"
+      }
+    ]
+  },
+  "migration_and_regression": {
+    "migration_from_previous_schema": {
+      "isolated_db": "migration_prev.db",
+      "steps": [
+        "alembic upgrade b33515c8e35a (previous schema, no raw_text_original)",
+        "insert user, workspace, book with two pages (raw_text values preserved)",
+        "alembic upgrade head (adds raw_text_original nullable=True)"
+      ],
+      "results": {
+        "pre_existing_pages_survive": true,
+        "raw_text_preserved": true,
+        "raw_text_original_null_for_old_rows": true,
+        "user_workspace_book_rows_survive": true,
+        "second_upgrade_head_is_noop": true,
+        "book_pages_schema_identical_to_fresh_head": true
+      },
+      "api_exposure": "PageOut does not include raw_text_original; nullable column cannot break response validation",
+      "new_row_population": "processing.py populates it for new PDF/photo pages; NULL only for pre-migration rows"
+    },
+    "regression_checks": {
+      "backend_test_suite": "48 passed",
+      "remediation_test_file": "24 tests collected",
+      "ruff_check_app": "all checks passed",
+      "frontend_typecheck": "exit 0",
+      "frontend_build": "exit 0 (2147 modules, 497 kB JS)",
+      "frontend_tests": "3 files, 9 tests passed"
+    },
+    "unintended_change_review": {
+      "method": "file-audit (repository is not under git), not diff",
+      "modified_files": [
+        "backend/app/integrations/documents/pdf.py",
+        "backend/app/integrations/documents/segmentation.py",
+        "backend/app/integrations/documents/text_processing.py",
+        "backend/app/services/processing.py",
+        "backend/app/models/library.py",
+        "backend/app/repositories/books.py",
+        "backend/migrations/versions/7c1f4a2d9b60_add_raw_text_original.py",
+        "backend/app/tests/pdf_factory.py",
+        "backend/app/tests/test_extraction_remediation.py",
+        "docs/"
+      ],
+      "auth_workspace_export_evidence_modules_modified": false,
+      "books_py_change": "Arabic search folding; search_blocks still filters on workspace_id and book_id",
+      "frontend_source_modified": false
+    }
+  },
+  "new_failures": [
+    "Physical content rotation (90/270) breaks line grouping: F2 CER 0.5566/0.5706, F6 0.7351/0.4965; order checks fail.",
+    "Negative-y content transforms break the bottom-up device-space assumption: F2 CER 0.6538, F6 0.6642; order reversed.",
+    "Multi-column pages interleave columns: constructed F2 0.7429, F6 0.8238; real Arabic page 2 (TOC) and page 4 (cards) show the same failure.",
+    "Visual-order Latin-only chunks are not repaired; brackets and names remain wrong (real p4, p11).",
+    "Mixed logical + visual text in one chunk is unrepaired when evidence is equal and over-reversed when visual evidence is the majority.",
+    "Visual-order formulas are reversed (H = E × t -> t × E = H).",
+    "NFKC changes scientific notation in the navigable text.",
+    "The ligature no-space rule merges words (theﬁlm -> thefilm).",
+    "CropBox is ignored during text extraction; hidden text is included.",
+    "extraction_quality does not detect U+06CC/U+06BE substitutions or multi-character word fragmentation, so 9 corrupt real Arabic pages are unflagged.",
+    "Presentation-form quality detection is dead after NFKC.",
+    "OCR is not routed for flagged pages with >40 characters, and not for the 9 unflagged corrupt pages."
+  ],
+  "risk_assessment": {
+    "false_negatives": [
+      "Real Arabic: 9/55 corrupt pages pass as usable; the >=80% threshold permits up to 11 unflagged pages and all 9 observed are corrupt.",
+      "Farsi yeh / heh doachashmee: 374 U+06CC and 53 U+0649 occurrences across R1 are not measured.",
+      "Word fragmentation: multi-character splits (تص ویر, اللق طات, م وّ ح د ة) do not raise the single-letter ratio.",
+      "Multi-column reading order: no fixture tests it; the real book fails it.",
+      "Scientific notation: NFKC silently changes it; no fixture tests it.",
+      "Hidden text: CropBox-hidden text can enter search/evidence."
+    ],
+    "false_positives": [
+      "Single-letter threshold: legitimate Arabic with high conjunction و density can approach the 25% threshold; signal is not semantically aware.",
+      "Page-level visual override: logical base-form text can be reversed on a majority-visual page (سلام -> مالس).",
+      "Reading-order metric: a page with one anchor passes trivially; F5 page 8 is flagged fully_reversed by vacuous truth though its order is correct.",
+      "Search expectation: expectations are derived from GT text rather than declared pages; if GT is wrong the metric is self-consistently wrong (declared and derived agree in these fixtures)."
+    ]
+  },
+  "test_coverage_gaps": [
+    "No end-to-end producer test for physically rotated content, negative-y transforms, or producer-native multi-column layouts.",
+    "No test for visual-order Latin-only text, formulas, or trailing punctuation.",
+    "No test for a mixed logical + visual chunk (only wholly logical or wholly visual chunks are tested).",
+    "No test for NFKC damage to subscripts/superscripts/fractions.",
+    "No test for CropBox-hidden text.",
+    "No test for migration from the previous schema with existing rows (report only tested a fresh DB; this audit adds it).",
+    "No test for U+06CC/U+06BE or multi-character fragmentation detection.",
+    "No test for OCR routing of needs_review pages.",
+    "Real-book structure detection is not gated and is visibly wrong for R1/R2; no regression test covers it."
+  ],
+  "gate_decision_table": [
+    {"question": "Do all five declared gate checks evaluate true?", "answer": "Yes"},
+    {"question": "Are the synthetic metrics arithmetically reproducible?", "answer": "Yes"},
+    {"question": "Are fixture and threshold identities preserved?", "answer": "Yes"},
+    {"question": "Is the real Arabic page mapping complete?", "answer": "Yes (55/55 cross-engine)"},
+    {"question": "Is the real Arabic corruption honestly flagged?", "answer": "Partially: 46/55, but 9 corrupt pages are unflagged"},
+    {"question": "Is the gate a general extraction-quality guarantee?", "answer": "No"},
+    {"question": "Is the Arabic text layer usable as verified evidence?", "answer": "No"},
+    {"question": "Is it safe to proceed to OCR?", "answer": "Conditionally yes, with the routing and detection fixes in verdict.ocr_conditions"}
+  ],
+  "reproduction": {
+    "scripts": [
+      "gate52_audit/recompute.py",
+      "gate52_audit/order_structure.py",
+      "gate52_audit/real_arabic.py",
+      "gate52_audit/producer_test.py",
+      "gate52_audit/bidi_test.py",
+      "gate52_audit/migration_test.py"
+    ],
+    "commands": [
+      "backend: .venv\\Scripts\\python.exe -m pytest -q",
+      "backend: .venv\\Scripts\\python.exe -m ruff check app",
+      "frontend: npm run typecheck",
+      "frontend: npm run build",
+      "frontend: npm run test"
+    ]
+  }
+}
